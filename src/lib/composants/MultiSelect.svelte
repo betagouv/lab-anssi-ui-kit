@@ -171,6 +171,7 @@
 </div>
 
 <style lang="scss">
+  @use "@gouvfr/dsfr/src/module/disabled/mixin/colors";
   @use "@gouvfr/dsfr/src/dsfr/component/form/main" as *;
   @use "@gouvfr/dsfr/src/dsfr/component/select/main" as *;
   @use "@gouvfr/dsfr/src/dsfr/component/checkbox/main" as *;
@@ -201,6 +202,13 @@
   }
 
   .fr-select-group--disabled summary {
+    @include colors.colors(
+      (
+        legacy: false,
+        text: true,
+        box-shadow: bottom-2-in,
+      )
+    );
     cursor: not-allowed;
     pointer-events: none;
   }
