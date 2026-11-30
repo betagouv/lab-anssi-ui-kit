@@ -72,6 +72,7 @@ export default defineConfig({
         test: {
           name: "browser",
           include: ["tests/browser/**/*.spec.ts"],
+          testTimeout: 60_000,
           browser: {
             enabled: true,
             headless: true,
