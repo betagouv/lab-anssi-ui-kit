@@ -551,7 +551,7 @@
       padding: 0.5rem 1rem;
       background-color: var(--background-contrast-grey);
       border: none;
-      border-bottom: 2px solid var(--border-plain-grey);
+      box-shadow: inset 0 -2px 0 0 var(--border-plain-grey);
       border-radius: 0.25rem 0.25rem 0 0;
       font: inherit;
       font-size: 1rem;
