@@ -280,6 +280,11 @@
       "$value": "{blue-mss.600}",
       "$themeable": true
     },
+    "inverted-blue-france": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$themeable": true
+    },
     "marianne": {
       "$type": "color",
       "$value": "#000000",
