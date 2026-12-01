@@ -73,7 +73,9 @@
 <div {id} class={["fr-callout", accentClass, iconClass]}>
   {#if hasTitle}
     <slot name="title">
-      <svelte:element this={titleMarkup} class="fr-callout__title">{title}</svelte:element>
+      {#if title}
+        <svelte:element this={titleMarkup} class="fr-callout__title">{title}</svelte:element>
+      {/if}
     </slot>
   {/if}
   <slot name="description">
