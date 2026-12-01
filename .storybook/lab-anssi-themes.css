@@ -285,6 +285,7 @@
   --text-title-blue-france: var(--blue-mss-900);
   --text-action-high-blue-france: var(--blue-mss-600);
   --text-active-blue-france: var(--blue-mss-600);
+  --text-inverted-blue-france: #ffffff;
   --text-marianne: #000000;
 }
 
