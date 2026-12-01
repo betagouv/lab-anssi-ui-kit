@@ -166,8 +166,18 @@
       el?.removeEventListener("itemclicked", handler);
     });
 
+    await step("Le clic sur un item ferme le dropdown et rend le focus au bouton", async () => {
+      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+
+      await expect(button?.getAttribute("aria-expanded")).toBe("false");
+      await expect(shadow?.activeElement).toBe(button);
+    });
+
     await step("Le clic en dehors ferme le dropdown", async () => {
       const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+
+      await userEvent.click(button);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
 
       await expect(button?.getAttribute("aria-expanded")).toBe("true");
 
