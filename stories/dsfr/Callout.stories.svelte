@@ -76,14 +76,11 @@
     const el = canvasElement.querySelector("dsfr-callout");
     const shadow = el?.shadowRoot;
 
-    await step("Le titre est affiché selon la prop hasTitle", async () => {
+    await step("Le titre est affiché selon les props hasTitle et title", async () => {
       const title = shadow?.querySelector(".fr-callout__title");
 
-      if (args.hasTitle !== false) {
-        await expect(title).toBeTruthy();
-        if (args.title) {
-          await expect(title?.textContent?.trim()).toBe(args.title);
-        }
+      if (args.hasTitle !== false && args.title) {
+        await expect(title?.textContent?.trim()).toBe(args.title);
       } else {
         await expect(title).toBeNull();
       }

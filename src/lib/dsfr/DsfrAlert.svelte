@@ -69,7 +69,9 @@
   <div {id} class={["fr-alert", `fr-alert--${type}`, `fr-alert--${size}`, iconClass]}>
     {#if showTitle}
       <slot name="title">
-        <svelte:element this={titleTag} class="fr-alert__title">{title}</svelte:element>
+        {#if title}
+          <svelte:element this={titleTag} class="fr-alert__title">{title}</svelte:element>
+        {/if}
       </slot>
     {/if}
     {#if showDescription}
