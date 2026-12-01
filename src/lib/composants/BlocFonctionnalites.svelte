@@ -318,10 +318,8 @@
         {#if cliquable}
           <button
             type="button"
-            role="tab"
-            aria-selected={indexActif === index}
+            aria-current={indexActif === index ? "true" : undefined}
             aria-controls={hasMediaSlotContent ? undefined : "activeImage"}
-            tabindex={indexActif === index ? 0 : -1}
             class="lab-anssi-fonctionnalites__bouton"
             onclick={() => (indexActif = index)}
           >
@@ -485,6 +483,7 @@
         </slot>
 
         {#if activeDefilement && cliquable}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (dsfr-button rend un bouton natif) -->
           <dsfr-button
             label={enPauseManuelle
               ? "Lancer le défilement automatique"
@@ -496,14 +495,6 @@
             icon-place="only"
             icon={enPauseManuelle ? "play-circle-line" : "pause-circle-line"}
             onclick={() => (enPauseManuelle = !enPauseManuelle)}
-            onkeydown={(event: KeyboardEvent) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                enPauseManuelle = !enPauseManuelle;
-              }
-            }}
-            role="button"
-            tabindex="0"
           ></dsfr-button>
         {/if}
       </div>
@@ -609,7 +600,7 @@
 
       box-shadow: inset 0 -1px 0 0 var(--border-default-grey);
 
-      &:has(button[aria-selected="false"]) {
+      &:has(button:not([aria-current="true"])) {
         .lab-anssi-fonctionnalites__illustration {
           @include respond-to("md") {
             display: none;
@@ -617,7 +608,7 @@
         }
       }
 
-      &:has(button[aria-selected="true"]) {
+      &:has(button[aria-current="true"]) {
         @include respond-to("md") {
           padding-block-end: rem(24px);
         }
