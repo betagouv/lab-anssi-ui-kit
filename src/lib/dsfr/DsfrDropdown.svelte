@@ -205,20 +205,43 @@
     }
   }
 
+  function triggerButton() {
+    return dropdown.querySelector<HTMLElement>(`[aria-controls=${collapseId}]`);
+  }
+
+  function isDropdownExpanded() {
+    return !!dropdown.querySelector(`#${collapseId}`)?.classList.contains("fr-collapse--expanded");
+  }
+
   /**
    * Ferme le dropdown en mettant à jour l'état ARIA et en appliquant l'animation de fermeture.
    */
   function closeDropdown() {
     const collapseElement = dropdown.querySelector(`#${collapseId}`);
 
-    if (!collapseElement?.classList.contains("fr-collapse--expanded")) return;
+    if (!isDropdownExpanded()) return;
 
-    const button = dropdown.querySelector(`[aria-controls=${collapseId}]`);
+    const button = triggerButton();
 
     if (button) {
       button.ariaExpanded = "false";
     }
     collapsing(collapseElement as HTMLElement, false);
+  }
+
+  function closeDropdownAndFocusTrigger() {
+    closeDropdown();
+    triggerButton()?.focus();
+  }
+
+  /**
+   * Ferme le dropdown ouvert avec la touche Échap et rend le focus au bouton déclencheur.
+   * @param {KeyboardEvent} event - L'événement clavier
+   */
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key !== "Escape" || !isDropdownExpanded()) return;
+    event.stopPropagation();
+    closeDropdownAndFocusTrigger();
   }
 
   /**
@@ -228,6 +251,7 @@
    */
   function handleItemClick(event: MouseEvent, item: ButtonItem, index: number) {
     event.stopPropagation();
+    closeDropdownAndFocusTrigger();
     onitemclicked?.({ item, index });
     ($host() ?? dropdown)?.dispatchEvent(
       new CustomEvent("itemclicked", { detail: { item, index }, bubbles: true }),
@@ -247,7 +271,14 @@
   }
 </script>
 
-<div {id} class="fr-dropdown fr-nav" use:clickOutside={closeDropdown} bind:this={dropdown}>
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+  {id}
+  class="fr-dropdown fr-nav"
+  use:clickOutside={closeDropdown}
+  bind:this={dropdown}
+  onkeydown={handleKeydown}
+>
   <div class="fr-nav__item">
     <slot name="button">
       <DsfrButton
