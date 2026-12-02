@@ -12,30 +12,21 @@
 />
 
 <script lang="ts">
-  import type { Accent, BadgeSize, TagType } from "$lib/types";
+  import type { BadgeSize, TagType } from "$lib/types";
+  import type { DsfrTagProps } from "./DsfrTag.svelte";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
     setThemeable,
   } from "$lib/utilitaires";
+
   setThemeable($host());
 
   type TagMarkup = "a" | "button" | "p";
-  type Tag = {
-    label: string;
-    accent?: Accent;
-    size: BadgeSize;
-    href: string;
-    icon: string;
-    pressed: boolean;
-    blank: boolean;
-    disabled: boolean;
-    id: string;
-    type: TagType;
-    markup: TagMarkup;
-  };
+  type Tag = Omit<DsfrTagProps, "onselected" | "onunselected">;
   type GroupMarkup = "div" | "ul";
-  interface Props {
+
+  export interface DsfrTagsGroupProps {
     /** Liste des tags à afficher dans le groupe */
     tags: Tag[];
     /** Type des tags dans le groupe */
@@ -60,7 +51,7 @@
     hasIcon,
     onselected,
     onunselected,
-  }: Props = $props();
+  }: DsfrTagsGroupProps = $props();
 
   const dissmissClass = $derived.by(() => type === "dismissible" && "fr-tag--dismiss");
   const sizeClass = $derived(`fr-tags-group--${size}`);
