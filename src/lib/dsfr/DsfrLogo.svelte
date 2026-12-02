@@ -13,14 +13,14 @@
   import type { Size } from "$lib/types";
 
   type LogoSize = Extract<Size, "sm" | "md" | "lg">;
-  interface Props {
+  export interface DsfrLogoProps {
     /** Titre du logo (nom de l'entité) */
     title: string;
     /** Taille du logo */
     size?: LogoSize;
   }
 
-  let { title = "République<br>Française", size = "md" }: Props = $props();
+  let { title = "République<br>Française", size = "md" }: DsfrLogoProps = $props();
 </script>
 
 <p class={["fr-logo", `fr-logo--${size}`]}>

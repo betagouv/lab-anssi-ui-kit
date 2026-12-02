@@ -17,7 +17,7 @@
   setThemeable($host());
 
   type HighlightSize = Extract<Size, "sm" | "md" | "lg">;
-  interface Props {
+  export interface DsfrHighlightProps {
     /** Contenu texte de la mise en exergue */
     text?: string;
     /** Attribut id de la mise en exergue */
@@ -28,7 +28,7 @@
     accent?: Accent;
   }
 
-  let { text, id, size = "md", accent }: Props = $props();
+  let { text, id, size = "md", accent }: DsfrHighlightProps = $props();
 
   const accentClass = $derived(accent && `fr-highlight--${accent}`);
 </script>

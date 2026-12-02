@@ -38,7 +38,7 @@
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
   type ChecboxSize = Extract<Size, "sm" | "md">;
-  interface Props {
+  export interface DsfrCheckboxProps {
     /** Attribut id de la checkbox */
     id: string;
     /** Libellé de la checkbox */
@@ -90,7 +90,7 @@
     internals,
     indeterminate,
     onvaluechanged,
-  }: Props = $props();
+  }: DsfrCheckboxProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

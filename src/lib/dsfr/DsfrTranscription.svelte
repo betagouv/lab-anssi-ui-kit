@@ -16,7 +16,7 @@
 
   setThemeable($host());
 
-  export interface Props {
+  export interface DsfrTranscriptionProps {
     /** Identifiant unique de la transcription */
     id: string;
     /** Titre de la modale de transcription */
@@ -35,7 +35,7 @@
     fullscreen = "Agrandir",
     fullscreenAriaLabel: _fullscreenAriaLabel = "Agrandir la transcription",
     isExpanded = false,
-  }: Props = $props();
+  }: DsfrTranscriptionProps = $props();
 
   let isModalOpened = $state(false);
 </script>

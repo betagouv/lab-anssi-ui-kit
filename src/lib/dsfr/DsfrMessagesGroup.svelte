@@ -31,7 +31,7 @@
     text: string;
   };
 
-  interface Props {
+  export interface DsfrMessagesGroupProps {
     /** Attribut id du champ parent, utilisé pour générer les IDs des messages */
     id: string;
     /** Statut du message (API simplifiée) */
@@ -63,7 +63,7 @@
     warningMessage,
     messages,
     context = "field",
-  }: Props = $props();
+  }: DsfrMessagesGroupProps = $props();
 
   function toResolved(type: ResolvedMessage["type"], texts: string[] = []): ResolvedMessage[] {
     return texts.map((text) => ({ type, text }));

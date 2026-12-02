@@ -38,7 +38,7 @@
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-  interface Props {
+  export interface DsfrTileProps {
     /** Titre de la tuile */
     title: string;
     /** Si true, ajoute une description dans le contenu */
@@ -119,7 +119,7 @@
     verticalBreakpoint = "false",
     variations = "none",
     noIcon = false,
-  }: Props = $props();
+  }: DsfrTileProps = $props();
 
   const classEnlarge = $derived.by(() => {
     if (actionMarkup === "a" && enlarge) return "fr-enlarge-link";

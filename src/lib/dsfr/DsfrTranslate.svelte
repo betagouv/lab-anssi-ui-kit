@@ -18,7 +18,7 @@
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-  interface Props {
+  export interface DsfrTranslateProps {
     /** Attribut 'id' du sélecteur de langue */
     id: string;
     /** Attribut 'id' du menu à controler */
@@ -42,7 +42,7 @@
     buttonId,
     buttonTitle,
     buttonKind = "tertiary",
-  }: Props = $props();
+  }: DsfrTranslateProps = $props();
 
   let expanded = $state(false);
 

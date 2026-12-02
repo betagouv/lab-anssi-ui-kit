@@ -45,7 +45,7 @@
     height?: number;
   }
 
-  interface Props {
+  interface DsfrShareProps {
     /** Titre du bloc de partage */
     title?: string;
     /** Liste des boutons de partage */
@@ -56,7 +56,12 @@
     text?: string;
   }
 
-  let { title = "Partager la page", buttons = [], disabled = false, text }: Props = $props();
+  let {
+    title = "Partager la page",
+    buttons = [],
+    disabled = false,
+    text,
+  }: DsfrShareProps = $props();
 
   /**
    * Indique si un type de bouton correspond à un réseau social.

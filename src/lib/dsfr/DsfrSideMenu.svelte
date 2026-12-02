@@ -32,7 +32,7 @@
     attributes?: Record<string, string>;
   };
   type Modifier = "default" | "sticky" | "right" | "sticky-full-height";
-  interface Props {
+  export interface DsfrSideMenuProps {
     /** Titre du menu latéral */
     title: string;
     /** Items du menu */
@@ -60,7 +60,7 @@
     buttonLabel,
     buttonId,
     activeItem,
-  }: Props = $props();
+  }: DsfrSideMenuProps = $props();
   let collapseElement: HTMLDivElement;
   let triggerButton: HTMLButtonElement;
 

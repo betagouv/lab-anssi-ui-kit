@@ -17,7 +17,7 @@
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-  interface Props {
+  export interface DsfrStepperProps {
     /** Titre de l'indicateur d'étapes */
     title: string;
     /** Titre de la prochaine étape */
@@ -32,7 +32,14 @@
     hideDetails?: boolean;
   }
 
-  let { title, nextStep, currentStep, stepCount, level = 2, hideDetails = false }: Props = $props();
+  let {
+    title,
+    nextStep,
+    currentStep,
+    stepCount,
+    level = 2,
+    hideDetails = false,
+  }: DsfrStepperProps = $props();
   let markup: HeadingMarkup = $derived.by(
     () => (headingLevels.includes(level) ? `h${level}` : `h2`) as HeadingMarkup,
   );

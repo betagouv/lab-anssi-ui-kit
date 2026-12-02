@@ -38,7 +38,7 @@
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
-  interface Props {
+  export interface DsfrUploadProps {
     /** Attribut id du champ d'upload */
     id: string;
     /** Libellé du champ d'upload */
@@ -93,7 +93,7 @@
     onvaluechanged,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrUploadProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

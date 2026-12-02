@@ -33,7 +33,7 @@
       allowfullscreen?: boolean;
     };
   };
-  interface Props {
+  export interface DsfrContentProps {
     /** Taille du contenu média */
     size?: Size;
     /** Texte de description ou source. Optionnel si le slot "caption" est utilisé. */
@@ -70,7 +70,7 @@
     img,
     vid,
     svg,
-  }: Props = $props();
+  }: DsfrContentProps = $props();
 </script>
 
 <figure class={["fr-content-media", `fr-content-media--${size}`]} role="group" aria-label={caption}>

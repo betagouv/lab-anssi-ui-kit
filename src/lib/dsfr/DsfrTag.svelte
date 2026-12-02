@@ -29,7 +29,7 @@
   setThemeable($host());
 
   type Markup = "a" | "button" | "p" | undefined;
-  interface Props {
+  export interface DsfrTagProps {
     /** Libellé du tag */
     label?: string;
     /** Type du tag<br>Valeurs :<br>- Défaut : tag non cliquable pour donner une information sur un contenu<br>- Cliquable : Le tag cliquable donne accès à une page avec des contenus associés à ce tag<br>- Sélectionnable : Le tag sélectionnable permet d’activer/désactiver un filtre<br>- Supprimable : Le tag supprimable permet de désactiver un filtre */
@@ -75,7 +75,7 @@
     id,
     onselected,
     onunselected,
-  }: Props = $props();
+  }: DsfrTagProps = $props();
 
   const markup: Markup = $derived.by(() => {
     switch (type) {

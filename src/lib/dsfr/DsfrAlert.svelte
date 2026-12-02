@@ -29,7 +29,7 @@
   setThemeable($host());
 
   type AlertSize = Extract<Size, "sm" | "md">;
-  interface Props {
+  export interface DsfrAlertProps {
     buttonCloseLabel?: string;
     hasTitle?: boolean | string;
     title?: string;
@@ -55,7 +55,7 @@
     dismissible = false,
     buttonCloseLabel,
     titleTag = "h3",
-  }: Props = $props();
+  }: DsfrAlertProps = $props();
 
   let displayAlert = $state(true);
   let iconClass = $derived(icon && setIconClass(icon));

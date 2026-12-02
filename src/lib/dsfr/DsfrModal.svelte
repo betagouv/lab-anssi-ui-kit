@@ -29,7 +29,7 @@
   type Markup = "div" | "dialog";
   type ModalSize = Extract<Size, "sm" | "md" | "lg">;
 
-  interface Props {
+  export interface DsfrModalProps {
     /** Identifiant unique de la modale */
     id: string;
     /** Titre de la modale */
@@ -66,7 +66,7 @@
     footer = false,
     onopen,
     onclose,
-  }: Props = $props();
+  }: DsfrModalProps = $props();
 
   let dialogElement: HTMLDialogElement | HTMLDivElement | undefined = $state();
   let bodyElement: HTMLDivElement | undefined = $state();

@@ -69,7 +69,7 @@
     options: ComboboxOption[];
   };
 
-  interface Props {
+  export interface DsfrComboboxProps {
     /** Attribut id de la liste déroulante riche */
     id: string;
     /** Libellé de la liste déroulante riche */
@@ -145,7 +145,7 @@
     onvalueschanged,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrComboboxProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

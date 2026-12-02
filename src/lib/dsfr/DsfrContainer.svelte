@@ -9,12 +9,12 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  interface Props {
+  export interface DsfrContainerProps {
     /** Permet de définir le conteneur comme "fluide" ou non */
     fluid?: boolean;
   }
 
-  let { fluid = false }: Props = $props();
+  let { fluid = false }: DsfrContainerProps = $props();
 </script>
 
 <div class={[!fluid && "fr-container", fluid && "fr-container--fluid"]}>

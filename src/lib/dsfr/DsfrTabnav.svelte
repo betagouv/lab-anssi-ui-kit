@@ -28,7 +28,7 @@
     current?: boolean;
   }
 
-  interface Props {
+  export interface DsfrTabnavProps {
     /** Liste des liens de navigation */
     links: TabnavLink[];
     /** Valeur de aria-label sur l'élément nav */
@@ -49,7 +49,14 @@
     onlinkclicked?: (detail: { index: number; link: TabnavLink }) => void;
   }
 
-  let { links = [], ariaLabel, centered, routerMode, activeIndex, onlinkclicked }: Props = $props();
+  let {
+    links = [],
+    ariaLabel,
+    centered,
+    routerMode,
+    activeIndex,
+    onlinkclicked,
+  }: DsfrTabnavProps = $props();
 
   let expanded = $state(false);
   let collapseEl: HTMLDivElement;

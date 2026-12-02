@@ -30,7 +30,7 @@
   setThemeable($host());
 
   export type TitleMarkup = "h2" | "h3" | "h4" | "h5" | "h6" | "p";
-  export interface Props {
+  export interface DsfrCalloutProps {
     /** Ajoute un titre dans la mise en avant */
     hasTitle?: boolean;
     /** Titre de la mise en avant */
@@ -64,7 +64,7 @@
     hasButton = false,
     buttonLabel,
     accent,
-  }: Props = $props();
+  }: DsfrCalloutProps = $props();
 
   const accentClass = $derived(accent && `fr-callout--${accent}`);
   const iconClass = $derived(hasIcon && icon && setIconClass(icon));

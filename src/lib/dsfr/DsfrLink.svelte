@@ -31,7 +31,7 @@
   } from "$lib/utilitaires";
 
   setThemeable($host());
-  interface Props {
+  export interface DsfrLinkProps {
     /** Libellé du lien. Optionnel si le slot par défaut est utilisé. */
     label?: string;
     /** Taille du lien */
@@ -84,7 +84,7 @@
     icon,
     iconPlace = "left",
     neutral,
-  }: Props = $props();
+  }: DsfrLinkProps = $props();
 
   const modeTelechargementActif = $derived(download !== undefined);
 

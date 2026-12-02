@@ -23,7 +23,7 @@
     setIconClass,
   } from "$lib/utilitaires";
 
-  interface Props {
+  export interface DsfrBadgeProps {
     label?: string;
     accent?: Accent;
     ellipsis?: boolean;
@@ -45,7 +45,7 @@
     size = "md",
     status,
     type,
-  }: Props = $props();
+  }: DsfrBadgeProps = $props();
 
   let accentClass = $derived.by(() => {
     return type === "accent" && accent && `fr-badge--${accent}`;

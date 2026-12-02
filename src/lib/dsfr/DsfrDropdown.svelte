@@ -42,7 +42,7 @@
     attributes?: Record<string, string>;
   };
 
-  interface Props {
+  export interface DsfrDropdownProps {
     /** Attribut 'id' du sélecteur de langue */
     id: string;
     /** Attribut 'id' du menu à controler */
@@ -85,7 +85,7 @@
     items = [],
     disabled,
     onitemclicked,
-  }: Props = $props();
+  }: DsfrDropdownProps = $props();
   let dropdown: HTMLElement;
   let effectiveAlign = $derived<"left" | "right">(align);
 

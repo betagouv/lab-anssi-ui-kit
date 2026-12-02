@@ -18,14 +18,14 @@
     label: string;
     href: string;
   };
-  interface Props {
+  export interface DsfrSkipLinkProps {
     /** Liste des liens d'évitements */
     items: Link[];
     /** Texte alternatif pour le menu de navigation */
     ariaLabel?: string;
   }
 
-  let { items = [], ariaLabel = "Accès rapide" }: Props = $props();
+  let { items = [], ariaLabel = "Accès rapide" }: DsfrSkipLinkProps = $props();
 </script>
 
 <div class="fr-skiplinks">
