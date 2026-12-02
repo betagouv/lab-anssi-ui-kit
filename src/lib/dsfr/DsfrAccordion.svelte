@@ -12,7 +12,7 @@
 />
 
 <script lang="ts">
-  import type { HeadingLevel, HeadingMarkup } from "$lib/types";
+  import { headingLevels, type HeadingLevel, type HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
@@ -33,7 +33,7 @@
 
   let markup: HeadingMarkup = $derived.by(
     () =>
-      ([2, 3, 4, 5].includes(titleMarkupLevel) ? `h${titleMarkupLevel}` : `h2`) as HeadingMarkup,
+      (headingLevels.includes(titleMarkupLevel) ? `h${titleMarkupLevel}` : `h2`) as HeadingMarkup,
   );
 </script>
 

@@ -59,9 +59,11 @@ export type LinkIconPlace = Extract<IconPlace, "left" | "right">;
 // Heading / markup
 // ---------------------------------------------------------------------------
 
-export type HeadingLevel = 2 | 3 | 4 | 5;
+export const headingLevels = [2, 3, 4, 5] as const;
 
-export type HeadingMarkup = "h2" | "h3" | "h4" | "h5";
+export type HeadingLevel = (typeof headingLevels)[number];
+
+export type HeadingMarkup = `h${HeadingLevel}`;
 
 // ---------------------------------------------------------------------------
 // Types dérivés par composant (factorisés depuis les définitions locales)
