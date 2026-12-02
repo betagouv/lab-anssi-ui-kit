@@ -21,7 +21,7 @@
 />
 
 <script lang="ts">
-  import type { Accent, Size, Status } from "$lib/types";
+  import type { Accent, BadgeSize, BadgeType, ButtonSize, LinkIconPlace, Status } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     setThemeable,
@@ -34,8 +34,6 @@
   import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
   import "$lib/dsfr/DsfrSegmented.svelte";
 
-  type BadgeSize = Extract<Size, "sm" | "md">;
-  type BadgeType = "default" | "accent" | "status";
   interface Badge {
     label: string;
     accent?: Accent;
@@ -48,11 +46,9 @@
     type?: BadgeType;
   }
 
-  type LinkSize = Extract<Size, "sm" | "md" | "lg">;
-  type IconPlace = "left" | "right";
   interface Lien {
     label: string;
-    size?: LinkSize;
+    size?: ButtonSize;
     id?: string;
     disabled?: boolean;
     blank?: boolean;
@@ -60,7 +56,7 @@
     download?: string;
     hasIcon?: boolean;
     icon?: string;
-    iconPlace?: IconPlace;
+    iconPlace?: LinkIconPlace;
     neutral?: boolean;
   }
 
@@ -96,7 +92,7 @@
     /** Permet d'afficher un contrôle segmenté pour filtrer les fonctionnalités */
     avecControleSegmente?: boolean;
     /** Taille du contrôle segmenté (default: md) */
-    tailleControleSegmente?: Extract<Size, "sm" | "md">;
+    tailleControleSegmente?: BadgeSize;
     /** Les éléments du contrôle segmenté */
     elementsDuControleSegmente?: Segmented[];
     /** Fonctionnalités de la carte */

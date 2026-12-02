@@ -8,9 +8,9 @@
 
   const CLE_LOCAL_STORAGE = "lab-anssi-ui-kit-msc-bandeau-affichage";
 
-  type visibilite = "visible" | "invisible";
-  let affichage: visibilite = $state(
-    (localStorage.getItem(CLE_LOCAL_STORAGE) as visibilite) || "visible",
+  type Visibilite = "visible" | "invisible";
+  let affichage: Visibilite = $state(
+    (localStorage.getItem(CLE_LOCAL_STORAGE) as Visibilite) || "visible",
   );
 
   const croix = srcAsset("/icones/croix-blanche.svg");
