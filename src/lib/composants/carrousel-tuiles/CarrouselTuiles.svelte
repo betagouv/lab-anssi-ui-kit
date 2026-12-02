@@ -20,14 +20,14 @@
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrTile from "$lib/dsfr/DsfrTile.svelte";
 
-  interface Props {
+  export interface CarrouselTuilesProps {
     tuiles?: Tuiles;
     fond?: "clair" | "sombre";
     children?: Snippet;
   }
 
   // eslint-disable-next-line svelte/no-unused-props
-  let { tuiles = [], fond = "clair" }: Props = $props();
+  let { tuiles = [], fond = "clair" }: CarrouselTuilesProps = $props();
 
   setThemeable($host());
 

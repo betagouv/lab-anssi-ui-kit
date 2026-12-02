@@ -15,12 +15,12 @@
   import { onDestroy, tick } from "svelte";
   import SommaireBureau from "$lib/composants/blog/SommaireBureau.svelte";
 
-  interface Props {
+  export interface PageCrispProps {
     contenu: string;
     tableDesMatieres: TableDesMatieres;
   }
 
-  let { contenu, tableDesMatieres }: Props = $props();
+  let { contenu, tableDesMatieres }: PageCrispProps = $props();
 
   let composant: HTMLDivElement | undefined = $state();
   let observateurDIntersection: IntersectionObserver;

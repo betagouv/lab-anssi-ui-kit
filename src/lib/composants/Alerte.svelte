@@ -11,13 +11,13 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  interface Props {
+  export interface AlerteProps {
     description?: string;
     type?: "information" | "erreur";
     fermable?: boolean;
   }
 
-  let { description = undefined, type = "information", fermable = true }: Props = $props();
+  let { description = undefined, type = "information", fermable = true }: AlerteProps = $props();
 
   let estOuvert = $state(true);
 </script>

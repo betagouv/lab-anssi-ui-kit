@@ -1,12 +1,12 @@
 <script lang="ts">
   import { srcAsset } from "$lib/assets/assets";
 
-  interface Props {
+  export interface ListeDeroulanteProps {
     valeur: string;
     options: { label: string; valeur: unknown }[];
   }
 
-  let { valeur = $bindable(), options }: Props = $props();
+  let { valeur = $bindable(), options }: ListeDeroulanteProps = $props();
 </script>
 
 <div class="conteneur-liste-deroulante">

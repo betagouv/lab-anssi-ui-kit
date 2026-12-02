@@ -3,10 +3,10 @@
 
   const chevronDroite = srcAsset("/icones/chevron-noir.svg");
 
-  interface Props {
+  export interface AccueilSuiteCyberProps {
     service?: string;
   }
-  const { service = "" }: Props = $props();
+  const { service = "" }: AccueilSuiteCyberProps = $props();
 
   const classService = $derived.by(() => {
     if (service === "MonAideCyber") {

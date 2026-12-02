@@ -17,14 +17,19 @@
 
   const estLien = (noeud: NoeudFilAriane): noeud is Lien => (noeud as Lien).href !== undefined;
 
-  interface Props {
+  export interface BandeauTitreProps {
     titre?: string;
     description?: string;
     filAriane?: NoeudFilAriane[];
     infosTag?: InfosTag | null;
   }
 
-  let { titre = undefined, description = "", filAriane = [], infosTag = null }: Props = $props();
+  let {
+    titre = undefined,
+    description = "",
+    filAriane = [],
+    infosTag = null,
+  }: BandeauTitreProps = $props();
 
   let filArianeVisible = $state(window.matchMedia("(min-width: 576px)").matches);
 </script>

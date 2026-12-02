@@ -1,9 +1,9 @@
 <script lang="ts">
-  interface Props {
+  export interface FlecheProps {
     direction?: "gauche" | "droite";
   }
 
-  let { direction = "gauche" }: Props = $props();
+  let { direction = "gauche" }: FlecheProps = $props();
 </script>
 
 <svg

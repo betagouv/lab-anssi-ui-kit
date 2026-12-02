@@ -21,7 +21,7 @@
 
   import Icone from "$lib/composants/Icone.svelte";
 
-  interface Props {
+  export interface LienProps {
     titre?: string;
     href: string;
     variante: "primaire" | "tertiaire" | "tertiaire-sans-bordure";
@@ -45,7 +45,7 @@
     positionIcone = "sans",
     actif = true,
     largeurMaximale = false,
-  }: Props = $props();
+  }: LienProps = $props();
 </script>
 
 <a

@@ -25,11 +25,11 @@
   const logoMSS = srcAsset("/icones/MSS.svg");
   const logoMAC = srcAsset("/icones/MAC.svg");
 
-  interface Props {
+  export interface SuiteCyberProps {
     sourceUtm?: string;
   }
 
-  let { sourceUtm }: Props = $props();
+  let { sourceUtm }: SuiteCyberProps = $props();
   let estOuvert: boolean = $state(false);
 
   $effect(() => {

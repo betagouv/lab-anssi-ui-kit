@@ -20,7 +20,7 @@
 
   import Etape from "$lib/composants/marelle/Etape.svelte";
 
-  interface Props {
+  export interface MarelleProps {
     /** Titre affiché en haut de la brique Marelle */
     titre?: string;
     /** Balise Hn du titre du composant (default: h3) */
@@ -39,7 +39,7 @@
     etapesmarelle = [],
     baliseSousTitre,
     action,
-  }: Props = $props();
+  }: MarelleProps = $props();
 
   setThemeable($host());
 </script>

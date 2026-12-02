@@ -15,13 +15,17 @@
   import CarteArticle from "$lib/composants/blog/CarteArticle.svelte";
   import ListeDeroulante from "$lib/composants/blog/ListeDeroulante.svelte";
 
-  interface Props {
+  export interface ListeArticlesProps {
     articles: ResumeArticle[];
     categories: CategoriesArticle;
     idCategorieChoisie?: string;
   }
 
-  let { articles, categories, idCategorieChoisie = $bindable("tous") }: Props = $props();
+  let {
+    articles,
+    categories,
+    idCategorieChoisie = $bindable("tous"),
+  }: ListeArticlesProps = $props();
 
   const optionsFiltrage = $derived([
     { label: "Tous les articles", valeur: "tous" },

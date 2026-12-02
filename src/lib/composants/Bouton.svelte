@@ -18,7 +18,7 @@
 
   import Icone from "$lib/composants/Icone.svelte";
 
-  interface Props {
+  export interface BoutonProps {
     titre?: string;
     variante: "primaire" | "tertiaire" | "tertiaire-sans-bordure";
     taille: "sm" | "md" | "lg";
@@ -36,7 +36,7 @@
     positionIcone = "sans",
     actif = true,
     largeurMaximale = false,
-  }: Props = $props();
+  }: BoutonProps = $props();
 </script>
 
 <button

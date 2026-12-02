@@ -14,7 +14,7 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  interface Props {
+  export interface TagProps {
     label?: string;
     couleurTexte: string | undefined;
     couleurFond: string | undefined;
@@ -30,7 +30,7 @@
     taille = "sm",
     type = "defaut",
     presse = false,
-  }: Props = $props();
+  }: TagProps = $props();
   let selectionne = $derived(presse);
 
   const bascule = () => {

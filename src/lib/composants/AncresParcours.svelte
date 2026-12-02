@@ -15,12 +15,12 @@
     cible: string;
   };
 
-  interface Props {
+  export interface AncresParcoursProps {
     ancres: Ancre[];
     indexActif?: number;
   }
 
-  let { ancres, indexActif = 0 }: Props = $props();
+  let { ancres, indexActif = 0 }: AncresParcoursProps = $props();
   let scrollStart = $state(false);
   let scrollEnd = $state(true);
 

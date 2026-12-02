@@ -15,7 +15,7 @@
 
   import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
 
-  interface Props {
+  export interface EtapeProps {
     /** Index de l'étape */
     index: number;
     /** Contenu de l'étape */
@@ -24,7 +24,7 @@
     baliseTitre?: "h3" | "h4" | "h5";
   }
 
-  let { index, etapeMarelle, baliseTitre = "h4" }: Props = $props();
+  let { index, etapeMarelle, baliseTitre = "h4" }: EtapeProps = $props();
 
   const pair = $derived((index + 1) % 2 === 0);
 </script>
