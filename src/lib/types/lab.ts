@@ -1,13 +1,24 @@
 /**
- * Le fichier `commun.ts` contient des types communs partagés entre plusieurs composants d'un même "scope".
- * Ces `types` peuvent être utilisés pour assurer la cohérence et la réutilisabilité au sein de ce scope.
+ * Types métier partagés entre les composants Lab ANSSI.
+ *
+ * Ces types sont spécifiques aux composants custom du Lab (pas les wrappers DSFR).
  */
-import type { Image } from "./global";
 
 export type Action = {
   titre: string;
   lien: string;
   target?: "_self" | "_blank" | "_parent" | "_top";
+};
+
+export type Image = {
+  lien: string;
+  alt: string;
+};
+
+export type Video = {
+  source: string;
+  sourcesoustitres?: string;
+  imagedecouverture?: string;
 };
 
 export type Tuiles = {
@@ -61,21 +72,3 @@ export type ResumeArticle = {
 };
 
 export type CategoriesArticle = Record<string, InfosTag>;
-
-export type Kind =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "tertiary-no-outline"
-  | "inverted-primary"
-  | "inverted-secondary"
-  | "inverted-tertiary"
-  | "inverted-tertiary-no-outline";
-
-export type TranslateLanguage = {
-  active: boolean;
-  id: string;
-  name: string;
-  locale: string;
-  href: string;
-};

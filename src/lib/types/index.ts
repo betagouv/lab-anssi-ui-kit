@@ -1,2 +1,2 @@
-export type * from "./global";
-export type * from "./commun";
+export type * from "./dsfr";
+export type * from "./lab";
