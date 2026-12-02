@@ -13,12 +13,10 @@
 />
 
 <script lang="ts">
+  import type { HeadingLevel, HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-
-  type Markup = "h2" | "h3" | "h4" | "h5";
-  type Level = 2 | 3 | 4 | 5;
   interface Props {
     /** Titre de l'indicateur d'étapes */
     title: string;
@@ -29,14 +27,14 @@
     /** Nombre d'étapes */
     stepCount: number;
     /** Niveau du titre (défaut: 2) */
-    level?: Level;
+    level?: HeadingLevel;
     /** Si true, masque les textes de détail en lien avec l'étape suivante  */
     hideDetails?: boolean;
   }
 
   let { title, nextStep, currentStep, stepCount, level = 2, hideDetails = false }: Props = $props();
-  let markup: Markup = $derived.by(
-    () => ([2, 3, 4, 5].includes(level) ? `h${level}` : `h2`) as Markup,
+  let markup: HeadingMarkup = $derived.by(
+    () => ([2, 3, 4, 5].includes(level) ? `h${level}` : `h2`) as HeadingMarkup,
   );
 </script>
 
