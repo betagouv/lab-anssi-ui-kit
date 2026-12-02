@@ -1,14 +1,14 @@
 <script lang="ts">
   import type { Image } from "$lib/types";
 
-  interface Props {
+  export interface TuileProps {
     titre: string;
     illustration: Image;
     contenu: string;
     position?: "premiere" | "derniere" | null;
   }
 
-  let { titre, illustration, contenu, position = null }: Props = $props();
+  let { titre, illustration, contenu, position = null }: TuileProps = $props();
 </script>
 
 <div class="tuile {position ?? ''}">

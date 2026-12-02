@@ -1,9 +1,9 @@
 <script lang="ts">
-  interface Props {
+  export interface LienExterneProps {
     couleur?: string | undefined;
   }
 
-  let { couleur = undefined }: Props = $props();
+  let { couleur = undefined }: LienExterneProps = $props();
 </script>
 
 <svg

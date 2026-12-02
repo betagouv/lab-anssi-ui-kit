@@ -9,12 +9,12 @@
     classeTracking: string;
   };
 
-  interface Props {
+  export interface LiensSuiteCyberProps {
     titre: string;
     services: Service[];
   }
 
-  let { titre, services }: Props = $props();
+  let { titre, services }: LiensSuiteCyberProps = $props();
 </script>
 
 <div class="bloc">

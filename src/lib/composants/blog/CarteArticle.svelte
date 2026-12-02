@@ -3,12 +3,12 @@
   import Tag from "$lib/composants/Tag.svelte";
   import Fleche from "$lib/composants/icones/Fleche.svelte";
 
-  interface Props {
+  export interface CarteArticleProps {
     article: ResumeArticle;
     categorie: InfosTag;
   }
 
-  let { article, categorie }: Props = $props();
+  let { article, categorie }: CarteArticleProps = $props();
 </script>
 
 <a class="carte-article" href={article.href}>

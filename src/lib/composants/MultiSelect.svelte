@@ -32,7 +32,7 @@
     value: string;
     label: string;
   };
-  interface Props {
+  export interface MultiSelectProps {
     /** Attribut id de la liste déroulante */
     id: string;
     /** Libellé de la liste déroulante */
@@ -71,7 +71,7 @@
     validMessage,
     onvaluechanged,
     onvalueschanged,
-  }: Props = $props();
+  }: MultiSelectProps = $props();
 
   const statusClass = $derived.by(() => {
     if (status === "valid") return "fr-select-group--valid";

@@ -22,7 +22,7 @@
     href?: string;
   };
 
-  interface Props {
+  export interface FiltresCatalogueProps {
     /** Variante d'affichage : `"filtres"` pour des radio buttons, `"liens"` pour des ancres. */
     type?: "filtres" | "liens";
     /** Liste des éléments à afficher (liens ou filtres). */
@@ -47,7 +47,7 @@
     valeur,
     onvaleurachangee,
     type = "filtres",
-  }: Props = $props();
+  }: FiltresCatalogueProps = $props();
 
   const elementsEffectifs = $derived(filtres ?? elements);
   const elementActifEffectif = $derived(valeur ?? elementActif);

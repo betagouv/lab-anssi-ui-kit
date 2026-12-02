@@ -9,11 +9,11 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  interface Props {
+  export interface NavigationPiedDePageProps {
     conforme?: boolean;
   }
 
-  let { conforme = false }: Props = $props();
+  let { conforme = false }: NavigationPiedDePageProps = $props();
 </script>
 
 <div class="conteneur-navigation-pied-de-page">

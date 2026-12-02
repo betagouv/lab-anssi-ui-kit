@@ -18,7 +18,7 @@
     compteur?: number | null;
     actif?: boolean;
   };
-  interface Props {
+  export interface ReactionsProps {
     /** Liste des réactions */
     reactions?: Reaction[];
     /** Style des boutons de réaction<br>Valeurs :<br>- tertiaire : boutons avec bordure<br>- tertiaire-sans-bordure : boutons sans bordure */
@@ -40,7 +40,7 @@
     tooltipId,
     onajouteReaction,
     onsupprimeReaction,
-  }: Props = $props();
+  }: ReactionsProps = $props();
 
   let tooltipShown = $state(false);
   let popoverShown = $state(false);

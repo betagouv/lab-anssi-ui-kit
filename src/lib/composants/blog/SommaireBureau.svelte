@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { TableDesMatieres } from "$lib/types";
 
-  interface Props {
+  export interface SommaireBureauProps {
     tableDesMatieres: TableDesMatieres;
     /** Callback appelé lorsqu'une ancre est ouverte */
     onancreOuverte?: (ancre: string) => void;
   }
 
-  let { tableDesMatieres, onancreOuverte }: Props = $props();
+  let { tableDesMatieres, onancreOuverte }: SommaireBureauProps = $props();
 
   const ouvreEntree = (ancre: string) => {
     onancreOuverte?.(ancre);

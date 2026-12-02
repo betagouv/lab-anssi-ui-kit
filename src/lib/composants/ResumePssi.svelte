@@ -6,11 +6,11 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  interface Props {
+  export interface ResumePssiProps {
     nomService: string;
   }
 
-  let { nomService }: Props = $props();
+  let { nomService }: ResumePssiProps = $props();
 </script>
 
 <p>

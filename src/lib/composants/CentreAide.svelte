@@ -23,14 +23,14 @@
     id?: string;
   }
 
-  interface Props {
+  export interface CentreAideProps {
     nomService: string;
     liens: string | Lien[];
     /** Callback appelé lorsqu'un lien est cliqué */
     onlienclique?: (detail: { target: EventTarget & HTMLAnchorElement }) => void;
   }
 
-  let { nomService, liens, onlienclique }: Props = $props();
+  let { nomService, liens, onlienclique }: CentreAideProps = $props();
 
   setThemeable($host());
 

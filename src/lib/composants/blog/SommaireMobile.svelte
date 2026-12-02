@@ -3,13 +3,13 @@
   import IconeMenuLateral from "$lib/composants/blog/IconeMenuLateral.svelte";
   import IconeChevronBas from "$lib/composants/blog/IconeChevronBas.svelte";
 
-  interface Props {
+  export interface SommaireMobileProps {
     tableDesMatieres: TableDesMatieres;
     /** Callback appelé lorsqu'une ancre est ouverte */
     onancreOuverte?: (ancre: string) => void;
   }
 
-  let { tableDesMatieres, onancreOuverte }: Props = $props();
+  let { tableDesMatieres, onancreOuverte }: SommaireMobileProps = $props();
 
   let detailsElement: HTMLDetailsElement | undefined = $state();
 

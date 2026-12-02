@@ -15,12 +15,12 @@
     setIconClass,
   } from "$lib/utilitaires";
 
-  interface Props {
+  export interface IconeProps {
     nom: string;
     taille?: "sm" | "md" | "lg" | undefined;
   }
 
-  let { nom, taille = undefined }: Props = $props();
+  let { nom, taille = undefined }: IconeProps = $props();
   let iconClass = $derived(nom && setIconClass(nom));
 </script>
 
