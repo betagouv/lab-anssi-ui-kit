@@ -34,7 +34,7 @@
 
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import type { BadgeSize, HeadingMarkup } from "$lib/types";
+  import { headingLevels, type BadgeSize, type HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
@@ -135,7 +135,7 @@
     return variations !== "none" ? `fr-tile--${variations}` : "";
   });
   const titleTag: HeadingMarkup = $derived.by(
-    () => ([2, 3, 4, 5].includes(markupLevel) ? `h${markupLevel}` : `h3`) as HeadingMarkup,
+    () => (headingLevels.includes(markupLevel) ? `h${markupLevel}` : `h3`) as HeadingMarkup,
   );
   const actionTag = $derived.by(() => {
     return actionMarkup.toString() !== "false" ? actionMarkup : "a";
