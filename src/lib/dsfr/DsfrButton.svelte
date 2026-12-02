@@ -42,7 +42,7 @@
 />
 
 <script lang="ts">
-  import type { Kind, Size } from "$lib/types";
+  import type { ButtonSize, IconPlace, Kind } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     getIconsStyleSheet,
@@ -52,7 +52,6 @@
 
   setThemeable($host());
 
-  type ButtonSize = Extract<Size, "sm" | "md" | "lg">;
   interface Props {
     /** Libellé du bouton */
     label?: string;
@@ -71,7 +70,7 @@
     /** Nom de l'icône dans le bouton */
     icon?: string;
     /** Emplacement de l'icône<br>Si non défini alors que le paramètre icon est défini, bouton avec icône seule, sans label<br>valeurs :<br>- left : icône à gauche du label<br>- right : icône à droite du label */
-    iconPlace?: "only" | "left" | "right";
+    iconPlace?: IconPlace;
     /** Type de balise HTML */
     markup?: "button" | "a" | "input";
     /** Type de bouton */
