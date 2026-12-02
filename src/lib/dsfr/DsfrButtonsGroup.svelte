@@ -16,7 +16,7 @@
 />
 
 <script lang="ts">
-  import type { Size } from "$lib/types";
+  import type { ButtonSize, IconPlace } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -25,8 +25,6 @@
   } from "$lib/utilitaires";
 
   setThemeable($host());
-
-  type ButtonsGroupSize = Extract<Size, "sm" | "md" | "lg">;
   type Button = {
     label: string;
     disabled?: boolean;
@@ -40,11 +38,11 @@
   };
   interface Props {
     /** Taille des boutons */
-    size?: ButtonsGroupSize;
+    size?: ButtonSize;
     /** Les boutons ont une icône */
     hasIcon?: boolean;
     /** Emplacement de l'icône<br>Si non défini alors que le paramètre icon est défini, bouton avec icône seule, sans label<br>valeurs :<br>- left : icône à gauche du label<br>- right : icône à droite du label */
-    iconPlace?: "only" | "left" | "right";
+    iconPlace?: IconPlace;
     /** Type de balise HTML pour la liste du groupe de boutons */
     groupMarkup?: "ul" | "div";
     /** Disposition des boutons<br>Valeurs:<br>- Vertical : les boutons sont disposés les uns en dessous des autres<br>- en ligne : les boutons sont disposés les uns à côté des autres<br>- En ligne à partir du breakpoint sm : les boutons sont disposés les uns à côté des autres à partir du breakpoint sm<br>- En ligne à partir du breakpoint md : les boutons sont disposés les uns à côté des autres à partir du breakpoint md<br>- En ligne à partir du breakpoint lg : les boutons sont disposés les uns à côté des autres à partir du breakpoint lg */

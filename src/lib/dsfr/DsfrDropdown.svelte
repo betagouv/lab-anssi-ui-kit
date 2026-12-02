@@ -19,7 +19,7 @@
 />
 
 <script lang="ts">
-  import type { Kind, Size } from "$lib/types";
+  import type { ButtonKind, ButtonSize, IconPlace } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
   import {
     avecEnregistrementIdempotent,
@@ -31,14 +31,12 @@
 
   setThemeable($host());
 
-  type ButtonKind = Extract<Kind, "tertiary" | "tertiary-no-outline">;
-  type ButtonSize = Extract<Size, "sm" | "md" | "lg">;
   type ButtonItem = {
     label: string;
     id?: string;
     disabled?: boolean;
     icon?: string;
-    iconPlace?: "only" | "left" | "right";
+    iconPlace?: IconPlace;
     href?: string;
     target?: "_self" | "_blank";
     attributes?: Record<string, string>;
@@ -60,7 +58,7 @@
     /** Détermine si le bouton est un bouton d'action. L'activation de cette prop ajoute l'attribut `aria-expanded` sur le composant. */
     buttonIcon?: string;
     /** Emplacement de l'icône<br>Si non défini alors que le paramètre icon est défini, bouton avec icône seule, sans label<br>valeurs :<br>- left : icône à gauche du label<br>- right : icône à droite du label */
-    buttonIconPlace?: "only" | "left" | "right";
+    buttonIconPlace?: IconPlace;
     /** Type de contenu à afficher dans le dropdown<br>valeurs :<br>- buttons : une liste de boutons<br>- links : une liste de liens<br>- custom : un contenu personnalisé (slot) */
     contentType: "buttons" | "links" | "custom";
     /** Alignement du menu déroulant par rapport au bouton<br>valeurs :<br>- left : aligné à gauche (par défaut)<br>- right : aligné à droite */
