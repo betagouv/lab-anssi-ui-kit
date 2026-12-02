@@ -33,6 +33,7 @@
   import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
   import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
   import "$lib/dsfr/DsfrSegmented.svelte";
+  import type { DsfrSegmentedProps } from "$lib/dsfr/DsfrSegmented.svelte";
 
   interface Badge {
     label: string;
@@ -70,17 +71,9 @@
     rich?: boolean;
   }
 
-  type Segmented = {
-    id: string;
-    label: string;
-    name: string;
-    checked?: boolean;
-    value?: string | number;
-    disabled?: boolean;
-    icon?: string;
-  };
+  type Segmented = DsfrSegmentedProps["elements"][number];
 
-  interface Props {
+  export interface BlocFonctionnalitesProps {
     /** Titre principal */
     titre?: string;
     /** Description du bloc fonctionnalités
@@ -128,7 +121,7 @@
     imagePlaceholder,
     delaiDefilement = 5000,
     activeDefilement = false,
-  }: Props = $props();
+  }: BlocFonctionnalitesProps = $props();
 
   setThemeable($host());
 
@@ -141,7 +134,9 @@
    *
    * @returns true si le tableau est imbriqué, false sinon
    */
-  function estUnTableauImbrique(tableau: Props["fonctionnalites"]): tableau is Fonctionnalite[][] {
+  function estUnTableauImbrique(
+    tableau: BlocFonctionnalitesProps["fonctionnalites"],
+  ): tableau is Fonctionnalite[][] {
     return tableau.length > 0 && Array.isArray(tableau[0]);
   }
 

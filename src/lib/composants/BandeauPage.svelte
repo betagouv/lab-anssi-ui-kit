@@ -23,16 +23,12 @@
 
 <script lang="ts">
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
-  import DsfrBreadcrumb from "$lib/dsfr/DsfrBreadcrumb.svelte";
+  import DsfrBreadcrumb, { type DsfrBreadcrumbProps } from "$lib/dsfr/DsfrBreadcrumb.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
 
-  type BreadcrumbSegment = {
-    id: string;
-    label: string;
-    href: string;
-  };
+  type BreadcrumbSegment = DsfrBreadcrumbProps["segments"][number];
 
-  interface Props {
+  export interface BandeauPageProps {
     /** Titre du bandeau */
     titre?: string;
     /** Balise HTML (Hn) du titre */
@@ -81,7 +77,7 @@
     inverse = false,
     simple = false,
     ficheCatalogue = false,
-  }: Props = $props();
+  }: BandeauPageProps = $props();
 
   const variationSimple = $derived(type === "simple" || simple);
   const variationFiche = $derived(type === "fiche" || ficheCatalogue);
