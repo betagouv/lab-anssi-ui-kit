@@ -16,15 +16,12 @@
 />
 
 <script lang="ts">
-  import type { Accent, Size, Status } from "$lib/types";
+  import type { Accent, BadgeSize, BadgeType, Status } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
     setIconClass,
   } from "$lib/utilitaires";
-
-  type BadgeSize = Extract<Size, "sm" | "md">;
-  type BadgeType = "default" | "accent" | "status";
 
   interface Props {
     label?: string;

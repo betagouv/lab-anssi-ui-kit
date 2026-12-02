@@ -10,15 +10,12 @@
 />
 
 <script lang="ts">
-  import type { Accent, Size, Status } from "$lib/types";
+  import type { Accent, BadgeSize, BadgeType, Status } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
     setIconClass,
   } from "$lib/utilitaires";
-
-  type BadgesGroupSize = Extract<Size, "sm" | "md">;
-  type BadgeType = "default" | "accent" | "status";
   type GroupMarkup = "div" | "ul";
   type Badge = {
     label: string;
@@ -34,7 +31,7 @@
     /** Liste des badges à afficher dans le groupe */
     badges: Badge[];
     /** Taille du badge */
-    size?: BadgesGroupSize;
+    size?: BadgeSize;
     /** Type de balise HTML pour la liste du groupe de badges */
     groupMarkup?: GroupMarkup;
   }

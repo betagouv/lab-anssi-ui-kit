@@ -19,7 +19,7 @@
 />
 
 <script lang="ts">
-  import type { Accent, Size } from "$lib/types";
+  import type { Accent, BadgeSize, TagType } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -28,15 +28,14 @@
   } from "$lib/utilitaires";
   setThemeable($host());
 
-  type TagSize = Extract<Size, "sm" | "md">;
   type Markup = "a" | "button" | "p" | undefined;
   interface Props {
     /** Libellé du tag */
     label?: string;
     /** Type du tag<br>Valeurs :<br>- Défaut : tag non cliquable pour donner une information sur un contenu<br>- Cliquable : Le tag cliquable donne accès à une page avec des contenus associés à ce tag<br>- Sélectionnable : Le tag sélectionnable permet d’activer/désactiver un filtre<br>- Supprimable : Le tag supprimable permet de désactiver un filtre */
-    type?: "default" | "clickable" | "pressable" | "dismissible";
+    type?: TagType;
     /** Taille du tag */
-    size?: TagSize;
+    size?: BadgeSize;
     /** Lien de redirection du tag cliquable */
     href?: string;
     /** Ouvre le lien dans un nouvel onglet */

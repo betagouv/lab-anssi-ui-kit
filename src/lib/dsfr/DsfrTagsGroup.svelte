@@ -12,7 +12,7 @@
 />
 
 <script lang="ts">
-  import type { Accent, Size } from "$lib/types";
+  import type { Accent, BadgeSize, TagType } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -20,13 +20,11 @@
   } from "$lib/utilitaires";
   setThemeable($host());
 
-  type TagsGroupSize = Extract<Size, "sm" | "md">;
-  type TagType = "default" | "clickable" | "pressable" | "dismissible";
   type TagMarkup = "a" | "button" | "p";
   type Tag = {
     label: string;
     accent?: Accent;
-    size: TagsGroupSize;
+    size: BadgeSize;
     href: string;
     icon: string;
     pressed: boolean;
@@ -41,9 +39,9 @@
     /** Liste des tags à afficher dans le groupe */
     tags: Tag[];
     /** Type des tags dans le groupe */
-    type?: "default" | "clickable" | "pressable" | "dismissible";
+    type?: TagType;
     /** Taille des tags dans le groupe */
-    size?: TagsGroupSize;
+    size?: BadgeSize;
     /** Type de balise HTML pour la liste du groupe de tags */
     groupMarkup?: GroupMarkup;
     /** Si true, ajoute une icone dans le titre des onglets */
