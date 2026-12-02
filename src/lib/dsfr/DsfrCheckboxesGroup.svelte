@@ -37,20 +37,16 @@
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
+  import type { DsfrCheckboxProps } from "./DsfrCheckbox.svelte";
+
   type CheckboxesSize = Extract<Size, "sm" | "md">;
   type SelectedValues = string[];
-  type Checkbox = {
-    label: string;
-    id: string;
-    name?: string;
-    value: string;
-    hint?: string;
-    disabled?: boolean;
-    form?: string;
-    required?: boolean;
-  };
+  type Checkbox = Pick<
+    DsfrCheckboxProps,
+    "label" | "id" | "name" | "value" | "hint" | "disabled" | "form" | "required"
+  >;
 
-  interface Props {
+  export interface DsfrCheckboxesGroupProps {
     /** Attribut id du formulaire */
     id: string;
     /** Légende de l'ensemble des checkboxes */
@@ -108,7 +104,7 @@
     legendSize,
     legendWeight,
     onvalueschanged,
-  }: Props = $props();
+  }: DsfrCheckboxesGroupProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

@@ -17,6 +17,7 @@
 
 <script lang="ts">
   import type { ButtonSize, IconPlace } from "$lib/types";
+  import type { DsfrButtonProps } from "./DsfrButton.svelte";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -25,18 +26,13 @@
   } from "$lib/utilitaires";
 
   setThemeable($host());
-  type Button = {
-    label: string;
-    disabled?: boolean;
-    icon?: string;
-    id?: string;
-    kind?: string;
-    preset?: string;
-    title?: string;
-    href?: string;
-    blank?: boolean;
-  };
-  interface Props {
+
+  type Button = Pick<
+    DsfrButtonProps,
+    "label" | "disabled" | "icon" | "id" | "kind" | "preset" | "title" | "href"
+  > & { blank?: boolean };
+
+  export interface DsfrButtonsGroupProps {
     /** Taille des boutons */
     size?: ButtonSize;
     /** Les boutons ont une icône */
@@ -67,7 +63,7 @@
     align = "left",
     reverse = false,
     buttons = [],
-  }: Props = $props();
+  }: DsfrButtonsGroupProps = $props();
 
   const alignClass = $derived.by(() => {
     if (!inline) return "";

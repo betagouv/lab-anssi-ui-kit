@@ -37,19 +37,15 @@
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
-  type RadiosSize = Extract<Size, "sm" | "md">;
-  type Radio = {
-    id: string;
-    label: string;
-    value?: string;
-    name?: string;
-    hint?: string;
-    disabled?: boolean;
-    form?: string;
-    required?: boolean;
-  };
+  import type { DsfrRadioProps } from "./DsfrRadio.svelte";
 
-  interface Props {
+  type RadiosSize = Extract<Size, "sm" | "md">;
+  type Radio = Pick<
+    DsfrRadioProps,
+    "id" | "label" | "value" | "name" | "hint" | "disabled" | "form" | "required"
+  >;
+
+  export interface DsfrRadiosGroupProps {
     /** Attribut id du formulaire */
     id: string;
     /** Légende de l'ensemble des checkboxes */
@@ -113,7 +109,7 @@
     legendSize,
     legendWeight,
     onvaluechanged,
-  }: Props = $props();
+  }: DsfrRadiosGroupProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

@@ -10,24 +10,18 @@
 />
 
 <script lang="ts">
-  import type { Accent, BadgeSize, BadgeType, Status } from "$lib/types";
+  import type { BadgeSize } from "$lib/types";
+  import type { DsfrBadgeProps } from "./DsfrBadge.svelte";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
     setIconClass,
   } from "$lib/utilitaires";
+
   type GroupMarkup = "div" | "ul";
-  type Badge = {
-    label: string;
-    accent?: Accent;
-    hasIcon?: boolean;
-    hasNoIcon?: boolean;
-    ellipsis?: boolean;
-    icon?: string;
-    status?: Status;
-    type?: BadgeType;
-  };
-  interface Props {
+  type Badge = Omit<DsfrBadgeProps, "size">;
+
+  export interface DsfrBadgesGroupProps {
     /** Liste des badges à afficher dans le groupe */
     badges: Badge[];
     /** Taille du badge */
@@ -36,7 +30,7 @@
     groupMarkup?: GroupMarkup;
   }
 
-  let { badges, size = "md", groupMarkup = "ul" }: Props = $props();
+  let { badges, size = "md", groupMarkup = "ul" }: DsfrBadgesGroupProps = $props();
 
   let sizeClass = $derived(`fr-badges-group--${size}`);
 </script>
