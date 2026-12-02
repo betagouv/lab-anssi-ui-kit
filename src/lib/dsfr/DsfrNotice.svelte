@@ -106,7 +106,7 @@
     linkTitle,
     linkHref,
     blank: linkBlank,
-    buttonLabel,
+    buttonLabel = "Masquer le message",
   }: Props = $props();
 
   let visible = $state(true);
