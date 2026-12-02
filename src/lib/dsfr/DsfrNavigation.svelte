@@ -15,6 +15,7 @@
     setThemeable,
     withIconsStyleSheet,
   } from "$lib/utilitaires";
+  import type { LinkIconPlace } from "$lib/types";
   import { createSlot } from "$lib/directives/actions.svelte";
 
   import DsfrButton from "./DsfrButton.svelte";
@@ -26,7 +27,7 @@
     id?: string;
     label: string;
     href?: string;
-    iconPlace?: "left" | "right";
+    iconPlace?: LinkIconPlace;
     icon?: string;
   };
 

@@ -46,7 +46,7 @@
 />
 
 <script lang="ts">
-  import type { Kind, TranslateLanguage } from "$lib/types";
+  import type { ButtonKind, TranslateLanguage } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     setIconClass,
@@ -59,8 +59,6 @@
   import DsfrSearch from "./DsfrSearch.svelte";
 
   setThemeable($host(), false);
-
-  type ButtonKind = Extract<Kind, "tertiary" | "tertiary-no-outline">;
   type ToolLinkPreset =
     "close" | "tooltip" | "fullscreen" | "display" | "account" | "team" | "briefcase" | "sort";
   type ToolLink = {
