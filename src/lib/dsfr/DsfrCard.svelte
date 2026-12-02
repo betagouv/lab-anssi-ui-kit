@@ -54,7 +54,7 @@
 
   type CardSize = Extract<Size, "sm" | "md" | "lg">;
 
-  interface Props {
+  export interface DsfrCardProps {
     /** Source de l'image */
     src?: string;
     /** L'alternative de l'image */
@@ -166,7 +166,7 @@
     noIcon = false,
     lang,
     hasDownloadIcon = false,
-  }: Props = $props();
+  }: DsfrCardProps = $props();
 
   const enlargeClass = $derived.by(() => {
     if (actionMarkup === "button") return "fr-enlarge-button";

@@ -115,7 +115,7 @@
     rich?: boolean;
   }
 
-  export interface Props {
+  export interface DsfrTableProps {
     /** Titre du tableau */
     caption: string;
     /** Id du tableau */
@@ -295,7 +295,7 @@
     selectedRowKeys,
     disabledRowKeys,
     onselectionchanged,
-  }: Props = $props();
+  }: DsfrTableProps = $props();
 
   // Génère l'en-tête du tableau à partir de `columns` si fournies _(custom API)_, sinon à partir de `table` _(API DSFR)_.
   let computedThead = $derived(

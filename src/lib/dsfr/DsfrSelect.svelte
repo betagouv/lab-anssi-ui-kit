@@ -52,7 +52,7 @@
     options: Option[];
   };
 
-  interface Props {
+  export interface DsfrSelectProps {
     /** Attribut id de la liste déroulante */
     id: string;
     /** Libellé de la liste déroulante */
@@ -122,7 +122,7 @@
     name,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrSelectProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

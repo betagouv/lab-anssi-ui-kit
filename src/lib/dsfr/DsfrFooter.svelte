@@ -51,7 +51,7 @@
     markup: string;
   };
 
-  interface Props {
+  export interface DsfrFooterProps {
     /** Attribut id du pied de page */
     id?: string;
     /** Passe le footer en mode deuil */
@@ -121,7 +121,7 @@
     bottomLinks,
     bottomCopyright,
     compact,
-  }: Props = $props();
+  }: DsfrFooterProps = $props();
 
   /** Liste des liens (non modifiables) */
   const contentLinks: ContentLink[] = [

@@ -34,7 +34,7 @@
   setThemeable($host());
 
   type RadioSize = Extract<Size, "sm" | "md">;
-  interface Props {
+  export interface DsfrRadioProps {
     /** Attribut id du radio */
     id: string;
     /** Attribut name du radio */
@@ -83,7 +83,7 @@
     required,
     internals: _internals,
     onvaluechanged,
-  }: Props = $props();
+  }: DsfrRadioProps = $props();
 
   const richClass = $derived.by(() => {
     return rich && "fr-radio-rich";

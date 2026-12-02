@@ -21,7 +21,7 @@
     href: string;
   };
   type Markup = "a" | "button";
-  interface Props {
+  export interface DsfrBreadcrumbProps {
     /** Attribut 'id' du collapse du fil d'arianne */
     id: string;
     /** Liste des segments du fil d'arianne */
@@ -46,7 +46,7 @@
     buttonLabel,
     inverse,
     hasMarginVariant,
-  }: Props = $props();
+  }: DsfrBreadcrumbProps = $props();
 
   let isExpanded = $state(false);
 

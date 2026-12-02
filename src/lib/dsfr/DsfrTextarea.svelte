@@ -45,7 +45,7 @@
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
-  interface Props {
+  export interface DsfrTextareaProps {
     /** Attribut id du champs de saisie */
     id: string;
     /** Libellé du champs de saisie */
@@ -118,7 +118,7 @@
     onvaluechanged,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrTextareaProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

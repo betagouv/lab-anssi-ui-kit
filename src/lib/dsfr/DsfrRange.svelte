@@ -42,7 +42,7 @@
   type RangeSize = Extract<Size, "sm" | "md">;
   type RangeStatus = "default" | "error";
 
-  interface Props {
+  export interface DsfrRangeProps {
     /** Attribut id de l'input */
     id: string;
     /** Libellé du curseur */
@@ -124,7 +124,7 @@
     onvalue2changed,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrRangeProps = $props();
 
   const decorate = (val: number | string) => `${prefix ?? ""}${val}${suffix ?? ""}`;
 

@@ -42,7 +42,7 @@
 
   type SearchSize = Extract<Size, "md" | "lg">;
 
-  interface Props {
+  export interface DsfrSearchProps {
     /** Attribut 'id' de l'input */
     inputId: string;
     /** Libellé de l'input */
@@ -109,7 +109,7 @@
     onsearch,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrSearchProps = $props();
 
   let hostElement: HTMLElement = $host();
   setThemeable(hostElement);

@@ -58,7 +58,7 @@
     | "witness";
   export type NoticeMarkup = "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-  export interface Props {
+  export interface DsfrNoticeProps {
     /** Titre du bandeau */
     title: string;
     /** Le bandeau a une description */
@@ -107,7 +107,7 @@
     linkHref,
     blank: linkBlank,
     buttonLabel = "Masquer le message",
-  }: Props = $props();
+  }: DsfrNoticeProps = $props();
 
   let visible = $state(true);
 

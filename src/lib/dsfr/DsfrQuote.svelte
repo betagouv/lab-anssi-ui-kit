@@ -24,7 +24,7 @@
   setThemeable($host());
 
   type QuoteSize = Extract<Size, "md" | "lg" | "xl">;
-  interface Props {
+  export interface DsfrQuoteProps {
     /** Texte de la citation */
     text: string;
     /** Taille du texte de citation */
@@ -61,7 +61,7 @@
     alt = "",
     accent,
     sourceUrl,
-  }: Props = $props();
+  }: DsfrQuoteProps = $props();
 
   let accentClass = $derived(accent && `fr-quote--${accent}`);
   let columnClass = $derived(hasImage && `fr-quote--column`);

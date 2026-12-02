@@ -45,7 +45,7 @@
     icon?: string;
   }
 
-  interface Props {
+  export interface DsfrTabsProps {
     /** Si true, ajoute une icone dans le titre des onglets */
     hasIcon?: boolean;
     /** Liste des onglets */
@@ -58,7 +58,7 @@
     ontabchanged?: (detail: { index: number; tab: Tab }) => void;
   }
 
-  let { hasIcon, tabs = [], ariaLabel, activeTabIndex = 0, ontabchanged }: Props = $props();
+  let { hasIcon, tabs = [], ariaLabel, activeTabIndex = 0, ontabchanged }: DsfrTabsProps = $props();
 
   let activeIndex = $derived(activeTabIndex);
 

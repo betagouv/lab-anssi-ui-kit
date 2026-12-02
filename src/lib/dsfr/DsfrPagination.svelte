@@ -30,7 +30,7 @@
     displayedLg?: boolean;
   };
   type PagePosition = "first" | "prev" | "next" | "last" | undefined;
-  interface Props {
+  export interface DsfrPaginationProps {
     /** Liste des pages à afficher dans la pagination */
     pages: PageLink[];
     /** Ajoute des boutons Première et Dernière page */
@@ -70,7 +70,7 @@
     prevAndNextHasLgLabel = false,
     currentPageIndex,
     onpagechange,
-  }: Props = $props();
+  }: DsfrPaginationProps = $props();
 
   const HIDDEN_CLASS = "fr-hidden fr-unhidden-lg";
   const disabledFirst = $derived(currentPageIndex === 1);

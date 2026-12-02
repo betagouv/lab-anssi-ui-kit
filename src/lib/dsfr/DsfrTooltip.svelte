@@ -14,7 +14,7 @@
 
   type TooltipType = "hover" | "click";
 
-  interface Props {
+  export interface DsfrTooltipProps {
     /** Identifiant de l'infobulle */
     id: string;
     /** Contenu texte de l'infobulle */
@@ -25,7 +25,7 @@
 
   setThemeable($host());
 
-  let { id, content, type = "hover" }: Props = $props();
+  let { id, content, type = "hover" }: DsfrTooltipProps = $props();
 
   let placement = $state<"top" | "bottom">("top");
   let translateX = $state(0);

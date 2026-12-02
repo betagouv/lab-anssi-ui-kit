@@ -35,7 +35,7 @@
     icon?: string;
   };
 
-  interface Props {
+  export interface DsfrSegmentedProps {
     /** Taille du contrôle segmenté */
     size?: SegmentedSize;
     /** Légende du contrôle segmenté */
@@ -66,7 +66,7 @@
     elements = [],
     value,
     onvaluechanged,
-  }: Props = $props();
+  }: DsfrSegmentedProps = $props();
 
   // `checked` sert de fallback si `value` n'est pas fourni
   let currentValue = $derived(value ?? elements.find((e) => e.checked)?.value?.toString());

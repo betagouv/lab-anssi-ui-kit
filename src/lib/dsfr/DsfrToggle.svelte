@@ -27,7 +27,7 @@
   setThemeable($host());
 
   type Status = "default" | "valid" | "error";
-  interface Props {
+  export interface DsfrToggleProps {
     /** Attribut id de l'input */
     id: string;
     /** Libellé de l'interrupteur */
@@ -80,7 +80,7 @@
     required,
     onvaluechanged,
     ...restProps
-  }: Props = $props();
+  }: DsfrToggleProps = $props();
 
   const ariaDescribedBy = $derived.by(() => {
     const ids = [];

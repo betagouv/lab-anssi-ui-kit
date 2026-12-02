@@ -38,7 +38,7 @@
     markup?: "a" | "button";
   };
 
-  interface Props {
+  export interface DsfrUserProps {
     /** Attribut 'id' du composant */
     id?: string;
     /** Attribut 'id' du panel déroulant */
@@ -87,7 +87,7 @@
     logoutLabel = "Se déconnecter",
     onlogout,
     onlinkclicked,
-  }: Props = $props();
+  }: DsfrUserProps = $props();
 
   let container: HTMLElement;
   let effectiveAlign = $derived<"left" | "right">(align);

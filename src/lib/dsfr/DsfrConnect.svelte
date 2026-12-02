@@ -15,7 +15,7 @@
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import DsfrLink from "./DsfrLink.svelte";
 
-  interface Props {
+  export interface DsfrConnectProps {
     /** Attribut id du bouton franceConnect */
     id?: string;
     /** Lien du bouton */
@@ -28,7 +28,7 @@
     disabled?: boolean;
   }
 
-  let { id, href, variant = "pro", markup = "a", disabled }: Props = $props();
+  let { id, href, variant = "pro", markup = "a", disabled }: DsfrConnectProps = $props();
 
   const brand = $derived.by(() => {
     switch (variant) {

@@ -67,7 +67,7 @@
     rich?: boolean;
   };
 
-  interface Props {
+  interface DsfrNavigationProps {
     /** Attribut id de la navigation principale */
     id: string;
     /** Attribut aria-label de la navigation principale */
@@ -76,7 +76,7 @@
     items: MenuItem[];
   }
 
-  let { id, ariaLabel, items = [] }: Props = $props();
+  let { id, ariaLabel, items = [] }: DsfrNavigationProps = $props();
 
   const COLLAPSE_ID_PREFIX = "navigation-collapse";
   let openedIndex: number = $state(-1);

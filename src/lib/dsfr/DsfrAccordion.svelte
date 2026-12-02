@@ -16,7 +16,7 @@
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-  interface Props {
+  export interface DsfrAccordionProps {
     /** 'Attribut 'id' du collapse de l'accordéon */
     id: string;
     /** Libellé du bouton */
@@ -29,7 +29,13 @@
     titleMarkupLevel?: HeadingLevel;
   }
 
-  let { isExpanded = false, id, label, content, titleMarkupLevel = 3 }: Props = $props();
+  let {
+    isExpanded = false,
+    id,
+    label,
+    content,
+    titleMarkupLevel = 3,
+  }: DsfrAccordionProps = $props();
 
   let markup: HeadingMarkup = $derived.by(
     () =>

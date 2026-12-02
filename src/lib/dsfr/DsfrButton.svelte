@@ -52,7 +52,7 @@
 
   setThemeable($host());
 
-  interface Props {
+  export interface DsfrButtonProps {
     /** Libellé du bouton */
     label?: string;
     /** Type du bouton */
@@ -113,7 +113,7 @@
     preset,
     internals,
     ...restProps
-  }: Props = $props();
+  }: DsfrButtonProps = $props();
 
   function setButtonType(markup: string) {
     if (markup === "button" || markup === "input") return type;

@@ -22,7 +22,7 @@
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { TextSize, TextWeight } from "$lib/types";
 
-  interface Props {
+  export interface DsfrLabelProps {
     /** Attribut for du label (id du champ associé) */
     for: string;
     /** Texte du label */
@@ -71,7 +71,7 @@
     disabled = false,
     labelSize,
     labelWeight,
-  }: Props = $props();
+  }: DsfrLabelProps = $props();
 </script>
 
 <label

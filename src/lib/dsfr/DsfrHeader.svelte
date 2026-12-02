@@ -79,7 +79,7 @@
     href?: string;
     items?: MenuItem[];
   };
-  interface Props {
+  export interface DsfrHeaderProps {
     /** Attribut id du header */
     id?: string;
     /** Passe le header en mode deuil */
@@ -203,7 +203,7 @@
     hasHeaderTag = true,
     fluid = false,
     ontoolLinkClick,
-  }: Props = $props();
+  }: DsfrHeaderProps = $props();
 
   let openedMenuModal = $state(false);
   let openedSearchModal = $state(false);
