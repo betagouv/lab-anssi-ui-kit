@@ -20,7 +20,7 @@
 />
 
 <script lang="ts">
-  import type { Kind } from "$lib/types";
+  import type { ButtonKind } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
   import {
     avecEnregistrementIdempotent,
@@ -29,8 +29,6 @@
   } from "$lib/utilitaires";
 
   import DsfrButton from "./DsfrButton.svelte";
-
-  type ButtonKind = Extract<Kind, "tertiary" | "tertiary-no-outline">;
   type UserLink = {
     label: string;
     href?: string;

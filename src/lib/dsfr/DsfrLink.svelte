@@ -22,7 +22,7 @@
 />
 
 <script lang="ts">
-  import type { Size } from "$lib/types";
+  import type { ButtonSize, LinkIconPlace } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -31,14 +31,11 @@
   } from "$lib/utilitaires";
 
   setThemeable($host());
-
-  type LinkSize = Extract<Size, "sm" | "md" | "lg">;
-  type IconPlace = "left" | "right";
   interface Props {
     /** Libellé du lien. Optionnel si le slot par défaut est utilisé. */
     label?: string;
     /** Taille du lien */
-    size?: LinkSize;
+    size?: ButtonSize;
     /** Attribut 'id' du lien */
     id?: string;
     /** Le lien est désactivé */
@@ -66,7 +63,7 @@
     /** Nom de l'icône dans le lien */
     icon?: string;
     /** Emplacement de l'icône<br>Si non défini alors que le paramètre icon est défini, lien avec icône seule, sans label<br>valeurs :<br>- left : icône à gauche du label<br>- right : icône à droite du label */
-    iconPlace?: IconPlace;
+    iconPlace?: LinkIconPlace;
     /** Si true, affiche le lien dans une teinte neutre */
     neutral?: boolean;
   }
