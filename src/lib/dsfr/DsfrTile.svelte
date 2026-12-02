@@ -34,13 +34,10 @@
 
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import type { Size } from "$lib/types";
+  import type { BadgeSize, HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-
-  type TitleMarkup = "h2" | "h3" | "h4" | "h5";
-  type TileSize = Extract<Size, "sm" | "md">;
   interface Props {
     /** Titre de la tuile */
     title: string;
@@ -83,7 +80,7 @@
     /** Si true, change l'unité de mesure de l'évaluation automatique du poids en Bytes */
     assessBytes?: boolean;
     /** Taille de la tuile ("md" - default | "sm"). */
-    size?: TileSize;
+    size?: BadgeSize;
     /** Si true, passe la tuile en mode horizontal */
     horizontal?: boolean;
     /** Valeur de breakpoint du passage en mode vertical */
@@ -137,8 +134,8 @@
   const classVariation = $derived.by(() => {
     return variations !== "none" ? `fr-tile--${variations}` : "";
   });
-  const titleTag: TitleMarkup = $derived.by(
-    () => ([2, 3, 4, 5].includes(markupLevel) ? `h${markupLevel}` : `h3`) as TitleMarkup,
+  const titleTag: HeadingMarkup = $derived.by(
+    () => ([2, 3, 4, 5].includes(markupLevel) ? `h${markupLevel}` : `h3`) as HeadingMarkup,
   );
   const actionTag = $derived.by(() => {
     return actionMarkup.toString() !== "false" ? actionMarkup : "a";

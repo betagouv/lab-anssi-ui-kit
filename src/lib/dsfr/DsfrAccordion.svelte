@@ -12,12 +12,10 @@
 />
 
 <script lang="ts">
+  import type { HeadingLevel, HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host());
-
-  type Level = 2 | 3 | 4 | 5;
-  type Markup = "h2" | "h3" | "h4" | "h5";
   interface Props {
     /** 'Attribut 'id' du collapse de l'accordéon */
     id: string;
@@ -28,13 +26,14 @@
     /** L'accordéon est-il ouvert au départ */
     isExpanded?: boolean;
     /** Niveau de balise du titre (ex: 2 pour <h2>) */
-    titleMarkupLevel?: Level;
+    titleMarkupLevel?: HeadingLevel;
   }
 
   let { isExpanded = false, id, label, content, titleMarkupLevel = 3 }: Props = $props();
 
-  let markup: Markup = $derived.by(
-    () => ([2, 3, 4, 5].includes(titleMarkupLevel) ? `h${titleMarkupLevel}` : `h2`) as Markup,
+  let markup: HeadingMarkup = $derived.by(
+    () =>
+      ([2, 3, 4, 5].includes(titleMarkupLevel) ? `h${titleMarkupLevel}` : `h2`) as HeadingMarkup,
   );
 </script>
 
