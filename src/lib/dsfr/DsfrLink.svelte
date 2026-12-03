@@ -66,9 +66,9 @@
     iconPlace?: LinkIconPlace;
     /** Si true, affiche le lien dans une teinte neutre */
     neutral?: boolean;
+    [key: string]: unknown;
   }
 
-  // eslint-disable-next-line svelte/no-unused-props -- assess est exposé via l'API Web Component
   let {
     label,
     size = "md",
@@ -84,6 +84,7 @@
     icon,
     iconPlace = "left",
     neutral,
+    ...restProps
   }: DsfrLinkProps = $props();
 
   const modeTelechargementActif = $derived(download !== undefined);
@@ -109,6 +110,7 @@
   role={disabled ? "link" : undefined}
   target={blank ? "_blank" : "_self"}
   title={blank ? title : undefined}
+  {...restProps}
 >
   {#if modeTelechargementActif && detail}
     <slot>{label}</slot><span class="fr-link__detail">{detail}</span>
