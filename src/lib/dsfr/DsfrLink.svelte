@@ -64,6 +64,8 @@
     icon?: string;
     /** Emplacement de l'icône<br>Si non défini alors que le paramètre icon est défini, lien avec icône seule, sans label<br>valeurs :<br>- left : icône à gauche du label<br>- right : icône à droite du label */
     iconPlace?: LinkIconPlace;
+    /** Classes CSS supplémentaires */
+    class?: string;
     /** Si true, affiche le lien dans une teinte neutre */
     neutral?: boolean;
     [key: string]: unknown;
@@ -84,6 +86,7 @@
     icon,
     iconPlace = "left",
     neutral,
+    class: className = "",
     ...restProps
   }: DsfrLinkProps = $props();
 
@@ -101,6 +104,7 @@
     `fr-link--${size}`,
     iconClass,
     { "fr-link--download": modeTelechargementActif, "fr-link--neutral": neutral },
+    className,
   ]}
   class:fr-link--icon-left={hasIcon && iconPlace === "left"}
   class:fr-link--icon-right={hasIcon && iconPlace === "right"}
