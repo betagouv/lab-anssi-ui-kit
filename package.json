@@ -61,11 +61,11 @@
       "svelte": "./dist/index.js"
     },
     "./dsfr/*": {
-      "types": "./dist/dsfr/*",
+      "types": "./dist/dsfr/*.d.ts",
       "svelte": "./dist/dsfr/*"
     },
     "./composants/*": {
-      "types": "./dist/composants/*",
+      "types": "./dist/composants/*.d.ts",
       "svelte": "./dist/composants/*"
     },
     "./types": {
