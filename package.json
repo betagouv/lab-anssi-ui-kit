@@ -60,6 +60,18 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js"
     },
+    "./dsfr/*": {
+      "types": "./dist/dsfr/*",
+      "svelte": "./dist/dsfr/*"
+    },
+    "./composants/*": {
+      "types": "./dist/composants/*",
+      "svelte": "./dist/composants/*"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    },
     "./dist/webcomponents": {
       "types": "./dist/webcomponents/lab-anssi-ui-kit.jsx.d.ts",
       "import": "./dist/webcomponents/lab-anssi-ui-kit.iife.js"
