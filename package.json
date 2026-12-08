@@ -97,7 +97,7 @@
     "eslint-config-prettier": "~10.1.9",
     "eslint-plugin-storybook": "~10.6.10",
     "eslint-plugin-svelte": "~3.24.1",
-    "globals": "~17.14.0",
+    "globals": "~17.15.0",
     "husky": "~9.1.7",
     "lint-staged": "~17.6.3",
     "playwright": "~1.65.1",
