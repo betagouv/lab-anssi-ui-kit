@@ -103,6 +103,24 @@
       );
     });
 
+    await step("Le résumé est nommé par le libellé et par son propre texte", async () => {
+      const summary = el?.shadowRoot?.querySelector("summary");
+
+      await expect(summary?.getAttribute("aria-labelledby")).toBe(
+        `${args.id}-label ${args.id}-summary`,
+      );
+      await expect(el?.shadowRoot?.getElementById(`${args.id}-label`)?.textContent).toContain(
+        args.label,
+      );
+    });
+
+    await step("Les cases à cocher sont regroupées sous le libellé", async () => {
+      const groupe = el?.shadowRoot?.querySelector(".fr-select__dropdown");
+
+      await expect(groupe?.getAttribute("role")).toBe("group");
+      await expect(groupe?.getAttribute("aria-labelledby")).toBe(`${args.id}-label`);
+    });
+
     await step("L'option pré-sélectionnée est cochée", async () => {
       const checkboxes =
         el?.shadowRoot?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
@@ -154,3 +172,42 @@
 />
 
 <Story name="Désactivé" args={{ disabled: true }} />
+
+<Story
+  name="En erreur"
+  tags={["!autodocs"]}
+  args={{ status: "error", errorMessage: "Message d'erreur" }}
+  play={async ({ args, canvasElement, step }) => {
+    const el = canvasElement.querySelector("lab-anssi-multi-select");
+
+    await step("Le résumé et les cases sont décrits par le message du composant", async () => {
+      const idMessages = `${args.id}-messages`;
+      const summary = el?.shadowRoot?.querySelector("summary");
+      const checkboxes =
+        el?.shadowRoot?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+
+      await expect(el?.shadowRoot?.getElementById(idMessages)).toBeTruthy();
+      await expect(summary?.getAttribute("aria-describedby")).toBe(idMessages);
+      for (const checkbox of checkboxes ?? []) {
+        await expect(checkbox.getAttribute("aria-describedby")).toBe(idMessages);
+      }
+    });
+  }}
+/>
+
+<Story
+  name="Sans libellé"
+  tags={["!autodocs"]}
+  args={{ label: "", hint: "" }}
+  play={async ({ canvasElement, step }) => {
+    const el = canvasElement.querySelector("lab-anssi-multi-select");
+
+    await step("Aucune référence vers un libellé vide", async () => {
+      const summary = el?.shadowRoot?.querySelector("summary");
+      const groupe = el?.shadowRoot?.querySelector(".fr-select__dropdown");
+
+      await expect(summary?.hasAttribute("aria-labelledby")).toBe(false);
+      await expect(groupe?.hasAttribute("aria-labelledby")).toBe(false);
+    });
+  }}
+/>
