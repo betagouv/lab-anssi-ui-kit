@@ -5,7 +5,7 @@ overrides:
   rollup: ">=4.68.8"
   flatted: ">=3.5.1"
   lodash: ">=4.18.0"
-  minimatch: ">=11.0.9"
+  minimatch: ">=11.0.12"
   picomatch: ">=4.0.7"
   axios: ">=1.21.1"
   follow-redirects: ">=1.16.3"
