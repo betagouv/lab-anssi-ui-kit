@@ -112,10 +112,16 @@
     }
     return `${currentValues.length} options sélectionnées`;
   });
+
+  const idLibelle = $derived(`${id}-label`);
+  const idResume = $derived(`${id}-summary`);
+  const idMessages = $derived(`${id}-messages`);
+  const aUnLibelle = $derived(Boolean(label?.trim() || hint?.trim()));
 </script>
 
 <div class={["fr-select-group", statusClass, disabledClass]} aria-disabled={disabled}>
-  <label class="fr-label" for={id}>
+  <!-- svelte-ignore a11y_label_has_associated_control (details n'est pas labellisable : le libellé nomme le summary et le groupe de cases via aria-labelledby) -->
+  <label class="fr-label" id={idLibelle}>
     {label}
     {#if hint}
       <span class="fr-hint-text">{hint}</span>
@@ -123,7 +129,6 @@
   </label>
   <details
     class="fr-select"
-    aria-describedby={status ? `${id}-messages` : undefined}
     {id}
     bind:open
     name={id}
@@ -134,6 +139,9 @@
   >
     <summary
       bind:this={summary}
+      id={idResume}
+      aria-labelledby={aUnLibelle ? `${idLibelle} ${idResume}` : undefined}
+      aria-describedby={status ? idMessages : undefined}
       aria-disabled={disabled}
       tabindex={disabled ? -1 : undefined}
       onclick={closeDropdown}
@@ -141,20 +149,26 @@
     >
       {message}
     </summary>
-    <div class="fr-select__dropdown" use:stopPropagation use:trapFocus>
-      {#each options as { id, value, label } (id)}
+    <div
+      class="fr-select__dropdown"
+      role="group"
+      aria-labelledby={aUnLibelle ? idLibelle : undefined}
+      use:stopPropagation
+      use:trapFocus
+    >
+      {#each options as { id: idOption, value, label: libelleOption } (idOption)}
         <div class={["fr-fieldset__element", "fr-fieldset__element--inline"]}>
           <div class={["fr-checkbox-group", "fr-checkbox-group--sm"]}>
             <input
               type="checkbox"
-              {id}
+              id={idOption}
               {disabled}
               {value}
               bind:group={currentValues}
-              aria-describedby={status ? `${id}-messages` : undefined}
+              aria-describedby={status ? idMessages : undefined}
             />
-            <label class="fr-label" for={id}>
-              {label}
+            <label class="fr-label" for={idOption}>
+              {libelleOption}
               {#if hint}
                 <span class="fr-hint-text">{hint}</span>
               {/if}
