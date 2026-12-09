@@ -36,17 +36,17 @@ export function createFormValidation() {
    * Met à jour l'état local et le message d'erreur si l'utilisateur a interagi avec le champ.
    */
   function updateValidity() {
-    if (!internals || !formControlElement) return;
+    if (!formControlElement) return;
 
     if (customValidityMessage) {
-      internals.setValidity({ customError: true }, customValidityMessage, formControlElement);
+      internals?.setValidity({ customError: true }, customValidityMessage, formControlElement);
 
       if (hasInteracted) {
         localStatus = "error";
         localErrorMessage = customValidityMessage;
       }
     } else if (!formControlElement.validity.valid) {
-      internals.setValidity(
+      internals?.setValidity(
         formControlElement.validity,
         formControlElement.validationMessage,
         formControlElement,
@@ -57,7 +57,7 @@ export function createFormValidation() {
         localErrorMessage = formControlElement.validationMessage;
       }
     } else {
-      internals.setValidity({});
+      internals?.setValidity({});
 
       if (hasInteracted) {
         localStatus = "default";
@@ -152,12 +152,12 @@ export function createFormValidation() {
    * @param {boolean} bypassNativeValidation - Permet de "bypasser" la validation native
    */
   function syncFormValue(value: string | undefined, bypassNativeValidation = false) {
-    if (!internals || !formControlElement) return;
+    if (!formControlElement) return;
 
-    internals.setFormValue(value ?? "");
+    internals?.setFormValue(value ?? "");
 
     if (bypassNativeValidation) {
-      internals.setValidity({});
+      internals?.setValidity({});
     } else {
       updateValidity();
     }
@@ -170,14 +170,16 @@ export function createFormValidation() {
    * @returns Fonction de cleanup pour retirer les listeners
    */
   function attachListeners() {
-    if (!host || !internals) return;
+    if (host) {
+      host.addEventListener("invalid", handleInvalid);
+    }
 
-    host.addEventListener("invalid", handleInvalid);
-    internals.form?.addEventListener("reset", handleFormReset);
+    const form = internals?.form ?? formControlElement?.form;
+    form?.addEventListener("reset", handleFormReset);
 
     return () => {
       host?.removeEventListener("invalid", handleInvalid);
-      internals?.form?.removeEventListener("reset", handleFormReset);
+      form?.removeEventListener("reset", handleFormReset);
     };
   }
 
