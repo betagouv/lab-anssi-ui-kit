@@ -90,10 +90,14 @@
   ]}
 >
   <div class="lab-anssi-carrousel-tuiles__wrapper">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div
       class="lab-anssi-carrousel-tuiles__conteneur"
       bind:this={elementCarrousel}
       onscroll={gereLetatDuScroll}
+      tabindex="0"
+      role="region"
+      aria-label="Contenu du carrousel"
     >
       <slot>
         {#each tuiles as tuile, idx (idx)}
