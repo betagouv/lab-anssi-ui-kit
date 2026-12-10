@@ -150,6 +150,7 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/focus";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/hover";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/cursor";
+  @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/disabled";
   @import "@gouvfr/dsfr/src/dsfr/core/style/typography/module/paragraph";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";

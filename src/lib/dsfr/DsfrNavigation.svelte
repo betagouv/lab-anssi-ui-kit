@@ -267,7 +267,7 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/src/dsfr/core/style/collapse/module";
-  @import "@gouvfr/dsfr/src/dsfr/core/style/spacing/module";
+  @import "@gouvfr/dsfr/src/dsfr/core/style/spacing/module/margin";
   @import "@gouvfr/dsfr/src/dsfr/core/style/grid/module";
   @import "@gouvfr/dsfr/src/dsfr/core/style/scheme";
   @include _core-scheme;

@@ -159,7 +159,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/index";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/link";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/button";
-  @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/input";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/focus";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/hover";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/cursor";

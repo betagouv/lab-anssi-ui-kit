@@ -290,6 +290,7 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/link";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/focus";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/hover";
+  @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/cursor";
   @import "@gouvfr/dsfr/src/dsfr/core/style/action/module/enlarge";
   @import "@gouvfr/dsfr/src/dsfr/core/style/typography/module/heading";
   @import "@gouvfr/dsfr/src/dsfr/core/style/typography/module/paragraph";
@@ -297,7 +298,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/src/dsfr/core/style/grid/module";
-  @import "@gouvfr/dsfr/src/dsfr/core/style/outdated";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/logo/logo.main.css";
   @import "@gouvfr/dsfr/dist/component/footer/footer.main.css";

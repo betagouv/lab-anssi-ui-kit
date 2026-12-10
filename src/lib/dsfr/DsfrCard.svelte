@@ -294,8 +294,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
   @import "@gouvfr/dsfr/src/dsfr/core/style/media/module";
-  @import "@gouvfr/dsfr/src/dsfr/core/style/spacing/module/margin";
-  @import "@gouvfr/dsfr/src/dsfr/core/style/spacing/module/elevation";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/link/link.main.css";
   @import "@gouvfr/dsfr/dist/component/card/card.main.css";
