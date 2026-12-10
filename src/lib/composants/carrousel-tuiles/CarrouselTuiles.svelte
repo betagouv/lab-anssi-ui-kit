@@ -3,6 +3,7 @@
     props: {
       tuiles: { attribute: "tuiles", type: "Array" },
       fond: { attribute: "fond", type: "String" },
+      regionLabel: { attribute: "region-label", type: "String" },
     },
     extend: avecEnregistrementIdempotent("lab-anssi-carrousel-tuiles", withIconsStyleSheet),
   }}
@@ -23,11 +24,17 @@
   export interface CarrouselTuilesProps {
     tuiles?: Tuiles;
     fond?: "clair" | "sombre";
+    /** Nom accessible de la région qui contient les tuiles */
+    regionLabel?: string;
     children?: Snippet;
   }
 
   // eslint-disable-next-line svelte/no-unused-props
-  let { tuiles = [], fond = "clair" }: CarrouselTuilesProps = $props();
+  let {
+    tuiles = [],
+    fond = "clair",
+    regionLabel = "Contenu du carrousel",
+  }: CarrouselTuilesProps = $props();
 
   setThemeable($host());
 
@@ -97,7 +104,7 @@
       onscroll={gereLetatDuScroll}
       tabindex="0"
       role="region"
-      aria-label="Contenu du carrousel"
+      aria-label={regionLabel}
     >
       <slot>
         {#each tuiles as tuile, idx (idx)}
