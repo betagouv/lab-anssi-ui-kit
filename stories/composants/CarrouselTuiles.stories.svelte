@@ -77,6 +77,19 @@
           defaultValue: { summary: '"clair"' },
         },
       },
+      regionLabel: {
+        description:
+          "Nom accessible de la région qui contient les tuiles. À personnaliser lorsque plusieurs carrousels sont présents sur la même page, afin que chaque région ait un nom unique.",
+        control: {
+          type: "text",
+        },
+        table: {
+          type: {
+            summary: "string",
+          },
+          defaultValue: { summary: '"Contenu du carrousel"' },
+        },
+      },
       slotDefault: {
         name: "default",
         description: "Tuiles personnalisées (remplace les tuiles générées par la prop `tuiles`)",
@@ -90,8 +103,8 @@
   type Args = ComponentProps<CarrouselTuiles>;
 </script>
 
-{#snippet template(args: Args)}
-  <lab-anssi-carrousel-tuiles {...args}></lab-anssi-carrousel-tuiles>
+{#snippet template({ regionLabel, ...args }: Args)}
+  <lab-anssi-carrousel-tuiles {...args} region-label={regionLabel}></lab-anssi-carrousel-tuiles>
 {/snippet}
 
 <Story
@@ -124,6 +137,24 @@
       await expect(boutonPrecedent).toBeTruthy();
       await expect(boutonSuivant).toBeTruthy();
       await expect(boutonPrecedent?.disabled).toBe(true);
+    });
+
+    await step("La région porte le nom accessible par défaut", async () => {
+      const region = el?.shadowRoot?.querySelector('[role="region"]');
+      await expect(region).toHaveAccessibleName("Contenu du carrousel");
+    });
+  }}
+/>
+
+<Story
+  name="Avec un nom de région personnalisé"
+  args={{ regionLabel: "Les atouts de MonAideCyber" }}
+  play={async ({ canvasElement, step }) => {
+    const el = canvasElement.querySelector("lab-anssi-carrousel-tuiles");
+
+    await step("La région porte le nom accessible fourni", async () => {
+      const region = el?.shadowRoot?.querySelector('[role="region"]');
+      await expect(region).toHaveAccessibleName("Les atouts de MonAideCyber");
     });
   }}
 />
