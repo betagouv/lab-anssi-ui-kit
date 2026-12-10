@@ -46,7 +46,7 @@
         estOuvert = !estOuvert;
       }}
     >
-      <img src={gauffre} alt="La Suite cyber" />
+      <img src={gauffre} alt="" />
       <span class="sr-only">La Suite cyber</span>
     </button>
 
