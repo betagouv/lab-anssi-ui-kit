@@ -138,13 +138,20 @@ pnpm add -D @lab-anssi/ui-kit@latest
 
 #### Import
 
-Les composants sont importables directement depuis le point d’entrée du package :
+Pour un **tree-shaking optimal**, préférez l’import direct du composant :
+
+```ts
+import Alerte from "@lab-anssi/ui-kit/composants/Alerte.svelte";
+import DsfrButton from "@lab-anssi/ui-kit/dsfr/DsfrButton.svelte";
+```
+
+L’import groupé depuis le barrel reste disponible, mais charge l’ensemble des composants dans le graphe de modules :
 
 ```ts
 import { Alerte, CentreAide, ResumePssi } from "@lab-anssi/ui-kit";
 ```
 
-Ils sont compilés par [`@sveltejs/package`](https://svelte.dev/docs/kit/packaging) et bénéficient du tree-shaking : seuls les composants importés sont inclus dans votre bundle final.
+Les composants sont compilés par [`@sveltejs/package`](https://svelte.dev/docs/kit/packaging).
 
 #### Feuilles de styles
 
@@ -165,7 +172,7 @@ Certains composants DSFR nécessitent des feuilles de styles CSS pour fonctionne
 
 ```svelte
 <script>
-  import { Alerte } from "@lab-anssi/ui-kit";
+  import Alerte from "@lab-anssi/ui-kit/composants/Alerte.svelte";
 </script>
 
 <Alerte type="information">Ceci est une alerte informative.</Alerte>
