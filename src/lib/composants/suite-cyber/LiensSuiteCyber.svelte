@@ -23,7 +23,7 @@
   <div class="conteneur">
     {#each services as { nom, lien, icone, labels, classeTracking }, i (nom)}
       <a href={lien} target="_blank" class={["service", classeTracking]}>
-        <img class="logo-service" src={icone} alt={nom} />
+        <img class="logo-service" src={icone} alt="" />
 
         <div class="contenu-service">
           <div class="titre-service">{nom}</div>
