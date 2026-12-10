@@ -84,7 +84,7 @@
     "@storybook/addon-vitest": "~10.6.10",
     "@storybook/svelte-vite": "~10.6.10",
     "@sveltejs/package": "^2.5.8",
-    "@sveltejs/vite-plugin-svelte": "~7.3.2",
+    "@sveltejs/vite-plugin-svelte": "~7.3.3",
     "@testing-library/jest-dom": "~8.0.0",
     "@testing-library/svelte": "~5.4.2",
     "@types/node": "~26.6.11",
