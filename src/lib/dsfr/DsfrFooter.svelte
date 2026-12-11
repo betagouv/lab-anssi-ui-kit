@@ -328,6 +328,10 @@
           align-items: center;
         }
       }
+
+      .fr-footer__logo {
+        max-width: 100%;
+      }
     }
   }
 </style>
