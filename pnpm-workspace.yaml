@@ -5,7 +5,7 @@ overrides:
   rollup: ">=4.69.3"
   flatted: ">=3.6.1"
   lodash: ">=4.18.0"
-  minimatch: ">=11.0.9"
+  minimatch: ">=11.0.13"
   picomatch: ">=4.0.7"
   axios: ">=1.22.0"
   follow-redirects: ">=1.16.3"
@@ -18,3 +18,5 @@ minimumReleaseAgeExclude:
   - postcss@8.5.23
   # Renovate security update: minimatch@11.0.4
   - minimatch@11.0.4
+  # Renovate security update: minimatch@11.0.13
+  - minimatch@11.0.13
