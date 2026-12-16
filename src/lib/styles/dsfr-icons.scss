@@ -14,3 +14,15 @@
   -webkit-mask-image: url("../../icons/business/verified-badge-line.svg");
   mask-image: url("../../icons/business/verified-badge-line.svg");
 }
+
+.fr-icon-signpost-line::before,
+.fr-icon-signpost-line::after {
+  -webkit-mask-image: url("../../icons/map/signpost-line.svg");
+  mask-image: url("../../icons/map/signpost-line.svg");
+}
+
+.fr-icon-graduation-cap-line::before,
+.fr-icon-graduation-cap-line::after {
+  -webkit-mask-image: url("../../icons/others/graduation-cap-line.svg");
+  mask-image: url("../../icons/others/graduation-cap-line.svg");
+}

@@ -1,10 +1,10 @@
 <script module lang="ts">
-  import { expect, userEvent } from "storybook/test";
+  import { expect, userEvent, waitFor } from "storybook/test";
   import { defineMeta, type StoryContext } from "@storybook/addon-svelte-csf";
   import { type ComponentProps } from "svelte";
 
   import ConteneurStory from "./legacy/ConteneurStory.svelte";
-  import SuiteCyber from "$lib/composants/suite-cyber/SuiteCyber.svelte";
+  import SuiteCyber from "$lib/composants/SuiteCyber.svelte";
 
   const { Story } = defineMeta({
     title: "Composants/Lab ANSSI/Suite Cyber",
@@ -16,8 +16,6 @@
 </script>
 
 {#snippet template(_args: Args, context: StoryContext<Args>)}
-  {console.log(JSON.stringify(context.globals))}
-
   <ConteneurStory alignement="droite">
     <lab-anssi-bouton-suite-cyber-navigation
       source-utm={context.globals.theme || "MonServiceSécurisé"}
@@ -25,8 +23,10 @@
   </ConteneurStory>
 {/snippet}
 
+<Story name="Par défaut" />
+
 <Story
-  name="Par défaut"
+  name="Par défaut (Test avec Play Function)"
   play={async ({ canvasElement, step }) => {
     const el = canvasElement.querySelector("lab-anssi-bouton-suite-cyber-navigation");
 
@@ -34,10 +34,10 @@
       await expect(el?.shadowRoot).toBeTruthy();
     });
 
-    await step("Le texte 'La Suite cyber' est visible", async () => {
-      const texte = el?.shadowRoot?.querySelector(".texte-bouton");
+    await step("Le texte 'La Suite Cyber' est visible", async () => {
+      const texte = el?.shadowRoot?.querySelector(".sr-only");
 
-      await expect(texte?.textContent?.trim()).toBe("La Suite cyber");
+      await expect(texte?.textContent?.trim()).toBe("La Suite Cyber");
     });
 
     await step("Le bouton est fermé par défaut", async () => {
@@ -60,12 +60,28 @@
       await expect(el?.hasAttribute("data-open")).toBe(true);
     });
 
-    await step("Le contenu du panneau est affiché", async () => {
-      const texte = el?.shadowRoot?.textContent;
+    await step("Le contenu du panneau est affiché dans un dialog accessible", async () => {
+      await waitFor(() => {
+        const panneau = el?.shadowRoot?.querySelector(".conteneur");
 
-      await expect(texte).toContain("S'informer");
-      await expect(texte).toContain("Piloter");
-      await expect(texte).toContain("Accompagner");
+        expect(panneau).toBeTruthy();
+        expect(panneau?.getAttribute("role")).toBe("dialog");
+        expect(panneau?.getAttribute("aria-label")).toBe("La Suite Cyber");
+
+        const liens = panneau?.querySelectorAll(".services a");
+
+        expect(liens?.length).toBe(6);
+        expect(liens?.[0]?.getAttribute("target")).toBe("_blank");
+
+        const texte = el?.shadowRoot?.textContent;
+
+        expect(texte).toContain("Accéder au site de l’ANSSI");
+        expect(texte).toContain("Protéger son organisation");
+        expect(texte).toContain("Piloter la sécurité de ses systèmes");
+        expect(texte).toContain("Suivre les alertes de sécurité");
+        expect(texte).toContain("S’orienter vers les métiers cyber");
+        expect(texte).toContain("Développer ses compétences cyber");
+      });
     });
 
     await step("Le panneau se ferme au re-clic sur le bouton", async () => {
@@ -76,6 +92,53 @@
       await expect(bouton?.getAttribute("aria-expanded")).toBe("false");
 
       await expect(el?.hasAttribute("data-open")).toBe(false);
+    });
+
+    await step("Le panneau se ferme avec le bouton Fermer", async () => {
+      const bouton = el?.shadowRoot?.querySelector("button[aria-expanded]");
+
+      await userEvent.click(bouton!);
+
+      await waitFor(() => {
+        expect(bouton?.getAttribute("aria-expanded")).toBe("true");
+      });
+
+      const boutonFermer = el?.shadowRoot?.querySelector<HTMLElement>(".fermeture dsfr-button");
+      const boutonInterne = boutonFermer?.shadowRoot?.querySelector<HTMLElement>("button");
+      await userEvent.click(boutonInterne!);
+
+      await waitFor(() => {
+        expect(bouton?.getAttribute("aria-expanded")).toBe("false");
+        expect(el?.hasAttribute("data-open")).toBe(false);
+      });
+    });
+
+    await step("Le panneau se ferme avec Escape", async () => {
+      const bouton = el?.shadowRoot?.querySelector("button[aria-expanded]");
+
+      await userEvent.click(bouton!);
+      await expect(bouton?.getAttribute("aria-expanded")).toBe("true");
+
+      await userEvent.keyboard("{Escape}");
+
+      await waitFor(() => {
+        expect(bouton?.getAttribute("aria-expanded")).toBe("false");
+        expect(el?.hasAttribute("data-open")).toBe(false);
+      });
+    });
+
+    await step("Le panneau se ferme au clic extérieur", async () => {
+      const bouton = el?.shadowRoot?.querySelector("button[aria-expanded]");
+
+      await userEvent.click(bouton!);
+      await expect(bouton?.getAttribute("aria-expanded")).toBe("true");
+
+      await userEvent.click(canvasElement);
+
+      await waitFor(() => {
+        expect(bouton?.getAttribute("aria-expanded")).toBe("false");
+        expect(el?.hasAttribute("data-open")).toBe(false);
+      });
     });
   }}
 />

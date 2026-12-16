@@ -3,6 +3,7 @@
   import { type ComponentProps } from "svelte";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
+  import SuiteCyberNavigation from "$lib/composants/SuiteCyber.svelte";
 
   const navigationMSC = [
     {
@@ -23,10 +24,30 @@
     },
   ];
 
+  const toolLinks = [
+    {
+      label: "Observatoir Cyber",
+      markup: "button",
+      icon: "line-chart-line",
+    },
+    {
+      label: "S'inscrire",
+      markup: "button",
+    },
+    {
+      label: "Se connecter",
+      markup: "button",
+      icon: "account-circle-fill",
+    },
+  ];
+
   const { Story } = defineMeta({
     title: "Exemples/LAB - MSC",
     component: DsfrHeader,
     tags: ["!autodocs", "!test"],
+    parameters: {
+      webComponents: [SuiteCyberNavigation],
+    },
   });
 
   type Args = ComponentProps<DsfrHeader>;
@@ -79,7 +100,13 @@
       navigation-id="navigationMSCAfterNav"
       navigation-aria-label="Navigation principale"
       navigation-items={JSON.stringify(navigationMSC)}
+      has-tool-links
+      tool-links={JSON.stringify(toolLinks)}
     >
+      <!-- (Desktop) Le bouton "Suite Cyber" se place avant les "tools links" -->
+      <lab-anssi-bouton-suite-cyber-navigation source-utm="mon-service-lab-anssi" slot="translate"
+      ></lab-anssi-bouton-suite-cyber-navigation>
+
       <button class="bouton-nis2" type="button" slot="afternavigation">
         <svg
           width="54"
