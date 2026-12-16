@@ -7,6 +7,7 @@
       elementActif: { attribute: "element-actif", type: "String" },
       valeur: { attribute: "valeur", type: "String" },
       type: { attribute: "type", type: "String" },
+      legende: { attribute: "legende", type: "String" },
     },
     extend: avecEnregistrementIdempotent("lab-anssi-filtres"),
   }}
@@ -25,6 +26,8 @@
   export interface FiltresCatalogueProps {
     /** Variante d'affichage : `"filtres"` pour des radio buttons, `"liens"` pour des ancres. */
     type?: "filtres" | "liens";
+    /** Légende du groupe de filtres, masquée visuellement mais annoncée par les lecteurs d'écran (type `"filtres"` uniquement). */
+    legende?: string;
     /** Liste des éléments à afficher (liens ou filtres). */
     elements?: ElementFiltre[];
     /** Valeur de l'élément actif (correspond à `ElementFiltre.valeur`). */
@@ -47,6 +50,7 @@
     valeur,
     onvaleurachangee,
     type = "filtres",
+    legende,
   }: FiltresCatalogueProps = $props();
 
   const idUnique = $props.id();
@@ -76,7 +80,13 @@
     },
   ]}
 >
-  <div class="lab-anssi-filtres__conteneur">
+  <svelte:element
+    this={type === "filtres" ? "fieldset" : "div"}
+    class="lab-anssi-filtres__conteneur"
+  >
+    {#if type === "filtres" && legende}
+      <legend class="lab-anssi-filtres__legende">{legende}</legend>
+    {/if}
     <slot>
       {#each elementsEffectifs as filtre (filtre.valeur)}
         <div
@@ -120,7 +130,7 @@
         </div>
       {/each}
     </slot>
-  </div>
+  </svelte:element>
 </div>
 
 <style lang="scss">
@@ -139,8 +149,12 @@
     filter: drop-shadow(var(--raised-shadow));
 
     &__conteneur {
+      border: 0;
       display: flex;
       flex-direction: column;
+      margin: 0;
+      min-inline-size: 0;
+      padding: 0;
 
       @include a-partir-de("tablette-grand") {
         flex-direction: row;
@@ -245,7 +259,8 @@
       }
     }
 
-    &__input {
+    &__input,
+    &__legende {
       @include visually-hidden();
     }
 
