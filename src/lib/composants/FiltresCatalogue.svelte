@@ -49,6 +49,9 @@
     type = "filtres",
   }: FiltresCatalogueProps = $props();
 
+  const idUnique = $props.id();
+  const nomGroupe = `filtres-${idUnique}`;
+
   const elementsEffectifs = $derived(filtres ?? elements);
   const elementActifEffectif = $derived(valeur ?? elementActif);
 
@@ -91,10 +94,9 @@
                 <input
                   type="radio"
                   class="lab-anssi-filtres__input"
-                  name="filtres"
+                  name={nomGroupe}
                   value={filtre.valeur}
                   checked={filtre.valeur === elementActifEffectif}
-                  hidden
                   onchange={() => handleFilterClick(filtre.valeur)}
                 />
               </label>
@@ -184,6 +186,11 @@
         background-color: var(--background-default-grey-active);
       }
 
+      &:has(input:focus-visible) {
+        outline: 2px solid var(--couleur-focus);
+        outline-offset: 2px;
+      }
+
       &.actif,
       &:has(input:checked) {
         box-shadow: inset 4px 0px 0px 0px var(--border-action-high-blue-france, #000091);
@@ -236,6 +243,10 @@
 
         text-align: center;
       }
+    }
+
+    &__input {
+      @include visually-hidden();
     }
 
     @at-root label.lab-anssi-filtres__libelle {
