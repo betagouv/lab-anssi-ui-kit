@@ -54,6 +54,7 @@
     component: FiltresCatalogue,
     args: {
       elements: elementsParDefautSansDescription,
+      legende: "Filtrer par catégorie",
     },
     argTypes: {
       onvaleurachangee: {
@@ -88,6 +89,7 @@
     horizontal={args.horizontal || undefined}
     element-actif={args.elementActif}
     type={args.type}
+    legende={args.legende}
   ></lab-anssi-filtres>
 {/snippet}
 
