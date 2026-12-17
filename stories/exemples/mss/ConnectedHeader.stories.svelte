@@ -17,7 +17,7 @@
 
   import "$lib/dsfr/DsfrButtonsGroup.svelte";
 
-  import "$lib/composants/suite-cyber/SuiteCyber.svelte";
+  import "$lib/composants/SuiteCyber.svelte";
 
   import "$lib/composants/mes-services-cyber/bandeau/Bandeau.svelte";
 
