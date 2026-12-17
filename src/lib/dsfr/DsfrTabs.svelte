@@ -113,10 +113,48 @@
       new CustomEvent("tabchanged", { detail: { index, tab: tabs[index] }, bubbles: true }),
     );
   }
+
+  /**
+   * Navigation au clavier entre les onglets, comme le DSFR : les flèches passent à l'onglet
+   * précédent ou suivant (en bouclant), Début et Fin au premier et au dernier.
+   * L'onglet atteint reçoit le focus et devient actif.
+   */
+  function navigueAuClavier(event: KeyboardEvent) {
+    const nombreOnglets = tabs.length;
+    if (nombreOnglets === 0) return;
+
+    let index: number;
+    switch (event.key) {
+      case "ArrowRight":
+        index = (activeIndex + 1) % nombreOnglets;
+        break;
+      case "ArrowLeft":
+        index = (activeIndex - 1 + nombreOnglets) % nombreOnglets;
+        break;
+      case "Home":
+        index = 0;
+        break;
+      case "End":
+        index = nombreOnglets - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    selectTab(index);
+    tabButtons[index]?.focus();
+  }
 </script>
 
 <div class="fr-tabs" bind:this={tabsElement}>
-  <ul class="fr-tabs__list" role="tablist" aria-label={ariaLabel} bind:this={tabsListElement}>
+  <ul
+    class="fr-tabs__list"
+    role="tablist"
+    aria-label={ariaLabel}
+    bind:this={tabsListElement}
+    onkeydown={navigueAuClavier}
+  >
     {#each tabs as tab, i (tab.id)}
       <li role="presentation">
         <button
