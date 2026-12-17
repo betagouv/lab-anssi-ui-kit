@@ -106,20 +106,15 @@
         <ul>
           {#each links as link, i (link.id ?? `${link.href}-${i}`)}
             <li>
-              {#if i === resolvedIndex}
-                <span class="fr-tabnav__link" aria-current="page" use:createSlot={`link-${i + 1}`}>
-                  {link.label}
-                </span>
-              {:else}
-                <a
-                  class="fr-tabnav__link"
-                  href={link.href}
-                  onclick={(e) => handleLinkClick(e, link, i)}
-                  use:createSlot={`link-${i + 1}`}
-                >
-                  {link.label}
-                </a>
-              {/if}
+              <a
+                class="fr-tabnav__link"
+                href={link.href}
+                aria-current={i === resolvedIndex ? "page" : undefined}
+                onclick={(e) => handleLinkClick(e, link, i)}
+                use:createSlot={`link-${i + 1}`}
+              >
+                {link.label}
+              </a>
             </li>
           {/each}
         </ul>
@@ -178,6 +173,7 @@
     &[aria-current="page"] {
       display: none;
       color: var(--text-active-blue-france);
+      cursor: default;
     }
   }
 
