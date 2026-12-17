@@ -506,6 +506,12 @@
 
   @include set-shadow-host();
   @include set-dsfr-sizing("header") {
+    *,
+    *::after,
+    *::before {
+      box-sizing: border-box;
+    }
+
     &__menu {
       --dsfr-nav-position: static;
     }

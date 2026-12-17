@@ -10,22 +10,14 @@
   import "@gouvfr/dsfr/example/img/placeholder.9x16.png";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
-
-  import "$lib/dsfr/DsfrButton.svelte";
-
-  import "$lib/dsfr/DsfrBadge.svelte";
-
-  import "$lib/dsfr/DsfrButtonsGroup.svelte";
-
-  import "$lib/composants/suite-cyber/SuiteCyber.svelte";
-
-  import "$lib/composants/mes-services-cyber/bandeau/Bandeau.svelte";
-
-  import "$lib/dsfr/DsfrNavigation.svelte";
-
-  import "$lib/dsfr/DsfrContainer.svelte";
-
-  import "$lib/dsfr/DsfrUser.svelte";
+  import SuiteCyberNavigation from "$lib/composants/SuiteCyber.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
+  import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
+  import DsfrButtonsGroup from "$lib/dsfr/DsfrButtonsGroup.svelte";
+  import BandeauMsc from "$lib/composants/mes-services-cyber/bandeau/Bandeau.svelte";
+  import DsfrNavigation from "$lib/dsfr/DsfrNavigation.svelte";
+  import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
+  import DsfrUser from "$lib/dsfr/DsfrUser.svelte";
 
   const { Story } = defineMeta({
     title: "Exemples/LAB - MSS",
@@ -64,6 +56,18 @@
       fluid: true,
     },
     tags: ["!autodocs", "!test"],
+    parameters: {
+      webComponents: [
+        SuiteCyberNavigation,
+        DsfrButton,
+        DsfrBadge,
+        DsfrButtonsGroup,
+        BandeauMsc,
+        DsfrNavigation,
+        DsfrContainer,
+        DsfrUser,
+      ],
+    },
   });
 
   type Args = ComponentProps<DsfrHeader>;
