@@ -47,7 +47,7 @@
 
   export interface DsfrTextareaProps {
     /** Attribut id du champs de saisie */
-    id: string;
+    id?: string;
     /** Libellé du champs de saisie */
     label?: string;
     /** Permet de masquer le label */
@@ -94,8 +94,10 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     hideLabel = false,
     hint,

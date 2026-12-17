@@ -23,7 +23,7 @@
   type Markup = "a" | "button";
   export interface DsfrBreadcrumbProps {
     /** Attribut 'id' du collapse du fil d'arianne */
-    id: string;
+    id?: string;
     /** Liste des segments du fil d'arianne */
     segments: Segment[];
     /** Attribut 'aria-label' du bouton déclencheur */
@@ -38,8 +38,10 @@
     hasMarginVariant?: boolean;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     segments = [],
     markup = "a",
     buttonAriaLabel,

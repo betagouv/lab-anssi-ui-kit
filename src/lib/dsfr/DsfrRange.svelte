@@ -44,7 +44,7 @@
 
   export interface DsfrRangeProps {
     /** Attribut id de l'input */
-    id: string;
+    id?: string;
     /** Libellé du curseur */
     label?: string;
     /** Permet de masquer le libellé du curseur */
@@ -97,8 +97,10 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     hideLabel = false,
     name,

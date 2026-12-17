@@ -29,7 +29,7 @@
   type Status = "default" | "valid" | "error";
   export interface DsfrToggleProps {
     /** Attribut id de l'input */
-    id: string;
+    id?: string;
     /** Libellé de l'interrupteur */
     label?: string;
     /** Permet de masquer le label */
@@ -37,7 +37,7 @@
     /** Texte additionnel de l'interrupteur */
     hint?: string;
     /** ID du texte additionnel de l'interrupteur */
-    hintId: string;
+    hintId?: string;
     /** Désactive l'interrupteur */
     disabled?: boolean;
     /** Coche l'interrupteur */
@@ -62,12 +62,14 @@
     onvaluechanged?: (checked: boolean) => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     hideLabel = false,
     hint,
-    hintId,
+    hintId = `${uid}-hint`,
     disabled = false,
     checked = $bindable(),
     border = false,

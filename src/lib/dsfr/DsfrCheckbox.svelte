@@ -40,7 +40,7 @@
   type ChecboxSize = Extract<Size, "sm" | "md">;
   export interface DsfrCheckboxProps {
     /** Attribut id de la checkbox */
-    id: string;
+    id?: string;
     /** Libellé de la checkbox */
     label?: string;
     /** Attribut name de la checkbox */
@@ -73,8 +73,10 @@
     onvaluechanged?: (checked: boolean) => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     name,
     size,

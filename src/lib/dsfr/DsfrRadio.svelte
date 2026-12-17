@@ -36,7 +36,7 @@
   type RadioSize = Extract<Size, "sm" | "md">;
   export interface DsfrRadioProps {
     /** Attribut id du radio */
-    id: string;
+    id?: string;
     /** Attribut name du radio */
     name: string;
     /** Libellé du radio */
@@ -67,8 +67,10 @@
     onvaluechanged?: (value: string) => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     value,
     name,

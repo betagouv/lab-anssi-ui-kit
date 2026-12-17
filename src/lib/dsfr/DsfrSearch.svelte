@@ -44,7 +44,7 @@
 
   export interface DsfrSearchProps {
     /** Attribut 'id' de l'input */
-    inputId: string;
+    inputId?: string;
     /** Libellé de l'input */
     inputLabel: string;
     /** Libellé du bouton */
@@ -87,8 +87,10 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   let {
-    inputId,
+    inputId = uid,
     inputLabel,
     buttonLabel,
     buttonTitle,

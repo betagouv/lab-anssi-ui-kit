@@ -71,7 +71,7 @@
 
   export interface DsfrComboboxProps {
     /** Attribut id de la liste déroulante riche */
-    id: string;
+    id?: string;
     /** Libellé de la liste déroulante riche */
     label: string;
     /** Permet de masquer le label */
@@ -120,8 +120,10 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     hideLabel = false,
     hint,

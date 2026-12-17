@@ -18,7 +18,7 @@
   setThemeable($host());
   export interface DsfrAccordionProps {
     /** 'Attribut 'id' du collapse de l'accordéon */
-    id: string;
+    id?: string;
     /** Libellé du bouton */
     label: string;
     /** Contenu du collapse */
@@ -29,9 +29,11 @@
     titleMarkupLevel?: HeadingLevel;
   }
 
+  const uid = $props.id();
+
   let {
     isExpanded = false,
-    id,
+    id = uid,
     label,
     content,
     titleMarkupLevel = 3,

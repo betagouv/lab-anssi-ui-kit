@@ -43,12 +43,12 @@
   type SelectedValues = string[];
   type Checkbox = Pick<
     DsfrCheckboxProps,
-    "label" | "id" | "name" | "value" | "hint" | "disabled" | "form" | "required"
-  >;
+    "label" | "name" | "value" | "hint" | "disabled" | "form" | "required"
+  > & { id: string };
 
   export interface DsfrCheckboxesGroupProps {
     /** Attribut id du formulaire */
-    id: string;
+    id?: string;
     /** Légende de l'ensemble des checkboxes */
     legend: string;
     /** Liste de checkbox */
@@ -85,8 +85,10 @@
     onvalueschanged?: (values: string[]) => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     legend,
     checkboxes,
     hint,
