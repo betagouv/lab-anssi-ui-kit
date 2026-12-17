@@ -134,8 +134,11 @@
     border-radius: 1.5rem;
     border: 1px solid var(--background-default-grey);
     box-shadow: 0 0.25rem 0.75rem 0 rgba(0, 0, 18, 0.16);
-    overflow: hidden;
     z-index: var(--centre-aide-z-index, 950);
+
+    :global(.fr-btn) {
+      border-radius: calc(1.5rem - 1px);
+    }
 
     @include a-partir-de(tablette) {
       bottom: 3rem;
