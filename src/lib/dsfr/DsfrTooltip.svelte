@@ -142,15 +142,48 @@
     };
   });
 
+  /*
+   * Le déclencheur est projeté depuis le light DOM alors que l'infobulle est rendue dans le shadow DOM :
+   * un `aria-describedby` ne peut pas traverser cette frontière. Une copie masquée (`hidden`) du texte est donc
+   * placée dans le light DOM de l'hôte, et c'est elle que le déclencheur référence. Elle doit rester projetée
+   * dans le slot : un enfant non projeté est ignoré par l'arbre d'accessibilité.
+   */
+  const idDescription = $derived(`${id}-description`);
+  let elementDescription = $state<HTMLSpanElement>();
+
+  $effect(() => {
+    const host = $host();
+    if (!host) return;
+
+    const description = document.createElement("span");
+    description.hidden = true;
+    host.append(description);
+    elementDescription = description;
+
+    return () => description.remove();
+  });
+
+  $effect(() => {
+    if (!elementDescription) return;
+    elementDescription.id = idDescription;
+    elementDescription.textContent = content;
+  });
+
+  // Hors Web Component (pas de shadow DOM), l'infobulle est dans le même arbre : elle est référencée directement.
+  const idReference = $derived(elementDescription ? idDescription : id);
+
   $effect(() => {
     if (!triggerElement) return;
 
     const slot = triggerElement.querySelector("slot") as HTMLSlotElement;
     if (!slot) return;
 
+    const reference = idReference;
+
     function setAria() {
       for (const el of slot.assignedElements()) {
-        el.setAttribute("aria-describedby", id);
+        if (el === elementDescription) continue;
+        el.setAttribute("aria-describedby", reference);
       }
     }
 
