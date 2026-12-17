@@ -42,12 +42,12 @@
   type RadiosSize = Extract<Size, "sm" | "md">;
   type Radio = Pick<
     DsfrRadioProps,
-    "id" | "label" | "value" | "name" | "hint" | "disabled" | "form" | "required"
-  >;
+    "label" | "value" | "name" | "hint" | "disabled" | "form" | "required"
+  > & { id: string };
 
   export interface DsfrRadiosGroupProps {
     /** Attribut id du formulaire */
-    id: string;
+    id?: string;
     /** Légende de l'ensemble des checkboxes */
     legend: string;
     /** Liste de radio */
@@ -88,8 +88,10 @@
     onvaluechanged?: (value: string) => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     legend,
     radios,
     hint,

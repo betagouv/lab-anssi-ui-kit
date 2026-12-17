@@ -31,7 +31,7 @@
 
   export interface DsfrModalProps {
     /** Identifiant unique de la modale */
-    id: string;
+    id?: string;
     /** Titre de la modale */
     title?: string;
     /** Nom de l'icône associée au titre */
@@ -54,8 +54,10 @@
     onclose?: () => void;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     title,
     icon,
     size = "md",

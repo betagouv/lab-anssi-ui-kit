@@ -18,7 +18,7 @@
 
   export interface DsfrTranscriptionProps {
     /** Identifiant unique de la transcription */
-    id: string;
+    id?: string;
     /** Titre de la modale de transcription */
     title?: string;
     /** Libellé du bouton plein écran */
@@ -29,8 +29,10 @@
     isExpanded?: boolean;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     title = "Transcription",
     fullscreen = "Agrandir",
     fullscreenAriaLabel: _fullscreenAriaLabel = "Agrandir la transcription",

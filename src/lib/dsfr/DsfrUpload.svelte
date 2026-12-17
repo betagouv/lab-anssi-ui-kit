@@ -40,7 +40,7 @@
 
   export interface DsfrUploadProps {
     /** Attribut id du champ d'upload */
-    id: string;
+    id?: string;
     /** Libellé du champ d'upload */
     label: string;
     /** Texte additionnel sous le libellé (ex: taille max, formats supportés) */
@@ -75,8 +75,10 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   let {
-    id,
+    id = uid,
     label,
     hint,
     name,

@@ -54,7 +54,7 @@
 
   export interface DsfrSelectProps {
     /** Attribut id de la liste déroulante */
-    id: string;
+    id?: string;
     /** Libellé de la liste déroulante */
     label: string;
     /** Permet de masquer le label */
@@ -99,9 +99,11 @@
     labelWeight?: TextWeight;
   }
 
+  const uid = $props.id();
+
   // eslint-disable-next-line svelte/no-unused-props -- optionGroups est exposé via l'API Web Component
   let {
-    id,
+    id = uid,
     label,
     hideLabel = false,
     value = $bindable(),
