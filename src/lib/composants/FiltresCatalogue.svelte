@@ -201,7 +201,7 @@
       }
 
       &:has(input:focus-visible) {
-        outline: 2px solid var(--couleur-focus);
+        outline: 2px solid #0a76f6;
         outline-offset: 2px;
       }
 
