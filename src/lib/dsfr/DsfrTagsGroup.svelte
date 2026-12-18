@@ -96,6 +96,7 @@
     href={type === "clickable" && !tag.disabled ? tag.href : undefined}
     type={type === "pressable" || type === "dismissible" ? "button" : undefined}
     aria-pressed={type === "pressable" ? "false" : undefined}
+    aria-label={type === "dismissible" && tag.label ? `Retirer ${tag.label}` : undefined}
     onclick={type === "pressable" ? onpressed : undefined}
   >
     {tag.label}

@@ -142,10 +142,13 @@
   this={markup}
   {id}
   type={setButtonType(markup)}
-  href={markup === "a" ? href : undefined}
-  target={markup === "a" ? target : undefined}
+  href={markup === "a" && !disabled ? href : undefined}
+  target={markup === "a" && !disabled ? target : undefined}
+  rel={markup === "a" && target === "_blank" ? "noopener external" : undefined}
   onclick={markup === "button" && type === "submit" ? handleSubmit : undefined}
-  {disabled}
+  disabled={markup !== "a" ? disabled : undefined}
+  aria-disabled={markup === "a" && disabled ? "true" : undefined}
+  role={markup === "a" && disabled ? "link" : undefined}
   {title}
   class={["fr-btn", iconClass, kindClass, utilityClass, sizeClass, className]}
   class:fr-btn--icon-left={hasIcon && iconPlace === "left"}

@@ -37,6 +37,8 @@
     type: ShareButtonType;
     /** Libellé du bouton */
     label: string;
+    /** Attribut title du bouton */
+    title?: string;
     /** URL de partage (requis pour les types sociaux et mail) */
     url?: string;
     /** Largeur de la fenêtre popup (types sociaux uniquement) */
@@ -124,11 +126,21 @@
     {#each buttons as button (button.type)}
       <li>
         {#if button.type === "copy"}
-          <button type="button" class={`fr-btn fr-btn--${button.type}`} onclick={copyToClipboard}>
+          <button
+            type="button"
+            class={`fr-btn fr-btn--${button.type}`}
+            title={button.title}
+            onclick={copyToClipboard}
+          >
             {button.label}
           </button>
         {:else if isDisabled(button)}
-          <a class={`fr-btn fr-btn--${button.type}`} aria-disabled="true" role="link">
+          <a
+            class={`fr-btn fr-btn--${button.type}`}
+            title={button.title}
+            aria-disabled="true"
+            role="link"
+          >
             {button.label}
           </a>
         {:else if isSocial(button.type)}
@@ -136,6 +148,7 @@
             href={button.url}
             target="_blank"
             rel="noopener external"
+            title={button.title}
             class={`fr-btn fr-btn--${button.type}`}
             onclick={(e: MouseEvent) => openSharePopup(e, button)}
           >
@@ -146,6 +159,7 @@
             href={button.url}
             target="_blank"
             rel="noopener external"
+            title={button.title}
             class={`fr-btn fr-btn--${button.type}`}
           >
             {button.label}
