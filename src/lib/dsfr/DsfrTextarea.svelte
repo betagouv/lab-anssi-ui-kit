@@ -228,6 +228,7 @@
     {minlength}
     {readonly}
     {required}
+    aria-required={required ? "true" : undefined}
     oninput={handleInput}
     onblur={formValidation.handleBlur}
     oninvalid={formValidation.handleInvalid}></textarea>

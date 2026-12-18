@@ -122,8 +122,10 @@
   type={markup === "button" ? "button" : undefined}
   disabled={(type === "pressable" || type === "dismissible") && disabled}
   aria-pressed={type === "pressable" ? (pressed ? "true" : "false") : undefined}
+  aria-label={type === "dismissible" && label ? `Retirer ${label}` : undefined}
   onclick={type === "pressable" ? onpressed : undefined}
   target={type === "clickable" && blank ? "_blank" : undefined}
+  rel={type === "clickable" && blank ? "noopener external" : undefined}
   {id}
 >
   <slot>
