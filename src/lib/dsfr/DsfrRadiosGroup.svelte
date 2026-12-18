@@ -188,6 +188,7 @@
 <fieldset
   class={["fr-fieldset", `fr-fieldset--${computedStatus}`]}
   aria-labelledby={`${id}-legend ${id}-messages`}
+  role={computedStatus !== "default" ? "group" : undefined}
   {id}
   {disabled}
   {form}
