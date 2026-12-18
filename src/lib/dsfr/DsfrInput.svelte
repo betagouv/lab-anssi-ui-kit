@@ -278,6 +278,7 @@
       {form}
       {readonly}
       {required}
+      aria-required={required ? "true" : undefined}
       max={isTypeDateOrNumber ? max : undefined}
       maxlength={!isTypeDateOrNumber ? maxlength : undefined}
       min={isTypeDateOrNumber ? min : undefined}
