@@ -205,7 +205,7 @@ importers:
         version: 10.0.1(eslint@10.16.0(supports-color@7.2.0))
       '@fullhuman/postcss-purgecss':
         specifier: ~9.1.0
-        version: 9.1.0(postcss@8.5.34)
+        version: 9.1.0(postcss@8.5.35)
       '@gouvfr/dsfr':
         specifier: 1.14.4
         version: 1.14.4
@@ -253,7 +253,7 @@ importers:
         version: 4.1.12(@vitest/browser@4.1.12)(vitest@4.1.12)
       cssnano:
         specifier: ~9.9.0
-        version: 9.9.0(postcss@8.5.34)
+        version: 9.9.0(postcss@8.5.35)
       dotenv:
         specifier: ~18.0.10
         version: 18.0.10
@@ -282,14 +282,14 @@ importers:
         specifier: ~1.66.0
         version: 1.66.0
       postcss:
-        specifier: ~8.5.34
-        version: 8.5.34
+        specifier: ~8.5.35
+        version: 8.5.35
       postcss-discard-empty:
         specifier: ~9.0.8
-        version: 9.0.8(postcss@8.5.34)
+        version: 9.0.8(postcss@8.5.35)
       postcss-root-to-host:
         specifier: ~0.0.0
-        version: 0.0.0(postcss@8.5.34)
+        version: 0.0.0(postcss@8.5.35)
       prettier:
         specifier: ~3.10.2
         version: 3.10.2
@@ -2586,8 +2586,8 @@ packages:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
     engines: {node: '>=4'}
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   prelude-ls@1.2.1:
@@ -3349,10 +3349,10 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fullhuman/postcss-purgecss@9.1.0(postcss@8.5.34)':
+  '@fullhuman/postcss-purgecss@9.1.0(postcss@8.5.35)':
     dependencies:
       fast-glob: 3.3.3
-      postcss: 8.5.34
+      postcss: 8.5.35
       purgecss: 9.1.0
 
   '@gouvfr/dsfr@1.14.4': {}
@@ -4385,19 +4385,19 @@ snapshots:
 
   css.escape@1.5.1: {}
 
-  cssnano-utils@9.0.0(postcss@8.5.34):
+  cssnano-utils@9.0.0(postcss@8.5.35):
     dependencies:
       '@csstools/css-tokenizer': 4.0.2
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  cssnano@9.9.0(postcss@8.5.34):
+  cssnano@9.9.0(postcss@8.5.35):
     dependencies:
       '@colordx/core': 7.3.0
       '@csstools/css-tokenizer': 4.0.2
       browserslist: 4.29.3
       caniuse-api: 4.0.0
-      postcss: 8.5.34
-      postcss-calc: 11.2.2(postcss@8.5.34)
+      postcss: 8.5.35
+      postcss-calc: 11.2.2(postcss@8.5.35)
 
   csstype@3.2.3: {}
 
@@ -4525,9 +4525,9 @@ snapshots:
       esutils: 2.0.3
       globals: 16.5.0
       known-css-properties: 0.37.0
-      postcss: 8.5.34
-      postcss-load-config: 3.1.4(postcss@8.5.34)
-      postcss-safe-parser: 7.1.0(postcss@8.5.34)
+      postcss: 8.5.35
+      postcss-load-config: 3.1.4(postcss@8.5.35)
+      postcss-safe-parser: 7.1.0(postcss@8.5.35)
       semver: 7.8.5
       svelte-eslint-parser: 1.10.1(svelte@5.60.2(@typescript-eslint/types@8.75.0))
     optionalDependencies:
@@ -5156,40 +5156,40 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-calc@11.2.2(postcss@8.5.34):
+  postcss-calc@11.2.2(postcss@8.5.35):
     dependencies:
       '@csstools/css-tokenizer': 4.0.2
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-discard-empty@9.0.8(postcss@8.5.34):
+  postcss-discard-empty@9.0.8(postcss@8.5.35):
     dependencies:
-      cssnano-utils: 9.0.0(postcss@8.5.34)
-      postcss: 8.5.34
+      cssnano-utils: 9.0.0(postcss@8.5.35)
+      postcss: 8.5.35
 
-  postcss-load-config@3.1.4(postcss@8.5.34):
+  postcss-load-config@3.1.4(postcss@8.5.35):
     dependencies:
       lilconfig: 2.1.0
       yaml: 1.10.3
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-root-to-host@0.0.0(postcss@8.5.34):
+  postcss-root-to-host@0.0.0(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-safe-parser@7.1.0(postcss@8.5.34):
+  postcss-safe-parser@7.1.0(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-scss@4.0.9(postcss@8.5.34):
+  postcss-scss@4.0.9(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   postcss-selector-parser@7.2.1:
     dependencies:
       util-deprecate: 1.0.2
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -5227,7 +5227,7 @@ snapshots:
     dependencies:
       commander: 15.1.0
       fast-glob: 3.3.3
-      postcss: 8.5.34
+      postcss: 8.5.35
       postcss-selector-parser: 7.2.1
 
   qified@0.10.1:
@@ -5471,8 +5471,8 @@ snapshots:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
       espree: 10.4.0
-      postcss: 8.5.34
-      postcss-scss: 4.0.9(postcss@8.5.34)
+      postcss: 8.5.35
+      postcss-scss: 4.0.9(postcss@8.5.35)
       postcss-selector-parser: 7.2.1
       semver: 7.8.5
     optionalDependencies:
@@ -5629,7 +5629,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
