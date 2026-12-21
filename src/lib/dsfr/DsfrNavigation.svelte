@@ -9,19 +9,8 @@
   }}
 />
 
-<script lang="ts">
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
+<script module lang="ts">
   import type { LinkIconPlace } from "$lib/types";
-  import { createSlot } from "$lib/directives/actions.svelte";
-
-  import DsfrButton from "./DsfrButton.svelte";
-  import DsfrLink from "./DsfrLink.svelte";
-
-  setThemeable($host());
 
   type LeaderLink = {
     id?: string;
@@ -67,7 +56,7 @@
     rich?: boolean;
   };
 
-  interface DsfrNavigationProps {
+  export interface DsfrNavigationProps {
     /** Attribut id de la navigation principale */
     id: string;
     /** Attribut aria-label de la navigation principale */
@@ -75,6 +64,20 @@
     /** Éléments de la navigation principale */
     items: MenuItem[];
   }
+</script>
+
+<script lang="ts">
+  import {
+    avecEnregistrementIdempotent,
+    setThemeable,
+    withIconsStyleSheet,
+  } from "$lib/utilitaires";
+  import { createSlot } from "$lib/directives/actions.svelte";
+
+  import DsfrButton from "./DsfrButton.svelte";
+  import DsfrLink from "./DsfrLink.svelte";
+
+  setThemeable($host());
 
   let { id, ariaLabel, items = [] }: DsfrNavigationProps = $props();
 
