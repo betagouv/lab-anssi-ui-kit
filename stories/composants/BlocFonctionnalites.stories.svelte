@@ -1,5 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import BlocFonctionnalites from "$lib/composants/BlocFonctionnalites.svelte";
@@ -286,6 +287,18 @@
     cliquable: true,
     fonctionnalites: fonctionnalitesAvecId,
     activeDefilement: true,
+  }}
+  play={async ({ canvasElement, step }) => {
+    const composant = canvasElement.querySelector("lab-anssi-fonctionnalites")!;
+    const shadow = composant.shadowRoot!;
+
+    await step("Les slots média du Web Component sont conservés", async () => {
+      const slot = shadow.querySelector<HTMLSlotElement>('slot[name="media-analyse"]');
+      await expect(slot?.assignedElements()).toHaveLength(1);
+      await expect(
+        shadow.querySelector(".lab-anssi-fonctionnalites__media-wrapper svg")?.outerHTML,
+      ).toBe(composant.querySelector('[slot="media-analyse"] svg')?.outerHTML);
+    });
   }}
 >
   {#snippet template(args: Args)}
@@ -650,5 +663,64 @@
         padding-block: 96px;
       }
     </style>
+  {/snippet}
+</Story>
+
+<Story
+  name="Avec snippets Svelte"
+  play={async ({ canvasElement, step }) => {
+    const bloc = canvasElement.querySelector(".lab-anssi-fonctionnalites")!;
+    const media = () => bloc.querySelector(".lab-anssi-fonctionnalites__media-wrapper");
+    const illustration = (id: string) =>
+      bloc.querySelector(`#${id} .lab-anssi-fonctionnalites__illustration`);
+    const ecranLarge = window.matchMedia("(min-width: 48em)").matches;
+
+    await step("Les snippets de l'en-tête, du média et du CTA sont rendus", async () => {
+      await expect(bloc.querySelector(".lab-anssi-fonctionnalites__entete")).toHaveTextContent(
+        "Programme gratuit",
+      );
+      await expect(bloc.querySelector(".lab-anssi-fonctionnalites__pied")).toHaveTextContent(
+        "Se lancer",
+      );
+      await expect(media()).toHaveTextContent("Illustration de l’analyse");
+      await expect(illustration("analyse")).toHaveTextContent("Illustration de l’analyse");
+      await expect(ecranLarge ? media() : illustration("analyse")).toBeVisible();
+      await expect(ecranLarge ? illustration("analyse") : media()).not.toBeVisible();
+    });
+
+    await step("La sélection actualise le média actif", async () => {
+      const bouton = bloc.querySelector<HTMLButtonElement>("#plan button")!;
+      await userEvent.click(bouton);
+      await expect(bouton).toHaveAttribute("aria-current", "true");
+      await expect(media()).toHaveTextContent("Illustration du plan");
+      await expect(illustration("plan")).toHaveTextContent("Illustration du plan");
+      await expect(ecranLarge ? media() : illustration("plan")).toBeVisible();
+    });
+  }}
+>
+  {#snippet template()}
+    {#snippet hautentete()}
+      <span>Programme gratuit</span>
+    {/snippet}
+    {#snippet mediaAnalyse()}
+      <p>Illustration de l’analyse</p>
+    {/snippet}
+    {#snippet mediaPlan()}
+      <p>Illustration du plan</p>
+    {/snippet}
+    {#snippet cta()}
+      <a href="#programme">Se lancer</a>
+    {/snippet}
+    <BlocFonctionnalites
+      titre="Fonctionnalités clés"
+      fonctionnalites={[
+        { id: "analyse", titre: "Analyse", mediaSnippet: mediaAnalyse },
+        { id: "plan", titre: "Plan", mediaSnippet: mediaPlan },
+      ]}
+      cliquable
+      avecCTA
+      hautenteteSnippet={hautentete}
+      ctaSnippet={cta}
+    />
   {/snippet}
 </Story>
