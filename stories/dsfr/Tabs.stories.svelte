@@ -181,7 +181,22 @@
   {/snippet}
 </Story>
 
-<Story name="Avec Slots" args={{ ...tabsArgs, hasIcon: false }}>
+<Story
+  name="Avec Slots"
+  args={{ ...tabsArgs, hasIcon: false }}
+  play={async ({ canvasElement, step }) => {
+    const shadow = canvasElement.querySelector("dsfr-tabs")?.shadowRoot;
+
+    await step("Les slots du Web Component sont conservés", async () => {
+      const tabSlot = shadow?.querySelector<HTMLSlotElement>('slot[name="tab-1"]');
+      const panelSlot = shadow?.querySelector<HTMLSlotElement>('slot[name="panel-1"]');
+
+      await expect(tabSlot?.assignedElements()).toHaveLength(1);
+      await expect(panelSlot?.assignedElements()).toHaveLength(1);
+      await expect(panelSlot?.assignedElements()[0]).toHaveTextContent("Contenu de l'onglet");
+    });
+  }}
+>
   {#snippet template(args: Args)}
     {@const props = tabsProps($state.snapshot(args))}
     <dsfr-tabs
@@ -268,5 +283,61 @@
         flex-direction: column;
       }
     </style>
+  {/snippet}
+</Story>
+
+<Story
+  name="Avec snippets Svelte"
+  args={{ ontabchanged: fn() }}
+  play={async ({ args, canvasElement, step }) => {
+    const [premierOnglet, secondOnglet] =
+      canvasElement.querySelectorAll<HTMLButtonElement>("[role='tab']");
+    const [premierPanneau, secondPanneau] =
+      canvasElement.querySelectorAll<HTMLDivElement>("[role='tabpanel']");
+
+    await step("Les snippets et les chaînes de caractères sont rendus", async () => {
+      await expect(premierOnglet).toHaveTextContent("Contacts 3");
+      await expect(premierPanneau.querySelector("input")).toBeInTheDocument();
+      await expect(secondOnglet).toHaveTextContent("Présentation");
+      await expect(secondPanneau).toHaveTextContent("Contenu HTML");
+    });
+
+    await step("Le contenu Svelte reste interactif après un changement d'onglet", async () => {
+      const champ = premierPanneau.querySelector("input")!;
+      await userEvent.type(champ, "Alice");
+      await userEvent.click(secondOnglet);
+      await expect(secondOnglet).toHaveAttribute("aria-selected", "true");
+      await expect(secondPanneau).toHaveClass("fr-tabs__panel--selected");
+      await expect(args.ontabchanged).toHaveBeenCalledWith({
+        index: 1,
+        tab: { id: "presentation", label: "Présentation", content: "<p>Contenu HTML</p>" },
+      });
+      await userEvent.click(premierOnglet);
+      await expect(premierOnglet).toHaveAttribute("aria-selected", "true");
+      await expect(champ).toHaveValue("Alice");
+    });
+  }}
+>
+  {#snippet template(args: Args)}
+    {#snippet libelleContacts()}
+      Contacts <span>3</span>
+    {/snippet}
+    {#snippet contenuContacts()}
+      <label>Nom <input type="text" /></label>
+    {/snippet}
+    <DsfrTabs
+      tabs={[
+        {
+          id: "contacts",
+          label: "Contacts",
+          content: "",
+          labelSnippet: libelleContacts,
+          contentSnippet: contenuContacts,
+        },
+        { id: "presentation", label: "Présentation", content: "<p>Contenu HTML</p>" },
+      ]}
+      ontabchanged={args.ontabchanged}
+      ariaLabel="Exemple d'onglets avec snippets Svelte"
+    />
   {/snippet}
 </Story>
