@@ -24,6 +24,7 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import {
     avecEnregistrementIdempotent,
     getIconsStyleSheet,
@@ -39,8 +40,12 @@
     id: string;
     /** Libellé du bouton d'onglet */
     label: string;
+    /** Snippet Svelte personnalisé pour le libellé de l'onglet */
+    labelSnippet?: Snippet;
     /** Contenu HTML du panneau (⚠️ XSS — ne pas passer de contenu non maîtrisé) */
     content: string;
+    /** Snippet Svelte personnalisé pour le contenu du panneau */
+    contentSnippet?: Snippet;
     /** Nom de l'icône DSFR (ex: "checkbox-circle-line") */
     icon?: string;
   }
@@ -171,9 +176,13 @@
           aria-controls={`${tab.id}-panel`}
           bind:this={tabButtons[i]}
           onclick={() => selectTab(i)}
-          use:createSlot={`tab-${i + 1}`}
+          use:createSlot={$host() ? `tab-${i + 1}` : null}
         >
-          {tab.label}
+          {#if tab.labelSnippet}
+            {@render tab.labelSnippet()}
+          {:else}
+            {tab.label}
+          {/if}
         </button>
       </li>
     {/each}
@@ -186,10 +195,14 @@
       aria-labelledby={tab.id}
       tabindex="0"
       bind:this={panelEls[i]}
-      use:createSlot={`panel-${i + 1}`}
+      use:createSlot={$host() ? `panel-${i + 1}` : null}
     >
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      {@html tab.content}
+      {#if tab.contentSnippet}
+        {@render tab.contentSnippet()}
+      {:else}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+        {@html tab.content}
+      {/if}
     </div>
   {/each}
 </div>
