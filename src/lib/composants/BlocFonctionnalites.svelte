@@ -21,6 +21,7 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { Accent, BadgeSize, BadgeType, ButtonSize, LinkIconPlace, Status } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -66,6 +67,12 @@
     description?: string;
     id?: string;
     illustration?: string;
+    /**
+     * Snippet Svelte personnalisé pour le média de la fonctionnalité.
+     * En mode cliquable, le média est rendu dans la liste et dans la zone média active.
+     * Utiliser des identifiants uniques pour chaque instance de l’illustration.
+     */
+    mediaSnippet?: Snippet;
     badge?: Badge;
     lien?: Lien;
     rich?: boolean;
@@ -96,6 +103,10 @@
     cliquable?: boolean;
     /** Permet d'afficher un bouton dans le pied de page du composant */
     avecCTA?: boolean;
+    /** Snippet Svelte personnalisé pour le haut de l'en-tête */
+    hautenteteSnippet?: Snippet;
+    /** Snippet Svelte personnalisé pour le pied de page */
+    ctaSnippet?: Snippet;
     /** Orientation du visuel par rapport aux items de fonctionnalités (default: droite) */
     orientationMedia?: "droite" | "gauche";
     /** Image "bouche trou" qui s'affiche dans le cadre de la version non cliquable */
@@ -117,6 +128,8 @@
     baliseDesSousTitres = "h3",
     cliquable = false,
     avecCTA = false,
+    hautenteteSnippet,
+    ctaSnippet,
     orientationMedia = "droite",
     imagePlaceholder,
     delaiDefilement = 5000,
@@ -310,7 +323,9 @@
           <button
             type="button"
             aria-current={indexActif === index ? "true" : undefined}
-            aria-controls={hasMediaSlotContent ? undefined : "activeImage"}
+            aria-controls={hasMediaSlotContent || fonctionnaliteActive?.mediaSnippet
+              ? undefined
+              : "activeImage"}
             class="lab-anssi-fonctionnalites__bouton"
             onclick={() => (indexActif = index)}
           >
@@ -363,7 +378,11 @@
     </div>
 
     {#if cliquable}
-      {#if fonctionnalite.rich && fonctionnalite.id}
+      {#if fonctionnalite.mediaSnippet}
+        <div class="lab-anssi-fonctionnalites__illustration">
+          {@render fonctionnalite.mediaSnippet()}
+        </div>
+      {:else if fonctionnalite.rich && fonctionnalite.id}
         <div
           use:createSlot={`media-${fonctionnalite.id}`}
           class="lab-anssi-fonctionnalites__illustration"
@@ -391,7 +410,9 @@
 >
   <section class="lab-anssi-fonctionnalites__conteneur">
     <header class="lab-anssi-fonctionnalites__entete">
-      <slot name="hautentete"></slot>
+      <slot name="hautentete">
+        {@render hautenteteSnippet?.()}
+      </slot>
 
       <slot name="titre">
         <svelte:element this={baliseTitre} class="lab-anssi-fonctionnalites__titre">
@@ -453,7 +474,11 @@
 
       <div class="lab-anssi-fonctionnalites__media">
         <slot name="media">
-          {#if hasMediaSlotContent}
+          {#if cliquable && fonctionnaliteActive?.mediaSnippet}
+            <div class="lab-anssi-fonctionnalites__media-wrapper">
+              {@render fonctionnaliteActive.mediaSnippet()}
+            </div>
+          {:else if hasMediaSlotContent}
             <div
               bind:this={mediaCloneContainer}
               class="lab-anssi-fonctionnalites__media-wrapper"
@@ -493,7 +518,9 @@
 
     {#if avecCTA}
       <footer class="lab-anssi-fonctionnalites__pied">
-        <slot name="cta"></slot>
+        <slot name="cta">
+          {@render ctaSnippet?.()}
+        </slot>
       </footer>
     {/if}
   </section>
@@ -741,7 +768,7 @@
         &__media {
           .lab-anssi-fonctionnalites__visuel,
           .lab-anssi-fonctionnalites__media-wrapper {
-            @include respond-to("md") {
+            @include respond-to("sm") {
               display: none;
             }
           }
