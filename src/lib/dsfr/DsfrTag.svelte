@@ -54,25 +54,31 @@
     accent?: Accent;
     /** Attribut id du tag */
     id?: string;
+    /** Callback appelé lors du clic */
+    onclick?: (event: MouseEvent) => void;
+    /** Callback appelé lors de l’appui sur une touche */
+    onkeydown?: (event: KeyboardEvent) => void;
     /** Callback appelé lorsque le tag est sélectionné */
     onselected?: (id: string) => void;
     /** Callback appelé lorsque le tag est désélectionné */
     onunselected?: (id: string) => void;
   }
 
-  const {
+  let {
     label,
     type = "default",
     size = "md",
     href,
     blank,
     title: _title,
-    pressed,
+    pressed = $bindable(),
     disabled,
     hasIcon,
     icon,
     accent,
     id,
+    onclick,
+    onkeydown,
     onselected,
     onunselected,
   }: DsfrTagProps = $props();
@@ -99,10 +105,10 @@
   const sizeClass = $derived(`fr-tag--${size}`);
 
   const onpressed = (event: MouseEvent) => {
-    let button = event.target as HTMLButtonElement;
-    let ariaPressed = button.ariaPressed;
-    const isPressed = ariaPressed === "true";
-    button.ariaPressed = (!isPressed).toString();
+    const button = event.currentTarget as HTMLButtonElement;
+    const isPressed = button.ariaPressed === "true";
+    pressed = !isPressed;
+    button.ariaPressed = pressed.toString();
     if (isPressed) {
       onunselected?.(button.id);
       $host()?.dispatchEvent(new CustomEvent("unselected", { detail: button.id, bubbles: true }));
@@ -110,6 +116,7 @@
       onselected?.(button.id);
       $host()?.dispatchEvent(new CustomEvent("selected", { detail: button.id, bubbles: true }));
     }
+    onclick?.(event);
   };
 </script>
 
@@ -123,7 +130,8 @@
   disabled={(type === "pressable" || type === "dismissible") && disabled}
   aria-pressed={type === "pressable" ? (pressed ? "true" : "false") : undefined}
   aria-label={type === "dismissible" && label ? `Retirer ${label}` : undefined}
-  onclick={type === "pressable" ? onpressed : undefined}
+  onclick={type === "pressable" ? onpressed : onclick}
+  {onkeydown}
   target={type === "clickable" && blank ? "_blank" : undefined}
   rel={type === "clickable" && blank ? "noopener external" : undefined}
   {id}
