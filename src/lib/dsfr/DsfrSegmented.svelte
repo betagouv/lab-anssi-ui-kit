@@ -200,8 +200,9 @@
   @import "@gouvfr/dsfr/src/dsfr/component/form/index";
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/module/label";
   // DSFR Component styles
-  @import "@gouvfr/dsfr/dist/component/segmented/segmented.main.min.css";
+  @import "@gouvfr/dsfr/src/dsfr/component/segmented/main.scss";
 
   @include set-shadow-host("inline-flex");
-  @include set-dsfr-sizing("segmented");
+  @include set-dsfr-sizing("segmented") {
+  }
 </style>
