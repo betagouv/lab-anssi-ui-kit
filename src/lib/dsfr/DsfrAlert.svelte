@@ -66,7 +66,11 @@
 </script>
 
 {#if displayAlert}
-  <div {id} class={["fr-alert", `fr-alert--${type}`, `fr-alert--${size}`, iconClass]}>
+  <div
+    {id}
+    class={["fr-alert", `fr-alert--${type}`, `fr-alert--${size}`, iconClass]}
+    role={type !== "default" ? "alert" : undefined}
+  >
     {#if showTitle}
       <slot name="title">
         {#if title}
