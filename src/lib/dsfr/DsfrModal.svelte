@@ -105,6 +105,7 @@
   $effect(() => {
     if (opened && !previousOpened) {
       previouslyFocused = document.activeElement;
+      document.body.style.overflow = "hidden";
 
       setTimeout(() => {
         setDivider();
@@ -115,6 +116,7 @@
       $host()?.dispatchEvent(new CustomEvent("open", { bubbles: true }));
     } else if (!opened && previousOpened) {
       hasScrollDivider = false;
+      document.body.style.overflow = "";
 
       if (previouslyFocused instanceof HTMLElement) {
         previouslyFocused.focus();
@@ -150,6 +152,9 @@
    */
   function handleKeydown(event: KeyboardEvent) {
     if (event.key === "Escape") {
+      const target = event.target as HTMLElement;
+      const tagName = target?.tagName?.toLowerCase();
+      if (tagName === "input" || tagName === "textarea" || tagName === "select") return;
       event.preventDefault();
       close();
     }
