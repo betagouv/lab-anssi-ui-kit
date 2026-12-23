@@ -42,7 +42,9 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { Size } from "$lib/types";
+  import DsfrCardContent from "./DsfrCardContent.svelte";
   import {
     avecEnregistrementIdempotent,
     withIconsStyleSheet,
@@ -127,6 +129,24 @@
     hasDownloadIcon?: boolean;
     /** Ajoute l'attribut hreflang au lien, pour définir la langue du document lié (Ex: 'fr') */
     lang?: string;
+    /** Titre personnalisé (Svelte) */
+    titleSnippet?: Snippet;
+    /** Illustration personnalisée (Svelte) */
+    imageSnippet?: Snippet;
+    /** Badges du contenu (Svelte) */
+    badgesgroupSnippet?: Snippet;
+    /** Tags du contenu (Svelte) */
+    tagsgroupSnippet?: Snippet;
+    /** Contenu complémentaire (Svelte) */
+    contentendSnippet?: Snippet;
+    /** Boutons du pied de carte (Svelte) */
+    buttonsgroupSnippet?: Snippet;
+    /** Liens du pied de carte (Svelte) */
+    linksgroupSnippet?: Snippet;
+    /** Badges de l’en-tête (Svelte) */
+    headerbadgesSnippet?: Snippet;
+    /** Callback appelé lors du clic sur le titre */
+    onclick?: (event: MouseEvent) => void;
   }
 
   let {
@@ -166,6 +186,15 @@
     noIcon = false,
     lang,
     hasDownloadIcon = false,
+    titleSnippet,
+    imageSnippet,
+    badgesgroupSnippet,
+    tagsgroupSnippet,
+    contentendSnippet,
+    buttonsgroupSnippet,
+    linksgroupSnippet,
+    headerbadgesSnippet,
+    onclick,
   }: DsfrCardProps = $props();
 
   const enlargeClass = $derived.by(() => {
@@ -209,7 +238,11 @@
     <div class="fr-card__content">
       <svelte:element this={markup} class="fr-card__title">
         {#if noLink}
-          {title}
+          {#if titleSnippet}
+            <DsfrCardContent content={titleSnippet} />
+          {:else}
+            {title}
+          {/if}
         {:else}
           <svelte:element
             this={actionMarkup}
@@ -221,8 +254,13 @@
             disabled={actionMarkup === "button" && disabled ? true : undefined}
             hreflang={actionMarkup === "a" && lang ? lang : undefined}
             title={actionTitle}
+            onclick={disabled ? undefined : onclick}
           >
-            {title}
+            {#if titleSnippet}
+              <DsfrCardContent content={titleSnippet} />
+            {:else}
+              {title}
+            {/if}
           </svelte:element>
         {/if}
       </svelte:element>
@@ -231,11 +269,19 @@
       {/if}
       {#if hasDetailStart || hasBadge || hasTag}
         <div class="fr-card__start">
-          {#if hasBadge && !hasTag && $$slots.badgesgroup}
-            <slot name="badgesgroup" />
+          {#if hasBadge && !hasTag && ($$slots.badgesgroup || badgesgroupSnippet)}
+            {#if badgesgroupSnippet}
+              <DsfrCardContent content={badgesgroupSnippet} />
+            {:else}
+              <slot name="badgesgroup" />
+            {/if}
           {/if}
-          {#if hasTag && !hasBadge && $$slots.tagsgroup}
-            <slot name="tagsgroup" />
+          {#if hasTag && !hasBadge && ($$slots.tagsgroup || tagsgroupSnippet)}
+            {#if tagsgroupSnippet}
+              <DsfrCardContent content={tagsgroupSnippet} />
+            {:else}
+              <slot name="tagsgroup" />
+            {/if}
           {/if}
           {#if hasDetailStart && detailStart}
             <p class={["fr-card__detail", detailStartIconClass]}>{detailStart}</p>
@@ -244,7 +290,11 @@
       {/if}
       {#if hasDetailEnd}
         <div class="fr-card__end">
-          <slot name="contentend" />
+          {#if contentendSnippet}
+            <DsfrCardContent content={contentendSnippet} />
+          {:else}
+            <slot name="contentend" />
+          {/if}
 
           {#if detailEnd}
             <p class={["fr-card__detail", detailEndIconClass]}>{detailEnd}</p>
@@ -255,23 +305,41 @@
     {#if hasButtons || hasLinks}
       <div class="fr-card__footer">
         {#if hasButtons}
-          <slot name="buttonsgroup" />
+          {#if buttonsgroupSnippet}
+            <DsfrCardContent content={buttonsgroupSnippet} />
+          {:else}
+            <slot name="buttonsgroup" />
+          {/if}
         {/if}
         {#if hasLinks}
-          <slot name="linksgroup" />
+          {#if linksgroupSnippet}
+            <DsfrCardContent content={linksgroupSnippet} />
+          {:else}
+            <slot name="linksgroup" />
+          {/if}
         {/if}
       </div>
     {/if}
   </div>
-  {#if src || $$slots.image}
-    <div class="fr-card__header">
+  {#if src || $$slots.image || imageSnippet}
+    <div class="fr-card__header" class:fr-card__header--custom-badges={!!headerbadgesSnippet}>
       <div class="fr-card__img">
-        <slot name="image">
-          <img class={["fr-responsive-img", imageRatioClass]} {src} {alt} />
-        </slot>
+        {#if imageSnippet}
+          <DsfrCardContent content={imageSnippet} />
+        {:else}
+          <slot name="image">
+            <img class={["fr-responsive-img", imageRatioClass]} {src} {alt} />
+          </slot>
+        {/if}
       </div>
       {#if hasHeaderBadge}
-        <slot name="headerbadges" />
+        {#if headerbadgesSnippet}
+          <div class="fr-card__header-badges">
+            <DsfrCardContent content={headerbadgesSnippet} />
+          </div>
+        {:else}
+          <slot name="headerbadges" />
+        {/if}
       {/if}
     </div>
   {/if}
@@ -304,7 +372,8 @@
   @include set-dsfr-sizing("card") {
     height: 100%;
 
-    &__header :global(.fr-badges-group),
+    &__header:not(.fr-card__header--custom-badges) :global(.fr-badges-group),
+    &__header-badges,
     :global(::slotted([slot="headerbadges"])) {
       left: 0;
       padding: 0.75rem;
