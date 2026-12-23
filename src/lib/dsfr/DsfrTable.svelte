@@ -39,10 +39,12 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { setIndeterminate } from "$lib/directives/actions.svelte";
 
+  import DsfrTableCellContent from "$lib/dsfr/DsfrTableCellContent.svelte";
   import DsfrPagination from "$lib/dsfr/DsfrPagination.svelte";
   import DsfrSelect from "$lib/dsfr/DsfrSelect.svelte";
 
@@ -113,6 +115,11 @@
      * Cumulatif avec la prop globale `rich` : si l'une des deux est `true`, le slot est activé.
      */
     rich?: boolean;
+    /**
+     * Snippet Svelte personnalisé pour les cellules de cette colonne, recevant la ligne et son index.
+     * Prioritaire sur le contenu textuel et les slots dynamiques.
+     */
+    contentSnippet?: Snippet<[row: Row, rowIndex: number]>;
   }
 
   export interface DsfrTableProps {
@@ -778,14 +785,24 @@
                       {/if}
                       {#each row as cell, cellIndex (cellIndex)}
                         {@const col = columns?.[cellIndex]}
-                        <td
-                          class={getCellClasses(cell)}
-                          use:cellSlot={col && (rich || col.rich)
-                            ? `cell:${col.key}:${rowIndex}`
-                            : null}
-                        >
-                          {cell.content}
-                        </td>
+                        {#if rows && originalRow && col?.contentSnippet}
+                          <td class={getCellClasses(cell)}>
+                            <DsfrTableCellContent
+                              contentSnippet={col.contentSnippet}
+                              row={originalRow}
+                              {rowIndex}
+                            />
+                          </td>
+                        {:else}
+                          <td
+                            class={getCellClasses(cell)}
+                            use:cellSlot={col && (rich || col.rich)
+                              ? `cell:${col.key}:${rowIndex}`
+                              : null}
+                          >
+                            {cell.content}
+                          </td>
+                        {/if}
                       {/each}
                     </tr>
                   {/each}
