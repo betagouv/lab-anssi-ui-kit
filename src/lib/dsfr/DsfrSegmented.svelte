@@ -196,6 +196,8 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
+  @import "@gouvfr/dsfr/src/dsfr/core/style/scheme";
+  @include _core-scheme;
   // DSFR Form
   @import "@gouvfr/dsfr/src/dsfr/component/form/index";
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/module/label";
