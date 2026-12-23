@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect } from "storybook/test";
+  import { expect, userEvent, waitFor } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import DsfrTooltip from "$lib/dsfr/DsfrTooltip.svelte";
@@ -79,6 +79,10 @@
 
       await expect(tooltip?.getAttribute("role")).toBe("tooltip");
       await expect(tooltip?.textContent?.trim()).toBe(args.content);
+      await expect(el?.querySelector("button")?.getAttribute("aria-describedby")).toBe(
+        `${args.id}-description`,
+      );
+      await expect(el?.querySelector("span[hidden]")?.textContent).toBe(args.content);
     });
 
     await step("Le tooltip n'est pas affiché par défaut", async () => {
@@ -102,5 +106,39 @@
     <dsfr-tooltip content={args.content} id={args.id} type="hover">
       <DsfrLink href="#" label="infobulle au survol" />
     </dsfr-tooltip>
+  {/snippet}
+</Story>
+
+<Story
+  name="Composant Svelte"
+  args={{ id: "tooltip-svelte" }}
+  play={async ({ args, canvasElement }) => {
+    const trigger = canvasElement.querySelector<HTMLButtonElement>(".fr-tooltip-trigger button")!;
+    const tooltip = canvasElement.querySelector<HTMLElement>('[role="tooltip"]')!;
+    const outside = canvasElement.querySelector<HTMLButtonElement>("#tooltip-outside")!;
+
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-describedby", `description-existante ${args.id}`),
+    );
+    await userEvent.click(trigger);
+    await expect(tooltip).toHaveClass("fr-tooltip--shown");
+    await waitFor(() => expect(tooltip.style.transform).toContain("translateX("));
+
+    outside.click();
+    await waitFor(() => expect(tooltip).not.toHaveClass("fr-tooltip--shown"));
+
+    await userEvent.unhover(trigger);
+    await userEvent.hover(trigger);
+    await expect(tooltip).toHaveClass("fr-tooltip--shown");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(tooltip).not.toHaveClass("fr-tooltip--shown"));
+  }}
+>
+  {#snippet template(args: Args)}
+    <p id="description-existante">Description existante</p>
+    <DsfrTooltip {...args}>
+      <DsfrButton label="Information contextuelle" aria-describedby="description-existante" />
+    </DsfrTooltip>
+    <button id="tooltip-outside" type="button">Autre bouton</button>
   {/snippet}
 </Story>
