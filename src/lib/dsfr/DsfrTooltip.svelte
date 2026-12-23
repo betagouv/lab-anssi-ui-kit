@@ -28,8 +28,6 @@
   let { id, content, type = "hover" }: DsfrTooltipProps = $props();
 
   let placement = $state<"top" | "bottom">("top");
-  let translateX = $state(0);
-  let arrowX = $state(0);
 
   let tooltipElement: HTMLSpanElement;
   let wrapperElement: HTMLDivElement;
@@ -90,10 +88,12 @@
       arrowOffset = 0;
     }
 
-    translateX = Math.round(horizontalOffset);
-
+    const translateX = Math.round(horizontalOffset);
     const limit = tooltipWidth / 2 - ARROW_EDGE_MARGIN;
-    arrowX = Math.max(-limit, Math.min(limit, arrowOffset));
+    const arrowX = Math.max(-limit, Math.min(limit, arrowOffset));
+
+    tooltipElement.style.setProperty("--arrow-x", `${arrowX.toFixed(2)}px`);
+    tooltipElement.style.transform = `translateX(${translateX}px)`;
   }
 
   function handleFocusIn() {
@@ -119,8 +119,8 @@
     if (!shown) return;
 
     function onClickOutside(event: MouseEvent) {
-      const host = $host();
-      if (host && !event.composedPath().includes(host)) {
+      const conteneur = $host() ?? wrapperElement;
+      if (conteneur && !event.composedPath().includes(conteneur)) {
         focusActive = false;
         hoverActive = false;
       }
@@ -175,22 +175,53 @@
   $effect(() => {
     if (!triggerElement) return;
 
-    const slot = triggerElement.querySelector("slot") as HTMLSlotElement;
-    if (!slot) return;
+    const slot = triggerElement.querySelector<HTMLSlotElement>(":scope > slot");
 
     const reference = idReference;
 
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const elementsAssocies = new Set<Element>();
+
+    function referencesDescription(element: Element) {
+      return (element.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+    }
+
+    function retireReference(element: Element) {
+      const descriptions = referencesDescription(element).filter(
+        (description) => description !== reference,
+      );
+      if (descriptions.length) {
+        element.setAttribute("aria-describedby", descriptions.join(" "));
+      } else {
+        element.removeAttribute("aria-describedby");
+      }
+      elementsAssocies.delete(element);
+    }
+
     function setAria() {
-      for (const el of slot.assignedElements()) {
-        if (el === elementDescription) continue;
-        el.setAttribute("aria-describedby", reference);
+      const elements = slot ? slot.assignedElements() : Array.from(triggerElement.children);
+      for (const element of elementsAssocies) {
+        if (!elements.includes(element)) retireReference(element);
+      }
+      for (const element of elements) {
+        if (element === elementDescription) continue;
+        const descriptions = referencesDescription(element);
+        if (descriptions.includes(reference)) continue;
+        element.setAttribute("aria-describedby", [...descriptions, reference].join(" "));
+        elementsAssocies.add(element);
       }
     }
 
-    slot.addEventListener("slotchange", setAria);
     setAria();
 
-    return () => slot.removeEventListener("slotchange", setAria);
+    const observer = slot ? undefined : new MutationObserver(setAria);
+    slot?.addEventListener("slotchange", setAria);
+    observer?.observe(triggerElement, { childList: true });
+    return () => {
+      slot?.removeEventListener("slotchange", setAria);
+      observer?.disconnect();
+      for (const element of elementsAssocies) retireReference(element);
+    };
   });
 
   $effect(() => {
@@ -221,8 +252,6 @@
     ]}
     {id}
     role="tooltip"
-    style:--arrow-x="{arrowX.toFixed(2)}px"
-    style:transform="translateX({translateX}px)"
     bind:this={tooltipElement}
     onmouseover={type === "hover" ? handleMouseOver : undefined}
     onmouseout={type === "hover" ? handleMouseOut : undefined}
