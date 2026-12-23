@@ -74,10 +74,17 @@
   const versDirection = (direction: number) => {
     if (!elementCarrousel) return;
 
-    const cardWidth = elementCarrousel.firstElementChild?.clientWidth || 0;
+    const premierElement = elementCarrousel.firstElementChild;
+    const premiereTuile =
+      premierElement instanceof HTMLSlotElement
+        ? (premierElement.assignedElements({ flatten: true })[0] ??
+          premierElement.firstElementChild)
+        : premierElement;
+    const largeurTuile = premiereTuile?.clientWidth ?? 0;
+    const espacement = Number.parseFloat(getComputedStyle(elementCarrousel).columnGap) || 0;
 
     elementCarrousel.scrollBy({
-      left: direction * (cardWidth + 16),
+      left: direction * (largeurTuile + espacement),
       behavior: "smooth",
     });
   };
@@ -161,8 +168,8 @@
 
   .lab-anssi-carrousel-tuiles {
     --espacement: 16px;
+    box-sizing: border-box;
 
-    &,
     *,
     *::after,
     *::before {
@@ -218,6 +225,7 @@
     }
 
     &__element,
+    &__conteneur > :global(:where(:not(slot))),
     :global(::slotted(*)) {
       @include respond-to("sm") {
         min-width: calc(100% - (var(--espacement) * 2));
