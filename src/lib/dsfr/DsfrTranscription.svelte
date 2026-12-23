@@ -35,7 +35,7 @@
     id = uid,
     title = "Transcription",
     fullscreen = "Agrandir",
-    fullscreenAriaLabel: _fullscreenAriaLabel = "Agrandir la transcription",
+    fullscreenAriaLabel = "Agrandir la transcription",
     isExpanded = false,
   }: DsfrTranscriptionProps = $props();
 
@@ -61,6 +61,7 @@
       <div class="fr-transcription__actions-group">
         <button
           aria-controls={`fr-transcription-modal-${id}`}
+          aria-label={fullscreenAriaLabel}
           data-fr-opened="false"
           type="button"
           class="fr-btn--fullscreen fr-btn"
@@ -74,6 +75,7 @@
       id={`fr-transcription-modal-${id}`}
       class="fr-modal"
       class:fr-modal--opened={isModalOpened}
+      aria-labelledby={`fr-transcription-modal-${id}-title`}
     >
       <div class="fr-container fr-container--fluid fr-container-md">
         <div class="fr-grid-row fr-grid-row--center">
@@ -91,6 +93,7 @@
                 </button>
               </div>
               <div class="fr-modal__content">
+                <h1 id={`fr-transcription-modal-${id}-title`} class="fr-sr-only">{title}</h1>
                 <slot></slot>
               </div>
             </div>
