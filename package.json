@@ -25,7 +25,7 @@
     }
   },
   "scripts": {
-    "build": "svelte-package && pnpm run build:styles:icons && pnpm run build:manifest && pnpm run build:webcomponents && pnpm run copy:icons && publint",
+    "build": "svelte-package && pnpm run build:styles:icons && pnpm run build:manifest && pnpm run build:webcomponents && pnpm run copy:icons && node scripts/interpolate-assets.mjs && publint",
     "build:tokens": "node src/tokens/build.config.ts && pnpm prettier -w .storybook/lab-anssi-themes.css",
     "build:webcomponents": "vite -c vite.webcomponents.config.ts build",
     "build:styles:dsfr": "sass src/lib/styles/dsfr-variables.scss dist/assets/dsfr-variables.css -I node_modules -I node_modules/@gouvfr/dsfr --no-source-map",
