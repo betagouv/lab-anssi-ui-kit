@@ -188,6 +188,7 @@
       title={link.title}
       aria-current={setAriaCurrent(index ?? 0)}
       aria-disabled={setAriaDisabled(position) as boolean | undefined}
+      role={setAriaDisabled(position) ? "link" : undefined}
       onclick={(e) => handlePageClick(e, index, position)}
     >
       {link.label}
