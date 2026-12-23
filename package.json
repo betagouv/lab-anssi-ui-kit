@@ -121,7 +121,7 @@
     "publint": "~0.3.25",
     "sass": "~1.109.0",
     "storybook": "~10.6.10",
-    "style-dictionary": "^5.8.0",
+    "style-dictionary": "^5.8.1",
     "svelte": "~5.61.1",
     "svelte-check": "~4.8.1",
     "typescript": "~6.0.3",
