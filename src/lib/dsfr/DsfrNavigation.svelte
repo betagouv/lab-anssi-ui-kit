@@ -116,9 +116,50 @@
       if (!event.composedPath().includes(navElement)) openedIndex = -1;
     }
 
-    document.addEventListener("mousedown", closeOnClickOutside);
+    /**
+     * Ferme le sous-menu ouvert lorsque la touche Échap est pressée.
+     *
+     * @param {KeyboardEvent} event - Événement clavier déclenché sur la navigation
+     */
+    function handleKeydown(event: KeyboardEvent) {
+      if (openedIndex === -1) return;
 
-    return () => document.removeEventListener("mousedown", closeOnClickOutside);
+      if (event.key === "Escape") {
+        openedIndex = -1;
+
+        const btn =
+          navElement?.querySelectorAll<HTMLElement>(".fr-nav__btn")?.[
+            openedIndex >= 0 ? openedIndex : 0
+          ];
+
+        btn?.focus();
+      }
+    }
+
+    /**
+     * Ferme le sous-menu ouvert lorsque le focus quitte la navigation.
+     *
+     * @param {FocusEvent} event - Événement de perte de focus déclenché dans la navigation
+     */
+    function handleFocusOut(event: FocusEvent) {
+      if (openedIndex === -1) return;
+
+      const relatedTarget = event.relatedTarget as Node | null;
+
+      if (relatedTarget && !navElement?.contains(relatedTarget)) {
+        openedIndex = -1;
+      }
+    }
+
+    document.addEventListener("mousedown", closeOnClickOutside);
+    navElement?.addEventListener("keydown", handleKeydown);
+    navElement?.addEventListener("focusout", handleFocusOut);
+
+    return () => {
+      document.removeEventListener("mousedown", closeOnClickOutside);
+      navElement?.removeEventListener("keydown", handleKeydown);
+      navElement?.removeEventListener("focusout", handleFocusOut);
+    };
   });
 </script>
 
