@@ -44,16 +44,39 @@
     id = uid,
     segments = [],
     markup = "a",
-    buttonAriaLabel,
+    buttonAriaLabel = "vous êtes ici :",
     buttonLabel,
     inverse,
     hasMarginVariant,
   }: DsfrBreadcrumbProps = $props();
 
   let isExpanded = $state(false);
+  let listElement: HTMLOListElement;
 
+  /**
+   * Indique si le segment situé à l’index donné est le dernier élément du fil d’Ariane.
+   *
+   * @param index - Index du segment à vérifier.
+   * @returns `true` lorsque le segment est le dernier, sinon `false`.
+   */
   function isLastItem(index: number) {
     return index === segments.length - 1;
+  }
+
+  /**
+   * Bascule l’affichage du fil d’Ariane et, lorsqu’il est déplié,
+   * déplace le focus sur le premier lien ou bouton de la liste.
+   */
+  function handleExpand() {
+    isExpanded = !isExpanded;
+
+    if (!isExpanded) return;
+
+    requestAnimationFrame(() => {
+      const firstLink = listElement?.querySelector<HTMLElement>("a, button");
+
+      firstLink?.focus();
+    });
   }
 </script>
 
@@ -70,12 +93,12 @@
     class="fr-breadcrumb__button"
     aria-expanded={isExpanded}
     aria-controls={id}
-    onclick={() => (isExpanded = !isExpanded)}
+    onclick={handleExpand}
   >
     {buttonLabel}
   </button>
   <div {id} class={["fr-collapse", { "fr-collapse--expanded": isExpanded }]}>
-    <ol class="fr-breadcrumb__list">
+    <ol bind:this={listElement} class="fr-breadcrumb__list">
       {#each segments as segment, index (segment.id)}
         <li>
           <svelte:element
