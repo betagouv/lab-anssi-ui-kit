@@ -1,5 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import DsfrTable from "$lib/dsfr/DsfrTable.svelte";
@@ -102,13 +103,58 @@
   {/snippet}
 </Story>
 
+<Story
+  name="Tableau - avec cellules personnalisées via snippet Svelte"
+  tags={["test"]}
+  play={async ({ canvasElement }) => {
+    const table = canvasElement.querySelector("table")!;
+    await expect(table.querySelector("tbody td strong")?.textContent).toBe("1. Paris");
+    await expect(table.querySelector("tbody td:nth-child(2)")?.textContent).toBe("Paris (75)");
+    await userEvent.click(
+      canvasElement.querySelector<HTMLAnchorElement>(".fr-pagination__link--next")!,
+    );
+    await expect(table.querySelector("tbody td strong")?.textContent).toBe("2. Marseille");
+  }}
+>
+  {#snippet template(_args: Args)}
+    {#snippet ville(row: Record<string, unknown>, rowIndex: number)}
+      <strong>{rowIndex + 1}. {String(row.ville)}</strong>
+    {/snippet}
+    <DsfrTable
+      id="table-snippets"
+      caption="Grandes villes de France (snippet Svelte)"
+      columns={[
+        { key: "ville", label: "Ville", contentSnippet: ville },
+        { key: "departement", label: "Département" },
+      ]}
+      rows={[
+        { ville: "Paris", departement: "Paris (75)" },
+        { ville: "Marseille", departement: "Bouches-du-Rhône (13)" },
+      ]}
+      itemsPerPage={[1]}
+      hasFooter
+      hasFooterPagination
+    />
+  {/snippet}
+</Story>
+
 <!--
 La personnalisation complète des cellules via slot se fait en ajoutant l'attribut `rich` au composant DsfrTable.
 L'attribut `rich` permet d'utiliser des slots pour personnaliser le rendu de chaque cellule, en utilisant la syntaxe `cell:{key}:{rowIndex}` pour cibler la cellule spécifique à personnaliser.
 Attention : l'attribut `rich` appliqué au global peut engendrer des problèmes de performance sur les tableaux volumineux, car il rend chaque cellule personnalisable. Il est recommandé de l'utiliser uniquement pour des tableaux de petite taille ou uniquement lorsque la personnalisation est nécessaire pour toutes les cellules.
 En cas de besoin de personnalisation partielle _(une ou deux colonnes uniquement)_, il est préférable d'utiliser la clé `rich` au niveau des colonnes spécifiques.
 -->
-<Story name="Tableau - avec toutes les cellules personnalisées via slot">
+<Story
+  name="Tableau - avec toutes les cellules personnalisées via slot"
+  tags={["test"]}
+  play={async ({ canvasElement }) => {
+    const table = canvasElement.querySelector("dsfr-table")!;
+    const slot = table.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="cell:ville:0"]')!;
+    await expect(slot.assignedElements()[0].querySelector("strong")?.textContent).toBe(
+      citiesRows[0]["ville"],
+    );
+  }}
+>
   {#snippet template(_args: Args)}
     <dsfr-table
       id="table-rich-global"
