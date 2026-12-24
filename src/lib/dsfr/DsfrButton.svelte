@@ -1,56 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      label: { attribute: "label", type: "String" },
-      kind: { attribute: "kind", type: "String" },
-      size: { attribute: "size", type: "String" },
-      id: { attribute: "id", type: "String" },
-      title: { attribute: "title", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      iconPlace: { attribute: "icon-place", type: "String" },
-      markup: { attribute: "markup", type: "String" },
-      type: { attribute: "type", type: "String" },
-      href: { attribute: "href", type: "String" },
-      target: { attribute: "target", type: "String" },
-      centered: { attribute: "centered", type: "Boolean" },
-      expandable: { attribute: "expandable", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-button", (CustomElementClass) => {
-      return class extends CustomElementClass {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-
-        connectedCallback() {
-          super.connectedCallback();
-
-          const iconsStyleSheet = getIconsStyleSheet();
-          const shadow = this.shadowRoot;
-
-          if (shadow && !shadow.adoptedStyleSheets.includes(iconsStyleSheet)) {
-            shadow.adoptedStyleSheets = [iconsStyleSheet, ...shadow.adoptedStyleSheets];
-          }
-        }
-      };
-    }),
-  }}
-/>
-
-<script lang="ts">
+<script module lang="ts">
+  import type { Snippet } from "svelte";
   import type { ButtonSize, IconPlace, Kind } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    getIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
 
   export interface DsfrButtonProps {
     /** Libellé du bouton */
@@ -90,8 +40,14 @@
       "close" | "tooltip" | "fullscreen" | "display" | "account" | "team" | "briefcase" | "sort";
     /** `ElementInternals` interface pour l'association du composant aux formulaires */
     internals?: ElementInternals;
+    /** Contenu enfant du bouton */
+    children?: Snippet;
     [key: string]: unknown;
   }
+</script>
+
+<script lang="ts">
+  import { setIconClass } from "$lib/utilitaires";
 
   const {
     disabled,
@@ -112,6 +68,7 @@
     class: className = "",
     preset,
     internals,
+    children,
     ...restProps
   }: DsfrButtonProps = $props();
 
@@ -157,11 +114,10 @@
   aria-expanded={expandable ? "false" : undefined}
   {...restProps}
 >
-  <slot>{label}</slot>
+  {#if children}{@render children()}{:else}{label}{/if}
 </svelte:element>
 
 <style lang="scss">
-  // DSFR Core styles
   @use "src/lib/styles/mixins-dsfr.scss" as *;
   @use "src/module/color";
   @import "@gouvfr/dsfr/src/dsfr/core/index";
@@ -175,15 +131,7 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
-  // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
-
-  @include set-shadow-host("inline-flex", $tag: "dsfr-button") {
-    &:has(.fr-btn--centered) {
-      --component-width: 100%;
-      justify-content: center;
-    }
-  }
 
   @include set-dsfr-sizing("btn") {
     @include set-border-radius();

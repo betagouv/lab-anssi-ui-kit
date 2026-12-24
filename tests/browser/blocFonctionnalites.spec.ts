@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 import "$lib/composants/BlocFonctionnalites.svelte";
-import "$lib/dsfr/DsfrButton.svelte";
+import "src/webcomponents/DsfrButton.ce.svelte";
 
 const attendsLeRendu = () => new Promise((resolve) => requestAnimationFrame(resolve));
 

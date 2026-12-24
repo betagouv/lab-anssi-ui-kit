@@ -48,6 +48,7 @@ export default function genereJSX(): Plugin {
   let fichierJsx = "lab-anssi-ui-kit.jsx.d.ts";
   let fichierIndexVide = "index.vide.js";
   let repertoireComposants = "src/lib";
+  const aliases: Record<string, string> = {};
 
   return {
     name: "genere-types-jsx",
@@ -62,51 +63,89 @@ export default function genereJSX(): Plugin {
           config.build.lib.entry.toString().replace(/\/index\.(js|ts)$/, ""),
         );
       }
+      if (config.resolve?.alias) {
+        const rawAlias = config.resolve.alias;
+        if (Array.isArray(rawAlias)) {
+          for (const entry of rawAlias) {
+            if (typeof entry.find === "string" && typeof entry.replacement === "string") {
+              aliases[entry.find] = entry.replacement;
+            }
+          }
+        } else if (typeof rawAlias === "object") {
+          Object.assign(aliases, rawAlias);
+        }
+      }
     },
     async writeBundle() {
       try {
         console.log(`📝 Génération des types JSX dans: ${fichierJsx}`);
-        const fichiers = await fs.readdir(repertoireComposants, { recursive: true });
-        const fichiersSvelte = fichiers.filter((file) => file.endsWith(".svelte"));
 
-        let typesJSX = `declare namespace JSX {\n\tinterface IntrinsicElements {\n`;
-
+        const repertoires = [repertoireComposants];
         const cheminFichierExport = path.join(repertoireComposants, "index.ts");
         const contenuFichierExport = await fs.readFile(cheminFichierExport, "utf-8");
-        for (const fichier of fichiersSvelte) {
-          const chemin = path.join(repertoireComposants, fichier);
-          const contenu = await fs.readFile(chemin, "utf-8");
 
-          const nomFichierSvelte = chemin.match(/[^/]+\.svelte$/)?.[0];
-          if (!nomFichierSvelte) continue;
-          if (!contenuFichierExport.includes(nomFichierSvelte)) {
-            continue;
+        const reExports = contenuFichierExport.matchAll(/export\s+\*\s+from\s+["']([^"']+)["']/g);
+        for (const match of reExports) {
+          let source = match[1];
+          for (const [alias, resolved] of Object.entries(aliases)) {
+            if (source.startsWith(alias)) {
+              source = source.replace(alias, resolved);
+              break;
+            }
+          }
+          const repertoireReExport = path.resolve(source.replace(/\/index(\.(js|ts))?$/, ""));
+          if (!repertoires.includes(repertoireReExport)) {
+            repertoires.push(repertoireReExport);
+          }
+        }
+
+        let typesJSX = `declare namespace JSX {\n\tinterface IntrinsicElements {\n`;
+        const composantsTraites = new Set<string>();
+
+        for (const repertoire of repertoires) {
+          const fichiers = await fs.readdir(repertoire, { recursive: true });
+          const fichiersSvelte = fichiers.filter((file) => file.endsWith(".svelte"));
+
+          let contenuIndex = contenuFichierExport;
+          if (repertoire !== repertoireComposants) {
+            const indexPath = path.join(repertoire, "index.ts");
+            try {
+              contenuIndex = await fs.readFile(indexPath, "utf-8");
+            } catch {
+              continue;
+            }
           }
 
-          const contenuSvelteOptions = contenu.match(/<svelte:options[\s\S]*?\/>/)?.[0];
-          if (!contenuSvelteOptions)
-            throw new Error(
-              `Impossible d'extraire le contenu du <svelte:options ... /> pour le fichier ${nomFichierSvelte}`,
+          for (const fichier of fichiersSvelte) {
+            const chemin = path.join(repertoire, fichier);
+            const contenu = await fs.readFile(chemin, "utf-8");
+
+            const nomFichierSvelte = chemin.match(/[^/]+\.svelte$/)?.[0];
+            if (!nomFichierSvelte) continue;
+            if (!contenuIndex.includes(nomFichierSvelte)) continue;
+
+            const contenuSvelteOptions = contenu.match(/<svelte:options[\s\S]*?\/>/)?.[0];
+            if (!contenuSvelteOptions) continue;
+
+            const contenuSvelteScript = extraitScriptComposant(contenu);
+            if (!contenuSvelteScript) continue;
+
+            const { nomWebComponent, props } = extraitPropsComposant(
+              contenuSvelteOptions,
+              contenuSvelteScript,
             );
 
-          const contenuSvelteScript = extraitScriptComposant(contenu);
-          if (!contenuSvelteScript)
-            throw new Error(
-              `Impossible d'extraire le contenu du <script> pour le fichier ${nomFichierSvelte}`,
-            );
+            if (composantsTraites.has(nomWebComponent)) continue;
+            composantsTraites.add(nomWebComponent);
 
-          const { nomWebComponent, props } = extraitPropsComposant(
-            contenuSvelteOptions,
-            contenuSvelteScript,
-          );
-
-          typesJSX += `"${nomWebComponent}": { ${props
-            .map((prop: { nom: string; optionnelle: boolean }) => {
-              const guillemetOptionnel = prop.nom.includes("-") ? '"' : "";
-              const identifiant = `${guillemetOptionnel}${prop.nom}${guillemetOptionnel}${prop.optionnelle ? "?" : ""}`;
-              return `${identifiant}: string;`;
-            })
-            .join("\n")} };\n`;
+            typesJSX += `"${nomWebComponent}": { ${props
+              .map((prop: { nom: string; optionnelle: boolean }) => {
+                const guillemetOptionnel = prop.nom.includes("-") ? '"' : "";
+                const identifiant = `${guillemetOptionnel}${prop.nom}${guillemetOptionnel}${prop.optionnelle ? "?" : ""}`;
+                return `${identifiant}: string;`;
+              })
+              .join("\n")} };\n`;
+          }
         }
         typesJSX += `\t}\n}`;
 
