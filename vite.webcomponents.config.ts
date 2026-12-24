@@ -19,7 +19,7 @@ import {
 export default defineConfig({
   build: {
     lib: {
-      entry: path.resolve(import.meta.dirname, "src/lib/index.ts"),
+      entry: path.resolve(import.meta.dirname, "src/webcomponents/index.ts"),
       name: "WebComponents",
       fileName: "lab-anssi-ui-kit",
       formats: ["iife"],
@@ -55,5 +55,12 @@ export default defineConfig({
       scss: viteScssPreprocessorOptions(varEnv),
     },
   },
-  plugins: [svelte({ emitCss: false }), genereJSX(), injecteNonce()],
+  plugins: [
+    svelte({
+      emitCss: false,
+      compilerOptions: { customElement: true },
+    }),
+    genereJSX(),
+    injecteNonce(),
+  ],
 });
