@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  rollup: '>=5.0.1'
+  rollup: '>=5.0.4'
   flatted: '>=3.6.1'
   lodash: '>=4.18.0'
   minimatch: '>=11.0.13'
