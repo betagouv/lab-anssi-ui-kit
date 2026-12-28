@@ -383,6 +383,9 @@
     text-align: left;
 
     &-icone {
+      --icon-size: 1.5rem;
+
+      color: var(--text-action-high-blue-france);
       flex-shrink: 0;
     }
 
