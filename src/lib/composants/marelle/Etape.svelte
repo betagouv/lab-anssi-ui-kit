@@ -10,6 +10,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "$lib/dsfr/DsfrCardContent.svelte";
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { EtapeMarelle } from "$lib/types";
 
@@ -22,9 +24,25 @@
     etapeMarelle?: EtapeMarelle;
     /** Balise Hn du titre des étapes */
     baliseTitre?: "h3" | "h4" | "h5";
+    /** Contenu personnalisé pour le slot etape-illustration. */
+    etapeIllustrationSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot etape-titre. */
+    etapeTitreSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot etape-description. */
+    etapeDescriptionSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot etape-lien. */
+    etapeLienSnippet?: Snippet;
   }
 
-  let { index, etapeMarelle, baliseTitre = "h4" }: EtapeProps = $props();
+  let {
+    index,
+    etapeMarelle,
+    baliseTitre = "h4",
+    etapeIllustrationSnippet,
+    etapeTitreSnippet,
+    etapeDescriptionSnippet,
+    etapeLienSnippet,
+  }: EtapeProps = $props();
 
   const pair = $derived((index + 1) % 2 === 0);
 </script>
@@ -36,15 +54,19 @@
   ]}
 >
   <div class="lab-anssi-marelle-etape__illustration">
-    <slot name="etape-illustration">
-      {#if etapeMarelle?.illustration}
-        <img
-          src={etapeMarelle.illustration.lien}
-          alt={etapeMarelle.illustration.alt}
-          class="lab-anssi-marelle-etape__image"
-        />
-      {/if}
-    </slot>
+    {#if etapeIllustrationSnippet}
+      <SnippetContent content={etapeIllustrationSnippet} />
+    {:else}
+      <slot name="etape-illustration">
+        {#if etapeMarelle?.illustration}
+          <img
+            src={etapeMarelle.illustration.lien}
+            alt={etapeMarelle.illustration.alt}
+            class="lab-anssi-marelle-etape__image"
+          />
+        {/if}
+      </slot>
+    {/if}
   </div>
 
   <div class="lab-anssi-marelle-etape__numero">
@@ -56,31 +78,43 @@
   </div>
 
   <article class="lab-anssi-marelle-etape__contenu">
-    <slot name="etape-titre">
-      {#if etapeMarelle?.titre}
-        <svelte:element this={baliseTitre} class="lab-anssi-marelle-etape__titre">
-          {etapeMarelle.titre}
-        </svelte:element>
-      {/if}
-    </slot>
+    {#if etapeTitreSnippet}
+      <SnippetContent content={etapeTitreSnippet} />
+    {:else}
+      <slot name="etape-titre">
+        {#if etapeMarelle?.titre}
+          <svelte:element this={baliseTitre} class="lab-anssi-marelle-etape__titre">
+            {etapeMarelle.titre}
+          </svelte:element>
+        {/if}
+      </slot>
+    {/if}
 
-    <slot name="etape-description">
-      {#if etapeMarelle?.description}
-        <div class="lab-anssi-marelle-etape__description">
-          <p>{etapeMarelle.description}</p>
-        </div>
-      {/if}
-    </slot>
+    {#if etapeDescriptionSnippet}
+      <SnippetContent content={etapeDescriptionSnippet} />
+    {:else}
+      <slot name="etape-description">
+        {#if etapeMarelle?.description}
+          <div class="lab-anssi-marelle-etape__description">
+            <p>{etapeMarelle.description}</p>
+          </div>
+        {/if}
+      </slot>
+    {/if}
 
-    <slot name="etape-lien">
-      {#if etapeMarelle?.lien}
-        <DsfrLink
-          label={etapeMarelle.lien.texte}
-          href={etapeMarelle.lien.href}
-          blank={etapeMarelle.lien.target === "_blank" ? true : undefined}
-        />
-      {/if}
-    </slot>
+    {#if etapeLienSnippet}
+      <SnippetContent content={etapeLienSnippet} />
+    {:else}
+      <slot name="etape-lien">
+        {#if etapeMarelle?.lien}
+          <DsfrLink
+            label={etapeMarelle.lien.texte}
+            href={etapeMarelle.lien.href}
+            blank={etapeMarelle.lien.target === "_blank" ? true : undefined}
+          />
+        {/if}
+      </slot>
+    {/if}
   </article>
 </div>
 
