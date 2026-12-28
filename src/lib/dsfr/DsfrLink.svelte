@@ -105,9 +105,11 @@
     iconClass,
     { "fr-link--download": modeTelechargementActif, "fr-link--neutral": neutral },
     className,
+    {
+      "fr-link--icon-left": hasIcon && iconPlace === "left",
+      "fr-link--icon-right": hasIcon && iconPlace === "right",
+    },
   ]}
-  class:fr-link--icon-left={hasIcon && iconPlace === "left"}
-  class:fr-link--icon-right={hasIcon && iconPlace === "right"}
   {download}
   hreflang={modeTelechargementActif && hreflang ? hreflang : undefined}
   rel={blank ? "noopener external" : undefined}

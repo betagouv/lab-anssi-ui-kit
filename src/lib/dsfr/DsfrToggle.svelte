@@ -105,10 +105,15 @@
 </script>
 
 <div
-  class={["fr-toggle", `fr-toggle--${status}`]}
-  class:fr-toggle--border-bottom={border}
-  class:fr-toggle--label-left={left}
-  class:fr-toggle--hide-label={(hideLabel || isLabelEmpty) && !left}
+  class={[
+    "fr-toggle",
+    `fr-toggle--${status}`,
+    {
+      "fr-toggle--border-bottom": border,
+      "fr-toggle--label-left": left,
+      "fr-toggle--hide-label": (hideLabel || isLabelEmpty) && !left,
+    },
+  ]}
 >
   <input
     type="checkbox"
@@ -129,7 +134,7 @@
     data-fr-unchecked-label={state ? "Désactivé" : undefined}
     style={state ? "--toggle-status-width: 2.5rem;" : undefined}
   >
-    <span><span class:fr-sr-only={(hideLabel || isLabelEmpty) && !left}>{label}</span></span>
+    <span><span class={{ "fr-sr-only": (hideLabel || isLabelEmpty) && !left }}>{label}</span></span>
   </label>
   {#if hint || $$slots.hint}
     <p id={hintId} class="fr-hint-text">

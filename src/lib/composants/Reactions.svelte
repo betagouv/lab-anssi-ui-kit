@@ -279,8 +279,10 @@
     </button>
     {#if tooltipTexte}
       <span
-        class="fr-tooltip fr-placement fr-placement--start"
-        class:fr-tooltip--shown={tooltipShown}
+        class={[
+          "fr-tooltip fr-placement fr-placement--start",
+          { "fr-tooltip--shown": tooltipShown },
+        ]}
         id={tooltipId}
         role="tooltip"
         bind:this={tooltipElement}

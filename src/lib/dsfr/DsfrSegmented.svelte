@@ -152,10 +152,9 @@
 
 <fieldset
   bind:this={fieldsetEl}
-  class={["fr-segmented", `fr-segmented--${size}`]}
-  class:fr-segmented--no-legend={noLegend}
+  class={["fr-segmented", `fr-segmented--${size}`, { "fr-segmented--no-legend": noLegend }]}
 >
-  <legend class="fr-segmented__legend" class:fr-segmented__legend--inline={legendInline}>
+  <legend class={["fr-segmented__legend", { "fr-segmented__legend--inline": legendInline }]}>
     {legend}
     {#if hint}
       <span class="fr-hint-text">{hint}</span>

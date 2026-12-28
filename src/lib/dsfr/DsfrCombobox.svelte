@@ -367,8 +367,7 @@
     <button
       bind:this={triggerElement}
       type="button"
-      class="fr-combobox__button"
-      class:fr-combobox__button--placeholder={isPlaceholder}
+      class={["fr-combobox__button", { "fr-combobox__button--placeholder": isPlaceholder }]}
       {id}
       {disabled}
       aria-expanded={expanded}
@@ -378,8 +377,7 @@
     >
       <span class="fr-combobox__button-text">{displayText}</span>
       <span
-        class="fr-combobox__chevron"
-        class:fr-combobox__chevron--expanded={expanded}
+        class={["fr-combobox__chevron", { "fr-combobox__chevron--expanded": expanded }]}
         aria-hidden="true"
       ></span>
     </button>

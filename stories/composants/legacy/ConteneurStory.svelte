@@ -9,8 +9,7 @@
 </script>
 
 <div
-  class="conteneur-story"
-  class:conteneur-story--droite={alignement === "droite"}
+  class={["conteneur-story", { "conteneur-story--droite": alignement === "droite" }]}
   style={hauteurMinimale ? `--min-height: ${hauteurMinimale};` : null}
 >
   {@render children?.()}

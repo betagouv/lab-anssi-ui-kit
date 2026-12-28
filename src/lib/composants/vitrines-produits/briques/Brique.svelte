@@ -15,9 +15,10 @@
 </script>
 
 <section
-  class={variation}
-  class:sans-marge-haute={sansMargeHaute}
-  class:sans-marge-laterale={sansMargeLaterale}
+  class={[
+    variation,
+    { "sans-marge-haute": sansMargeHaute, "sans-marge-laterale": sansMargeLaterale },
+  ]}
 >
   <div class="contenu-brique">
     {@render children?.()}

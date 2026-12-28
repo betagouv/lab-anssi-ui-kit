@@ -143,10 +143,18 @@
 </script>
 
 <div
-  class={["fr-tile", classEnlarge, classVertical, classVariation, `fr-tile--${size}`]}
-  class:fr-tile--download={download}
-  class:fr-tile--horizontal={horizontal}
-  class:fr-tile--no-icon={noIcon}
+  class={[
+    "fr-tile",
+    classEnlarge,
+    classVertical,
+    classVariation,
+    `fr-tile--${size}`,
+    {
+      "fr-tile--download": download,
+      "fr-tile--horizontal": horizontal,
+      "fr-tile--no-icon": noIcon,
+    },
+  ]}
 >
   <div class="fr-tile__body">
     <div class="fr-tile__content">

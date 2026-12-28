@@ -162,7 +162,7 @@
   });
 </script>
 
-<footer class="fr-footer" class:fr-footer--compact={compact} role="contentinfo" {id}>
+<footer class={["fr-footer", { "fr-footer--compact": compact }]} role="contentinfo" {id}>
   <div class="fr-container">
     {#if !compact}
       <div class="fr-footer__body">

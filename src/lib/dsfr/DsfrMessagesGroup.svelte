@@ -102,9 +102,13 @@
 
 {#if resolvedMessages.length > 0}
   <div
-    class="fr-messages-group"
-    class:fr-messages-group--field={context === "field"}
-    class:fr-messages-group--fieldset={context === "fieldset"}
+    class={[
+      "fr-messages-group",
+      {
+        "fr-messages-group--field": context === "field",
+        "fr-messages-group--fieldset": context === "fieldset",
+      },
+    ]}
     id={`${id}-messages`}
     aria-live="polite"
   >

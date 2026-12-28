@@ -296,8 +296,10 @@
     </slot>
     <div
       id={collapseId}
-      class="fr-collapse fr-dropdown__container"
-      class:fr-dropdown__container--right={effectiveAlign === "right"}
+      class={[
+        "fr-collapse fr-dropdown__container",
+        { "fr-dropdown__container--right": effectiveAlign === "right" },
+      ]}
       {ontransitionend}
     >
       {#if contentType === "custom"}

@@ -647,13 +647,18 @@
 
 <div
   id={id ? `${id}-component` : undefined}
-  class={["fr-table", `fr-table--${size}`]}
-  class:fr-table--no-caption={noCaption}
-  class:fr-table--caption-bottom={!noCaption && captionBottom}
-  class:fr-table--bordered={bordered}
-  class:fr-table--no-scroll={noScroll}
-  class:fr-table--multiline={multiline}
-  class:fr-table--layout-fixed={layoutFixed}
+  class={[
+    "fr-table",
+    `fr-table--${size}`,
+    {
+      "fr-table--no-caption": noCaption,
+      "fr-table--caption-bottom": !noCaption && captionBottom,
+      "fr-table--bordered": bordered,
+      "fr-table--no-scroll": noScroll,
+      "fr-table--multiline": multiline,
+      "fr-table--layout-fixed": layoutFixed,
+    },
+  ]}
   data-fr-js-table="true"
 >
   {#if hasHeader}

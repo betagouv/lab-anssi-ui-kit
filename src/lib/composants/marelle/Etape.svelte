@@ -30,9 +30,10 @@
 </script>
 
 <div
-  class="lab-anssi-marelle-etape marelle-etape"
-  class:lab-anssi-marelle-etape--pair={pair}
-  class:lab-anssi-marelle-etape--impair={!pair}
+  class={[
+    "lab-anssi-marelle-etape marelle-etape",
+    { "lab-anssi-marelle-etape--pair": pair, "lab-anssi-marelle-etape--impair": !pair },
+  ]}
 >
   <div class="lab-anssi-marelle-etape__illustration">
     <slot name="etape-illustration">

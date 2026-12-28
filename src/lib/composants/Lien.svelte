@@ -49,8 +49,10 @@
 </script>
 
 <a
-  class={`${variante} ${taille} icone-${positionIcone} ${apparence}`}
-  class:largeur-maximale={largeurMaximale}
+  class={[
+    `${variante} ${taille} icone-${positionIcone} ${apparence}`,
+    { "largeur-maximale": largeurMaximale },
+  ]}
   {href}
   target={cible}
   title={positionIcone === "seule" ? titre : ""}

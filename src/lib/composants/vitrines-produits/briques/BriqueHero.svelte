@@ -42,7 +42,7 @@
 
 <Brique>
   <div class="hero">
-    <div class="contenu" class:sans-partenaires={!partenaires || partenaires.length === 0}>
+    <div class={["contenu", { "sans-partenaires": !partenaires || partenaires.length === 0 }]}>
       {#if badge}
         <div class="section-badge">
           <div class="badge">

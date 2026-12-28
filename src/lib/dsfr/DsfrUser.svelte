@@ -283,8 +283,10 @@
 
     <div
       id={collapseId}
-      class="fr-collapse fr-user__panel fr-menu"
-      class:fr-user__panel--right={effectiveAlign === "right"}
+      class={[
+        "fr-collapse fr-user__panel fr-menu",
+        { "fr-user__panel--right": effectiveAlign === "right" },
+      ]}
       {ontransitionend}
     >
       <div class="fr-user__content fr-menu__list">

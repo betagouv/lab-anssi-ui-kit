@@ -55,9 +55,10 @@
     this={markup}
     {id}
     href={markup === "a" && href && !disabled ? href : undefined}
-    class="fr-connect"
-    class:fr-connect--plus={variant === "plus"}
-    class:fr-connect--pro={variant === "pro"}
+    class={[
+      "fr-connect",
+      { "fr-connect--plus": variant === "plus", "fr-connect--pro": variant === "pro" },
+    ]}
     type={markup === "button" ? "button" : undefined}
     disabled={markup === "button" && disabled ? true : undefined}
   >

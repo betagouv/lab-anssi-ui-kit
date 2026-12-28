@@ -53,9 +53,10 @@
 </script>
 
 <nav
-  class="lab-anssi-ancres"
-  class:lab-anssi-ancres--shadow-start={scrollStart}
-  class:lab-anssi-ancres--shadow-end={scrollEnd}
+  class={[
+    "lab-anssi-ancres",
+    { "lab-anssi-ancres--shadow-start": scrollStart, "lab-anssi-ancres--shadow-end": scrollEnd },
+  ]}
 >
   <div class="lab-anssi-ancres__conteneur" onscroll={handleScroll}>
     {#each ancres as ancre, index (ancre.cible)}

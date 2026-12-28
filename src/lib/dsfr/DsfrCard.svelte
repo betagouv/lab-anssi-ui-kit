@@ -322,7 +322,7 @@
     {/if}
   </div>
   {#if src || $$slots.image || imageSnippet}
-    <div class="fr-card__header" class:fr-card__header--custom-badges={!!headerbadgesSnippet}>
+    <div class={["fr-card__header", { "fr-card__header--custom-badges": !!headerbadgesSnippet }]}>
       <div class="fr-card__img">
         {#if imageSnippet}
           <DsfrCardContent content={imageSnippet} />

@@ -40,8 +40,10 @@
 </script>
 
 <button
-  class={`bouton ${variante} ${taille} icone-${positionIcone}`}
-  class:largeur-maximale={largeurMaximale}
+  class={[
+    `bouton ${variante} ${taille} icone-${positionIcone}`,
+    { "largeur-maximale": largeurMaximale },
+  ]}
   title={positionIcone === "seule" ? titre : ""}
   disabled={!actif}
 >
