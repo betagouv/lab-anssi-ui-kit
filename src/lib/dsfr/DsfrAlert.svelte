@@ -18,6 +18,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import type { Size } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -41,6 +43,8 @@
     dismissible?: boolean;
     icon?: string;
     titleTag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
+    /** Contenu personnalisé pour le slot description. */
+    descriptionSnippet?: Snippet;
   }
 
   let {
@@ -55,6 +59,7 @@
     dismissible = false,
     buttonCloseLabel,
     titleTag = "h3",
+    descriptionSnippet,
   }: DsfrAlertProps = $props();
 
   let displayAlert = $state(true);
@@ -79,9 +84,13 @@
       </slot>
     {/if}
     {#if showDescription}
-      <slot name="description">
-        <p>{text}</p>
-      </slot>
+      {#if descriptionSnippet}
+        <SnippetContent content={descriptionSnippet} />
+      {:else}
+        <slot name="description">
+          <p>{text}</p>
+        </slot>
+      {/if}
     {/if}
     {#if dismissible}
       <button
