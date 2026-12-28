@@ -10,6 +10,7 @@
 />
 
 <script module lang="ts">
+  import type { Snippet } from "svelte";
   import type { LinkIconPlace } from "$lib/types";
 
   type LeaderLink = {
@@ -63,6 +64,8 @@
     ariaLabel: string;
     /** Éléments de la navigation principale */
     items: MenuItem[];
+    /** Contenu affiché après les éléments de navigation. */
+    afternavigationSnippet?: Snippet;
   }
 </script>
 
@@ -76,11 +79,12 @@
   import { createSlot } from "$lib/directives/actions.svelte";
 
   import DsfrButton from "./DsfrButton.svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import DsfrLink from "./DsfrLink.svelte";
 
   setThemeable($host());
 
-  let { id, ariaLabel, items = [] }: DsfrNavigationProps = $props();
+  let { id, ariaLabel, items = [], afternavigationSnippet }: DsfrNavigationProps = $props();
 
   const COLLAPSE_ID_PREFIX = "navigation-collapse";
   let openedIndex: number = $state(-1);
@@ -287,9 +291,13 @@
           {/if}
         </li>
       {/each}
-      {#if $$slots.afternavigation}
+      {#if afternavigationSnippet || $$slots.afternavigation}
         <li class="fr-nav__item fr-nav__item--last">
-          <slot name="afternavigation"></slot>
+          {#if afternavigationSnippet}
+            <SnippetContent content={afternavigationSnippet} />
+          {:else}
+            <slot name="afternavigation"></slot>
+          {/if}
         </li>
       {/if}
     </ul>

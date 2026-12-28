@@ -459,25 +459,18 @@
         <!-- Navigation -->
         {#if hasNavigation}
           <slot name="navigation">
-            {#if hasSlotAfterNavigation}
-              <DsfrNavigation
-                id={navigationId ?? ""}
-                ariaLabel={navigationAriaLabel ?? ""}
-                items={navigationItems ?? []}
-              >
-                <div
-                  class="last-nav-item-container"
-                  slot="afternavigation"
-                  {@attach fromAction(createSlot, () => `afternavigation`)}
-                ></div>
-              </DsfrNavigation>
-            {:else}
-              <DsfrNavigation
-                id={navigationId ?? ""}
-                ariaLabel={navigationAriaLabel ?? ""}
-                items={navigationItems ?? []}
-              />
-            {/if}
+            {#snippet afterNavigation()}
+              <div
+                class="last-nav-item-container"
+                {@attach fromAction(createSlot, () => "afternavigation")}
+              ></div>
+            {/snippet}
+            <DsfrNavigation
+              id={navigationId ?? ""}
+              ariaLabel={navigationAriaLabel ?? ""}
+              items={navigationItems ?? []}
+              afternavigationSnippet={hasSlotAfterNavigation ? afterNavigation : undefined}
+            />
           </slot>
         {/if}
       </div>
