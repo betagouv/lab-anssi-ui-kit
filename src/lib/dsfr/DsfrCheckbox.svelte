@@ -30,6 +30,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import { fromAction } from "svelte/attachments";
   import type { Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
@@ -72,6 +74,8 @@
     indeterminate?: boolean;
     /** Callback appelé lors du changement d'état de la case à cocher */
     onvaluechanged?: (checked: boolean) => void;
+    /** Contenu personnalisé pour le slot hint. */
+    hintSnippet?: Snippet;
   }
 
   const uid = $props.id();
@@ -93,6 +97,7 @@
     internals,
     indeterminate,
     onvaluechanged,
+    hintSnippet,
   }: DsfrCheckboxProps = $props();
 
   let hostElement: HTMLElement = $host();
@@ -196,11 +201,15 @@
       <slot></slot>
     {/if}
 
-    {#if hint || $$slots.hint}
+    {#if hint || hintSnippet || $$slots.hint}
       <span class="fr-hint-text">
-        <slot name="hint">
-          {hint}
-        </slot>
+        {#if hintSnippet}
+          <SnippetContent content={hintSnippet} />
+        {:else}
+          <slot name="hint">
+            {hint}
+          </slot>
+        {/if}
       </span>
     {/if}
   </label>
