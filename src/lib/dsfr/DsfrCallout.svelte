@@ -17,6 +17,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import type { Accent } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -51,6 +53,8 @@
     buttonLabel?: string;
     /** Couleur d'accentuation */
     accent?: Accent;
+    /** Contenu personnalisé pour le slot button. */
+    buttonSnippet?: Snippet;
   }
 
   let {
@@ -64,6 +68,7 @@
     hasButton = false,
     buttonLabel,
     accent,
+    buttonSnippet,
   }: DsfrCalloutProps = $props();
 
   const accentClass = $derived(accent && `fr-callout--${accent}`);
@@ -83,11 +88,15 @@
   </slot>
   {#if hasButton}
     <div class="fr-callout__btn">
-      <slot name="button">
-        {#if buttonLabel}
-          <DsfrButton label={buttonLabel} />
-        {/if}
-      </slot>
+      {#if buttonSnippet}
+        <SnippetContent content={buttonSnippet} />
+      {:else}
+        <slot name="button">
+          {#if buttonLabel}
+            <DsfrButton label={buttonLabel} />
+          {/if}
+        </slot>
+      {/if}
     </div>
   {/if}
 </div>
