@@ -22,6 +22,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "$lib/dsfr/DsfrCardContent.svelte";
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import DsfrBreadcrumb, { type DsfrBreadcrumbProps } from "$lib/dsfr/DsfrBreadcrumb.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
@@ -59,6 +61,14 @@
     simple?: boolean;
     /** Variation "Fiche Catalogue" _(déprécié - préférer l'utilisation de la prop ``type="fiche"``)_ */
     ficheCatalogue?: boolean;
+    /** Contenu personnalisé pour le slot badgesgroup. */
+    badgesgroupSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot buttonsgroup. */
+    buttonsgroupSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot mention. */
+    mentionSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot media. */
+    mediaSnippet?: Snippet;
   }
 
   let {
@@ -77,6 +87,10 @@
     inverse = false,
     simple = false,
     ficheCatalogue = false,
+    badgesgroupSnippet,
+    buttonsgroupSnippet,
+    mentionSnippet,
+    mediaSnippet,
   }: BandeauPageProps = $props();
 
   const variationSimple = $derived(type === "simple" || simple);
@@ -93,8 +107,8 @@
       "lab-anssi-bandeau-page--avec-filariane": avecFilAriane,
       "lab-anssi-bandeau-page--simple": variationSimple,
       "lab-anssi-bandeau-page--fiche-catalogue": variationFiche,
-      "lab-anssi-bandeau-page--avec-actions": $$slots.buttonsgroup,
-      "lab-anssi-bandeau-page--avec-mention": mention || $$slots.mention,
+      "lab-anssi-bandeau-page--avec-actions": buttonsgroupSnippet || $$slots.buttonsgroup,
+      "lab-anssi-bandeau-page--avec-mention": mention || mentionSnippet || $$slots.mention,
     },
   ]}
 >
@@ -112,8 +126,12 @@
 
     <div class="lab-anssi-bandeau-page__conteneur">
       <div class="lab-anssi-bandeau-page__principal">
-        {#if $$slots.badgesgroup}
-          <slot name="badgesgroup" />
+        {#if badgesgroupSnippet || $$slots.badgesgroup}
+          {#if badgesgroupSnippet}
+            <SnippetContent content={badgesgroupSnippet} />
+          {:else}
+            <slot name="badgesgroup" />
+          {/if}
         {/if}
 
         <slot name="titre">
@@ -128,28 +146,40 @@
           </p>
         </slot>
 
-        {#if !sansBoutons && $$slots.buttonsgroup && !variationSimple}
+        {#if !sansBoutons && (buttonsgroupSnippet || $$slots.buttonsgroup) && !variationSimple}
           <div class="lab-anssi-bandeau-page__actions">
-            <slot name="buttonsgroup" />
+            {#if buttonsgroupSnippet}
+              <SnippetContent content={buttonsgroupSnippet} />
+            {:else}
+              <slot name="buttonsgroup" />
+            {/if}
           </div>
         {/if}
 
-        {#if !sansMention && (mention || $$slots.mention)}
-          <slot name="mention">
-            <p class="lab-anssi-bandeau-page__mention">
-              {mention}
-            </p>
-          </slot>
+        {#if !sansMention && (mention || mentionSnippet || $$slots.mention)}
+          {#if mentionSnippet}
+            <SnippetContent content={mentionSnippet} />
+          {:else}
+            <slot name="mention">
+              <p class="lab-anssi-bandeau-page__mention">
+                {mention}
+              </p>
+            </slot>
+          {/if}
         {/if}
       </div>
 
       {#if !sansImage && !variationSimple}
         <div class="lab-anssi-bandeau-page__secondaire">
-          <slot name="media">
-            <figure class="lab-anssi-bandeau-page__illustration">
-              <img src={urlImage} class="lab-anssi-bandeau-page__image" alt="" />
-            </figure>
-          </slot>
+          {#if mediaSnippet}
+            <SnippetContent content={mediaSnippet} />
+          {:else}
+            <slot name="media">
+              <figure class="lab-anssi-bandeau-page__illustration">
+                <img src={urlImage} class="lab-anssi-bandeau-page__image" alt="" />
+              </figure>
+            </slot>
+          {/if}
         </div>
       {/if}
     </div>
