@@ -217,7 +217,7 @@
           onchange={handleChange}
           onblur={formValidation.handleBlur}
           oninvalid={formValidation.handleInvalid}
-          use:captureFirstRadio
+          {@attach captureFirstRadio}
           disabled={radio.disabled}
           {form}
           {required}

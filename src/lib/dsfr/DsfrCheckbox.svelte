@@ -30,6 +30,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
@@ -186,7 +187,7 @@
     oninvalid={formValidation.handleInvalid}
     {form}
     {required}
-    use:setIndeterminate={indeterminate ?? false}
+    {@attach fromAction(setIndeterminate, () => indeterminate ?? false)}
   />
   <label class="fr-label" for={id}>
     {#if label}

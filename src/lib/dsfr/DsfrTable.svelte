@@ -39,6 +39,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Snippet } from "svelte";
   import type { Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
@@ -709,7 +710,7 @@
                               type="checkbox"
                               id={selectAllId}
                               checked={allRowsSelected}
-                              use:setIndeterminate={someRowsSelected}
+                              {@attach fromAction(setIndeterminate, () => someRowsSelected)}
                               onchange={(event) =>
                                 handleSelectAll((event.currentTarget as HTMLInputElement).checked)}
                             />
@@ -763,7 +764,7 @@
                     )}
 
                     <tr
-                      use:rowHeight={selectable && tIndex === 0}
+                      {@attach fromAction(rowHeight, () => selectable && tIndex === 0)}
                       id={id ? `${id}-row-key-${rowIndex}` : undefined}
                       data-row-key={rowIndex}
                       aria-selected={selected}
@@ -807,9 +808,9 @@
                         {:else}
                           <td
                             class={getCellClasses(cell)}
-                            use:cellSlot={col && (rich || col.rich)
-                              ? `cell:${col.key}:${rowIndex}`
-                              : null}
+                            {@attach fromAction(cellSlot, () =>
+                              col && (rich || col.rich) ? `cell:${col.key}:${rowIndex}` : null,
+                            )}
                           >
                             {cell.content}
                           </td>

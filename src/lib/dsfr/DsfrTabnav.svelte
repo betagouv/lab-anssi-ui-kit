@@ -12,6 +12,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createSlot } from "$lib/directives/actions.svelte";
 
@@ -111,7 +112,7 @@
                 href={link.href}
                 aria-current={i === resolvedIndex ? "page" : undefined}
                 onclick={(e) => handleLinkClick(e, link, i)}
-                use:createSlot={`link-${i + 1}`}
+                {@attach fromAction(createSlot, () => `link-${i + 1}`)}
               >
                 {link.label}
               </a>

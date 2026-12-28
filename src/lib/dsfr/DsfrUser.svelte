@@ -20,6 +20,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { ButtonKind } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
   import {
@@ -267,7 +268,12 @@
   }
 </script>
 
-<div {id} class="fr-user fr-nav" use:clickOutside={closeMenu} bind:this={container}>
+<div
+  {id}
+  class="fr-user fr-nav"
+  {@attach fromAction(clickOutside, () => closeMenu)}
+  bind:this={container}
+>
   <div class="fr-nav__item">
     <button
       id={buttonId}

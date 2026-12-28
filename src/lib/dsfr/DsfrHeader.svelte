@@ -46,6 +46,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { ButtonKind, TranslateLanguage } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -467,7 +468,7 @@
                 <div
                   class="last-nav-item-container"
                   slot="afternavigation"
-                  use:createSlot={`afternavigation`}
+                  {@attach fromAction(createSlot, () => `afternavigation`)}
                 ></div>
               </DsfrNavigation>
             {:else}

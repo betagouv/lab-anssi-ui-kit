@@ -19,6 +19,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { ButtonKind, ButtonSize, IconPlace } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
   import {
@@ -273,7 +274,7 @@
 <div
   {id}
   class="fr-dropdown fr-nav"
-  use:clickOutside={closeDropdown}
+  {@attach fromAction(clickOutside, () => closeDropdown)}
   bind:this={dropdown}
   onkeydown={handleKeydown}
 >

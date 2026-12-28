@@ -224,7 +224,7 @@
           onchange={handleChange}
           onblur={formValidation.handleBlur}
           oninvalid={formValidation.handleInvalid}
-          use:captureValidityCheckbox
+          {@attach captureValidityCheckbox}
           disabled={item.disabled || disabled}
           form={item.form || form}
           required={i === 0

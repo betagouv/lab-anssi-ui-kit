@@ -24,6 +24,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Snippet } from "svelte";
   import {
     avecEnregistrementIdempotent,
@@ -176,7 +177,7 @@
           aria-controls={`${tab.id}-panel`}
           bind:this={tabButtons[i]}
           onclick={() => selectTab(i)}
-          use:createSlot={$host() ? `tab-${i + 1}` : null}
+          {@attach fromAction(createSlot, () => ($host() ? `tab-${i + 1}` : null))}
         >
           {#if tab.labelSnippet}
             {@render tab.labelSnippet()}
@@ -195,7 +196,7 @@
       aria-labelledby={tab.id}
       tabindex="0"
       bind:this={panelEls[i]}
-      use:createSlot={$host() ? `panel-${i + 1}` : null}
+      {@attach fromAction(createSlot, () => ($host() ? `panel-${i + 1}` : null))}
     >
       {#if tab.contentSnippet}
         {@render tab.contentSnippet()}

@@ -67,6 +67,7 @@
 </script>
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import {
     avecEnregistrementIdempotent,
     setThemeable,
@@ -277,7 +278,7 @@
                   {:else}
                     <div
                       class="fr-col-12"
-                      use:createSlot={setCollapseId(item.collapseId, index)}
+                      {@attach fromAction(createSlot, () => setCollapseId(item.collapseId, index))}
                     ></div>
                   {/if}
                 </div>

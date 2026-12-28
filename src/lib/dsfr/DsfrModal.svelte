@@ -15,6 +15,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Size } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -173,7 +174,7 @@
   onkeydown={handleKeydown}
   role={markup === "div" ? "dialog" : undefined}
   tabindex={markup === "div" ? 0 : undefined}
-  use:trapFocus
+  {@attach fromAction(trapFocus, () => undefined)}
 >
   <div class="fr-container fr-container--fluid fr-container-md">
     <div class="fr-grid-row fr-grid-row--center">

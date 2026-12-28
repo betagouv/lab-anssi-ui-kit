@@ -21,6 +21,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Snippet } from "svelte";
   import type { Accent, BadgeSize, BadgeType, ButtonSize, LinkIconPlace, Status } from "$lib/types";
   import {
@@ -289,7 +290,7 @@
   >
     <div class="lab-anssi-fonctionnalites__wrap">
       {#if fonctionnalite.rich && fonctionnalite.id}
-        <div use:createSlot={`badge-${fonctionnalite.id}`}>
+        <div {@attach fromAction(createSlot, () => `badge-${fonctionnalite.id}`)}>
           {#if fonctionnalite.badge}
             <DsfrBadge
               label={fonctionnalite.badge.label}
@@ -343,7 +344,7 @@
       {/if}
 
       {#if fonctionnalite.rich && fonctionnalite.id}
-        <div use:createSlot={`lien-${fonctionnalite.id}`}>
+        <div {@attach fromAction(createSlot, () => `lien-${fonctionnalite.id}`)}>
           {#if !cliquable && fonctionnalite.lien}
             <DsfrLink
               label={fonctionnalite.lien.label}
@@ -384,7 +385,7 @@
         </div>
       {:else if fonctionnalite.rich && fonctionnalite.id}
         <div
-          use:createSlot={`media-${fonctionnalite.id}`}
+          {@attach fromAction(createSlot, () => `media-${fonctionnalite.id}`)}
           class="lab-anssi-fonctionnalites__illustration"
         >
           {#if fonctionnalite.illustration}
