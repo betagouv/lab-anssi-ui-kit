@@ -266,8 +266,7 @@
     style:--step-width={stepWidth}
   >
     <span
-      class="fr-range__output"
-      class:fr-range__output--hide={hideOutputLabel}
+      class={["fr-range__output", { "fr-range__output--hide": hideOutputLabel }]}
       style:transform={outputTransform}
     >
       {outputText}

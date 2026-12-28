@@ -20,6 +20,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { ButtonKind } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
   import {
@@ -267,7 +268,12 @@
   }
 </script>
 
-<div {id} class="fr-user fr-nav" use:clickOutside={closeMenu} bind:this={container}>
+<div
+  {id}
+  class="fr-user fr-nav"
+  {@attach fromAction(clickOutside, () => closeMenu)}
+  bind:this={container}
+>
   <div class="fr-nav__item">
     <button
       id={buttonId}
@@ -283,8 +289,10 @@
 
     <div
       id={collapseId}
-      class="fr-collapse fr-user__panel fr-menu"
-      class:fr-user__panel--right={effectiveAlign === "right"}
+      class={[
+        "fr-collapse fr-user__panel fr-menu",
+        { "fr-user__panel--right": effectiveAlign === "right" },
+      ]}
       {ontransitionend}
     >
       <div class="fr-user__content fr-menu__list">
@@ -303,7 +311,7 @@
           <div class="fr-user__menu">
             <ul class=" fr-user__list">
               {#each links as link, index (link.label)}
-                {@const markup = link.markup ?? (link.href ? "a" : "button")}
+                {const markup = $derived(link.markup ?? (link.href ? "a" : "button"))}
                 <li class="fr-user__list-item">
                   <svelte:element
                     this={markup}

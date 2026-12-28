@@ -39,6 +39,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { Snippet } from "svelte";
   import type { Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
@@ -647,13 +648,18 @@
 
 <div
   id={id ? `${id}-component` : undefined}
-  class={["fr-table", `fr-table--${size}`]}
-  class:fr-table--no-caption={noCaption}
-  class:fr-table--caption-bottom={!noCaption && captionBottom}
-  class:fr-table--bordered={bordered}
-  class:fr-table--no-scroll={noScroll}
-  class:fr-table--multiline={multiline}
-  class:fr-table--layout-fixed={layoutFixed}
+  class={[
+    "fr-table",
+    `fr-table--${size}`,
+    {
+      "fr-table--no-caption": noCaption,
+      "fr-table--caption-bottom": !noCaption && captionBottom,
+      "fr-table--bordered": bordered,
+      "fr-table--no-scroll": noScroll,
+      "fr-table--multiline": multiline,
+      "fr-table--layout-fixed": layoutFixed,
+    },
+  ]}
   data-fr-js-table="true"
 >
   {#if hasHeader}
@@ -697,14 +703,14 @@
                     {#if selectable && headerRowIndex === 0}
                       <th class="fr-cell--fixed" role="columnheader">
                         {#if selectAll}
-                          {@const selectAllId = `${id ?? "table"}-select-all`}
+                          {const selectAllId = $derived(`${id ?? "table"}-select-all`)}
 
                           <div class="fr-checkbox-group fr-checkbox-group--sm">
                             <input
                               type="checkbox"
                               id={selectAllId}
                               checked={allRowsSelected}
-                              use:setIndeterminate={someRowsSelected}
+                              {@attach fromAction(setIndeterminate, () => someRowsSelected)}
                               onchange={(event) =>
                                 handleSelectAll((event.currentTarget as HTMLInputElement).checked)}
                             />
@@ -744,23 +750,29 @@
               {#each computedTbodies as tbody, tIndex (tIndex)}
                 <tbody>
                   {#each tIndex === 0 ? displayedRows : tbody as row, index (index)}
-                    {@const rowIndex =
-                      tIndex === 0 ? (currentPage - 1) * rowsPerPage + index : index}
-                    {@const originalRow =
-                      tIndex === 0 ? (rows?.[isServerSide ? index : rowIndex] ?? {}) : undefined}
-                    {@const selected =
-                      selectable && originalRow ? isRowSelected(originalRow, rowIndex) : undefined}
-                    {@const disabled =
-                      selectable && originalRow ? isRowDisabled(originalRow, rowIndex) : undefined}
+                    {const rowIndex = $derived(
+                      tIndex === 0 ? (currentPage - 1) * rowsPerPage + index : index,
+                    )}
+                    {const originalRow = $derived(
+                      tIndex === 0 ? (rows?.[isServerSide ? index : rowIndex] ?? {}) : undefined,
+                    )}
+                    {const selected = $derived(
+                      selectable && originalRow ? isRowSelected(originalRow, rowIndex) : undefined,
+                    )}
+                    {const disabled = $derived(
+                      selectable && originalRow ? isRowDisabled(originalRow, rowIndex) : undefined,
+                    )}
 
                     <tr
-                      use:rowHeight={selectable && tIndex === 0}
+                      {@attach fromAction(rowHeight, () => selectable && tIndex === 0)}
                       id={id ? `${id}-row-key-${rowIndex}` : undefined}
                       data-row-key={rowIndex}
                       aria-selected={selected}
                     >
                       {#if selectable && tIndex === 0 && originalRow}
-                        {@const checkboxId = `${id ?? "table"}-select-checkbox-${rowIndex}`}
+                        {const checkboxId = $derived(
+                          `${id ?? "table"}-select-checkbox-${rowIndex}`,
+                        )}
 
                         <th class="fr-cell--fixed" scope="row">
                           <div class="fr-checkbox-group fr-checkbox-group--sm">
@@ -784,7 +796,7 @@
                         </th>
                       {/if}
                       {#each row as cell, cellIndex (cellIndex)}
-                        {@const col = columns?.[cellIndex]}
+                        {const col = $derived(columns?.[cellIndex])}
                         {#if rows && originalRow && col?.contentSnippet}
                           <td class={getCellClasses(cell)}>
                             <DsfrTableCellContent
@@ -796,9 +808,9 @@
                         {:else}
                           <td
                             class={getCellClasses(cell)}
-                            use:cellSlot={col && (rich || col.rich)
-                              ? `cell:${col.key}:${rowIndex}`
-                              : null}
+                            {@attach fromAction(cellSlot, () =>
+                              col && (rich || col.rich) ? `cell:${col.key}:${rowIndex}` : null,
+                            )}
                           >
                             {cell.content}
                           </td>

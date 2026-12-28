@@ -11,6 +11,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import type { Accent, Size } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
@@ -26,19 +28,31 @@
     size?: HighlightSize;
     /** Couleur d'accentuation */
     accent?: Accent;
+    /** Contenu personnalisé pour le slot title. */
+    titleSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot text. */
+    textSnippet?: Snippet;
   }
 
-  let { text, id, size = "md", accent }: DsfrHighlightProps = $props();
+  let { text, id, size = "md", accent, titleSnippet, textSnippet }: DsfrHighlightProps = $props();
 
   const accentClass = $derived(accent && `fr-highlight--${accent}`);
 </script>
 
-{#if text || $$slots.text}
+{#if text || textSnippet || $$slots.text}
   <div {id} class={["fr-highlight", accentClass]}>
-    <slot name="title"></slot>
-    <slot name="text">
-      <p class={`fr-text--${size}`}>{text}</p>
-    </slot>
+    {#if titleSnippet}
+      <SnippetContent content={titleSnippet} />
+    {:else}
+      <slot name="title"></slot>
+    {/if}
+    {#if textSnippet}
+      <SnippetContent content={textSnippet} />
+    {:else}
+      <slot name="text">
+        <p class={`fr-text--${size}`}>{text}</p>
+      </slot>
+    {/if}
   </div>
 {/if}
 

@@ -34,6 +34,7 @@
 
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import { headingLevels, type BadgeSize, type HeadingMarkup } from "$lib/types";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
@@ -90,6 +91,10 @@
     /** Si true, ajoute la classe fr-tile--no-icon pour désactiver l'icône associée au lien */
     noIcon?: boolean;
     children?: Snippet;
+    /** Contenu personnalisé pour le slot description. */
+    descriptionSnippet?: Snippet;
+    /** Contenu personnalisé pour le slot pictogram. */
+    pictogramSnippet?: Snippet;
   }
 
   // eslint-disable-next-line svelte/no-unused-props
@@ -119,6 +124,8 @@
     verticalBreakpoint = "false",
     variations = "none",
     noIcon = false,
+    descriptionSnippet,
+    pictogramSnippet,
   }: DsfrTileProps = $props();
 
   const classEnlarge = $derived.by(() => {
@@ -143,10 +150,18 @@
 </script>
 
 <div
-  class={["fr-tile", classEnlarge, classVertical, classVariation, `fr-tile--${size}`]}
-  class:fr-tile--download={download}
-  class:fr-tile--horizontal={horizontal}
-  class:fr-tile--no-icon={noIcon}
+  class={[
+    "fr-tile",
+    classEnlarge,
+    classVertical,
+    classVariation,
+    `fr-tile--${size}`,
+    {
+      "fr-tile--download": download,
+      "fr-tile--horizontal": horizontal,
+      "fr-tile--no-icon": noIcon,
+    },
+  ]}
 >
   <div class="fr-tile__body">
     <div class="fr-tile__content">
@@ -171,9 +186,13 @@
         {/if}
       </svelte:element>
       {#if hasDescription}
-        <slot name="description">
-          <p class="fr-tile__desc">{description}</p>
-        </slot>
+        {#if descriptionSnippet}
+          <SnippetContent content={descriptionSnippet} />
+        {:else}
+          <slot name="description">
+            <p class="fr-tile__desc">{description}</p>
+          </slot>
+        {/if}
       {/if}
       {#if hasDetails || download}
         <p class="fr-tile__detail">{details}</p>
@@ -189,11 +208,15 @@
       {/if}
     </div>
   </div>
-  {#if $$slots.pictogram}
+  {#if pictogramSnippet || $$slots.pictogram}
     <div class="fr-tile__header">
       <div class="fr-tile__pictogram">
         <span class="fr-artwork">
-          <slot name="pictogram"></slot>
+          {#if pictogramSnippet}
+            <SnippetContent content={pictogramSnippet} />
+          {:else}
+            <slot name="pictogram"></slot>
+          {/if}
         </span>
       </div>
     </div>

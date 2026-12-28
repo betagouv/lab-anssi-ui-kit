@@ -46,6 +46,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import type { ButtonKind, TranslateLanguage } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -261,7 +262,7 @@
   {#if toolLinks?.length}
     <ul class="fr-btns-group">
       {#each toolLinks as link, index (index)}
-        {@const { label, url, icon, preset, classes = [], markup = "a" } = link}
+        {const { label, url, icon, preset, classes = [], markup = "a" } = $derived(link)}
         <li>
           <svelte:element
             this={markup}
@@ -458,25 +459,18 @@
         <!-- Navigation -->
         {#if hasNavigation}
           <slot name="navigation">
-            {#if hasSlotAfterNavigation}
-              <DsfrNavigation
-                id={navigationId ?? ""}
-                ariaLabel={navigationAriaLabel ?? ""}
-                items={navigationItems ?? []}
-              >
-                <div
-                  class="last-nav-item-container"
-                  slot="afternavigation"
-                  use:createSlot={`afternavigation`}
-                ></div>
-              </DsfrNavigation>
-            {:else}
-              <DsfrNavigation
-                id={navigationId ?? ""}
-                ariaLabel={navigationAriaLabel ?? ""}
-                items={navigationItems ?? []}
-              />
-            {/if}
+            {#snippet afterNavigation()}
+              <div
+                class="last-nav-item-container"
+                {@attach fromAction(createSlot, () => "afternavigation")}
+              ></div>
+            {/snippet}
+            <DsfrNavigation
+              id={navigationId ?? ""}
+              ariaLabel={navigationAriaLabel ?? ""}
+              items={navigationItems ?? []}
+              afternavigationSnippet={hasSlotAfterNavigation ? afterNavigation : undefined}
+            />
           </slot>
         {/if}
       </div>

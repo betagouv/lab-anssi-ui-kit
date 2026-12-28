@@ -29,6 +29,8 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
   import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   setThemeable($host(), false);
@@ -96,6 +98,8 @@
     bottomCopyright?: string;
     /** Affiche uniquement le bloc du bas */
     compact?: boolean;
+    /** Contenu personnalisé pour le slot description. */
+    descriptionSnippet?: Snippet;
   }
 
   let {
@@ -121,6 +125,7 @@
     bottomLinks,
     bottomCopyright,
     compact,
+    descriptionSnippet,
   }: DsfrFooterProps = $props();
 
   /** Liste des liens (non modifiables) */
@@ -162,7 +167,7 @@
   });
 </script>
 
-<footer class="fr-footer" class:fr-footer--compact={compact} role="contentinfo" {id}>
+<footer class={["fr-footer", { "fr-footer--compact": compact }]} role="contentinfo" {id}>
   <div class="fr-container">
     {#if !compact}
       <div class="fr-footer__body">
@@ -192,7 +197,9 @@
         </div>
         <div class="fr-footer__content">
           {#if hasDescription}
-            {#if $$slots.description}
+            {#if descriptionSnippet}
+              <SnippetContent content={descriptionSnippet} />
+            {:else if $$slots.description}
               <slot name="description"></slot>
             {:else if contentDescription}
               <p class="fr-footer__content-desc">

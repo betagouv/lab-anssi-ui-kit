@@ -64,7 +64,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  {@const props = tabsProps($state.snapshot(args))}
+  {const props = $derived(tabsProps($state.snapshot(args)))}
   <dsfr-tabs tabs={props.tabs} aria-label="Exemple d'onglets" has-icon={args.hasIcon || undefined}>
   </dsfr-tabs>
 {/snippet}
@@ -171,7 +171,7 @@
   }}
 >
   {#snippet template(args: Args)}
-    {@const props = tabsProps($state.snapshot(args))}
+    {const props = $derived(tabsProps($state.snapshot(args)))}
     <dsfr-tabs
       tabs={props.tabs}
       aria-label="Exemple d'onglets avec onglet actif initial"
@@ -198,7 +198,7 @@
   }}
 >
   {#snippet template(args: Args)}
-    {@const props = tabsProps($state.snapshot(args))}
+    {const props = $derived(tabsProps($state.snapshot(args)))}
     <dsfr-tabs
       tabs={props.tabs}
       aria-label="Exemple d'onglets avec Slots"

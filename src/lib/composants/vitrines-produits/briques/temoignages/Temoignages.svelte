@@ -67,7 +67,7 @@
         {/each}
       </div>
       {#if temoignages.length > 1}
-        <div class="conteneur-actions" class:deux-ou-moins={temoignages.length <= 2}>
+        <div class={["conteneur-actions", { "deux-ou-moins": temoignages.length <= 2 }]}>
           <dsfr-button
             label="Précédent"
             kind="tertiary-no-outline"

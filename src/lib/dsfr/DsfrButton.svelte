@@ -150,10 +150,19 @@
   aria-disabled={markup === "a" && disabled ? "true" : undefined}
   role={markup === "a" && disabled ? "link" : undefined}
   {title}
-  class={["fr-btn", iconClass, kindClass, utilityClass, sizeClass, className]}
-  class:fr-btn--icon-left={hasIcon && iconPlace === "left"}
-  class:fr-btn--icon-right={hasIcon && iconPlace === "right"}
-  class:fr-btn--centered={isCentered}
+  class={[
+    "fr-btn",
+    iconClass,
+    kindClass,
+    utilityClass,
+    sizeClass,
+    className,
+    {
+      "fr-btn--icon-left": hasIcon && iconPlace === "left",
+      "fr-btn--icon-right": hasIcon && iconPlace === "right",
+      "fr-btn--centered": isCentered,
+    },
+  ]}
   aria-expanded={expandable ? "false" : undefined}
   {...restProps}
 >

@@ -17,6 +17,7 @@
 />
 
 <script lang="ts">
+  import { fromAction } from "svelte/attachments";
   import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import {
     clickOutside,
@@ -134,8 +135,8 @@
     name={id}
     aria-disabled={disabled}
     onchange={handleChange}
-    use:clickOutside={closeDropdown}
-    use:pressEscape={closeDropdown}
+    {@attach fromAction(clickOutside, () => closeDropdown)}
+    {@attach fromAction(pressEscape, () => closeDropdown)}
   >
     <summary
       bind:this={summary}
@@ -145,7 +146,7 @@
       aria-disabled={disabled}
       tabindex={disabled ? -1 : undefined}
       onclick={closeDropdown}
-      use:stopPropagation
+      {@attach fromAction(stopPropagation, () => undefined)}
     >
       {message}
     </summary>
@@ -153,8 +154,8 @@
       class="fr-select__dropdown"
       role="group"
       aria-labelledby={aUnLibelle ? idLibelle : undefined}
-      use:stopPropagation
-      use:trapFocus
+      {@attach fromAction(stopPropagation, () => undefined)}
+      {@attach fromAction(trapFocus, () => undefined)}
     >
       {#each options as { id: idOption, value, label: libelleOption } (idOption)}
         <div class={["fr-fieldset__element", "fr-fieldset__element--inline"]}>

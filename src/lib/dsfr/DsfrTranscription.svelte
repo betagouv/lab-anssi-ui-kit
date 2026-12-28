@@ -54,8 +54,7 @@
   </button>
   <div
     id={`fr-transcription-collapse-${id}`}
-    class="fr-collapse"
-    class:fr-collapse--expanded={isExpanded}
+    class={["fr-collapse", { "fr-collapse--expanded": isExpanded }]}
   >
     <div class="fr-transcription__footer">
       <div class="fr-transcription__actions-group">
@@ -73,8 +72,7 @@
     </div>
     <dialog
       id={`fr-transcription-modal-${id}`}
-      class="fr-modal"
-      class:fr-modal--opened={isModalOpened}
+      class={["fr-modal", { "fr-modal--opened": isModalOpened }]}
       aria-labelledby={`fr-transcription-modal-${id}-title`}
     >
       <div class="fr-container fr-container--fluid fr-container-md">

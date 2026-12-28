@@ -36,10 +36,13 @@
 </script>
 
 {#snippet badgeItem(badge: Badge)}
-  {@const accentClass = badge.accent && `fr-badge--${badge.accent}`}
-  {@const iconClass =
-    badge.hasIcon && badge.icon && `fr-badge--icon-left ${setIconClass(badge.icon)}`}
-  {@const statusClass = badge.type === "status" && badge.status && `fr-badge--${badge.status}`}
+  {const accentClass = $derived(badge.accent && `fr-badge--${badge.accent}`)}
+  {const iconClass = $derived(
+    badge.hasIcon && badge.icon && `fr-badge--icon-left ${setIconClass(badge.icon)}`,
+  )}
+  {const statusClass = $derived(
+    badge.type === "status" && badge.status && `fr-badge--${badge.status}`,
+  )}
 
   <p class={["fr-badge", accentClass, iconClass, statusClass]}>
     {#if badge.ellipsis}

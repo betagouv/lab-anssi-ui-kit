@@ -15,6 +15,9 @@
 />
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import SnippetContent from "./DsfrCardContent.svelte";
+  import { fromAction } from "svelte/attachments";
   import type { Size } from "$lib/types";
   import {
     avecEnregistrementIdempotent,
@@ -52,6 +55,8 @@
     onopen?: () => void;
     /** Callback appelé à la fermeture de la modale */
     onclose?: () => void;
+    /** Contenu personnalisé pour le slot footer. */
+    footerSnippet?: Snippet;
   }
 
   const uid = $props.id();
@@ -68,6 +73,7 @@
     footer = false,
     onopen,
     onclose,
+    footerSnippet,
   }: DsfrModalProps = $props();
 
   let dialogElement: HTMLDialogElement | HTMLDivElement | undefined = $state();
@@ -173,7 +179,7 @@
   onkeydown={handleKeydown}
   role={markup === "div" ? "dialog" : undefined}
   tabindex={markup === "div" ? 0 : undefined}
-  use:trapFocus
+  {@attach fromAction(trapFocus, () => undefined)}
 >
   <div class="fr-container fr-container--fluid fr-container-md">
     <div class="fr-grid-row fr-grid-row--center">
@@ -206,9 +212,13 @@
             {/if}
             <slot></slot>
           </div>
-          {#if footer && $$slots.footer}
+          {#if footer && (footerSnippet || $$slots.footer)}
             <div class="fr-modal__footer">
-              <slot name="footer"></slot>
+              {#if footerSnippet}
+                <SnippetContent content={footerSnippet} />
+              {:else}
+                <slot name="footer"></slot>
+              {/if}
             </div>
           {/if}
         </div>
