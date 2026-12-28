@@ -305,7 +305,7 @@
           <div class="fr-user__menu">
             <ul class=" fr-user__list">
               {#each links as link, index (link.label)}
-                {@const markup = link.markup ?? (link.href ? "a" : "button")}
+                {const markup = $derived(link.markup ?? (link.href ? "a" : "button"))}
                 <li class="fr-user__list-item">
                   <svelte:element
                     this={markup}

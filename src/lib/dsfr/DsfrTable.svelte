@@ -702,7 +702,7 @@
                     {#if selectable && headerRowIndex === 0}
                       <th class="fr-cell--fixed" role="columnheader">
                         {#if selectAll}
-                          {@const selectAllId = `${id ?? "table"}-select-all`}
+                          {const selectAllId = $derived(`${id ?? "table"}-select-all`)}
 
                           <div class="fr-checkbox-group fr-checkbox-group--sm">
                             <input
@@ -749,14 +749,18 @@
               {#each computedTbodies as tbody, tIndex (tIndex)}
                 <tbody>
                   {#each tIndex === 0 ? displayedRows : tbody as row, index (index)}
-                    {@const rowIndex =
-                      tIndex === 0 ? (currentPage - 1) * rowsPerPage + index : index}
-                    {@const originalRow =
-                      tIndex === 0 ? (rows?.[isServerSide ? index : rowIndex] ?? {}) : undefined}
-                    {@const selected =
-                      selectable && originalRow ? isRowSelected(originalRow, rowIndex) : undefined}
-                    {@const disabled =
-                      selectable && originalRow ? isRowDisabled(originalRow, rowIndex) : undefined}
+                    {const rowIndex = $derived(
+                      tIndex === 0 ? (currentPage - 1) * rowsPerPage + index : index,
+                    )}
+                    {const originalRow = $derived(
+                      tIndex === 0 ? (rows?.[isServerSide ? index : rowIndex] ?? {}) : undefined,
+                    )}
+                    {const selected = $derived(
+                      selectable && originalRow ? isRowSelected(originalRow, rowIndex) : undefined,
+                    )}
+                    {const disabled = $derived(
+                      selectable && originalRow ? isRowDisabled(originalRow, rowIndex) : undefined,
+                    )}
 
                     <tr
                       use:rowHeight={selectable && tIndex === 0}
@@ -765,7 +769,9 @@
                       aria-selected={selected}
                     >
                       {#if selectable && tIndex === 0 && originalRow}
-                        {@const checkboxId = `${id ?? "table"}-select-checkbox-${rowIndex}`}
+                        {const checkboxId = $derived(
+                          `${id ?? "table"}-select-checkbox-${rowIndex}`,
+                        )}
 
                         <th class="fr-cell--fixed" scope="row">
                           <div class="fr-checkbox-group fr-checkbox-group--sm">
@@ -789,7 +795,7 @@
                         </th>
                       {/if}
                       {#each row as cell, cellIndex (cellIndex)}
-                        {@const col = columns?.[cellIndex]}
+                        {const col = $derived(columns?.[cellIndex])}
                         {#if rows && originalRow && col?.contentSnippet}
                           <td class={getCellClasses(cell)}>
                             <DsfrTableCellContent

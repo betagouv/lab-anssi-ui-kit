@@ -261,7 +261,7 @@
   {#if toolLinks?.length}
     <ul class="fr-btns-group">
       {#each toolLinks as link, index (index)}
-        {@const { label, url, icon, preset, classes = [], markup = "a" } = link}
+        {const { label, url, icon, preset, classes = [], markup = "a" } = $derived(link)}
         <li>
           <svelte:element
             this={markup}
