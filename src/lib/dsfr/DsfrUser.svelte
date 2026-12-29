@@ -364,6 +364,7 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/typography/module/paragraph";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
+  @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
   @import "@gouvfr/dsfr/src/dsfr/core/style/collapse/module";
   @import "@gouvfr/dsfr/src/dsfr/core/style/spacing/module/elevation";
   @import "@gouvfr/dsfr/src/dsfr/core/style/scheme";
