@@ -1,22 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      title: { attribute: "title", type: "String" },
-      nextStep: { attribute: "next-step", type: "String" },
-      currentStep: { attribute: "current-step", type: "Number" },
-      stepCount: { attribute: "step-count", type: "Number" },
-      level: { attribute: "level", type: "Number" },
-      hideDetails: { attribute: "hide-details", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-stepper"),
-  }}
-/>
-
 <script lang="ts">
   import { headingLevels, type HeadingLevel, type HeadingMarkup } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
-  setThemeable($host());
   export interface DsfrStepperProps {
     /** Titre de l'indicateur d'étapes */
     title: string;
@@ -69,7 +53,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/stepper/stepper.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("stepper");
 </style>

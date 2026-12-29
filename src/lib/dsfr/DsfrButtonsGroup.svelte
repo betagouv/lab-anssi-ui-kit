@@ -1,31 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      size: { attribute: "size", type: "String" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      iconPlace: { attribute: "icon-place", type: "String" },
-      groupMarkup: { attribute: "group-markup", type: "String" },
-      inline: { attribute: "inline", type: "String" },
-      equisized: { attribute: "equisized", type: "Boolean" },
-      align: { attribute: "align", type: "String" },
-      reverse: { attribute: "reverse", type: "Boolean" },
-      buttons: { attribute: "buttons", type: "Object" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-buttons-group", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { ButtonSize, IconPlace } from "$lib/types";
   import type { DsfrButtonProps } from "./DsfrButton.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
+  import { setIconClass } from "$lib/utilitaires";
 
   type Button = Pick<
     DsfrButtonProps,
@@ -170,8 +146,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("btns-group");
   @include set-dsfr-sizing("btn") {
     @include set-border-radius();

@@ -1,23 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      collapseId: { attribute: "collapse-id", type: "String" },
-      noBorder: { attribute: "no-border", type: "Boolean" },
-      languages: { attribute: "languages", type: "Array" },
-      buttonId: { attribute: "button-id", type: "String" },
-      buttonTitle: { attribute: "button-title", type: "String" },
-      buttonKind: { attribute: "button-kind", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-translate"),
-  }}
-/>
-
 <script lang="ts">
   import type { Kind, TranslateLanguage } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
-  setThemeable($host());
   export interface DsfrTranslateProps {
     /** Attribut 'id' du sélecteur de langue */
     id: string;
@@ -118,7 +101,5 @@
   @include _navigation-scheme;
   // DSFR Translate
   @import "@gouvfr/dsfr/dist/component/translate/translate.main.css";
-
-  @include set-shadow-host("block");
   @include set-dsfr-sizing("translate");
 </style>

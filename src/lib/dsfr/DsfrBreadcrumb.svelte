@@ -1,20 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      segments: { attribute: "segments", type: "Array" },
-      buttonAriaLabel: { attribute: "button-aria-label", type: "String" },
-      buttonLabel: { attribute: "button-label", type: "String" },
-      markup: { attribute: "markup", type: "String" },
-      inverse: { attribute: "inverse", type: "Boolean" },
-      hasMarginVariant: { attribute: "has-margin-variant", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-breadcrumb"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   type Segment = {
     id: string;
     label: string;
@@ -130,8 +114,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/collapse/module";
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/breadcrumb/main";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("breadcrumb") {
     &--inverse {
       --text-mention-grey: var(--grey-1000-50);

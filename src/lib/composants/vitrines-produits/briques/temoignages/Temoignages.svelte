@@ -1,25 +1,9 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { reflect: false, type: "String", attribute: "titre" },
-      temoignages: { reflect: false, type: "Array", attribute: "temoignages" },
-      size: { reflect: false, type: "String", attribute: "size" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-temoignages"),
-  }}
-/>
-
 <script lang="ts">
   import type { Temoignage } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   import Brique from "$lib/composants/vitrines-produits/briques/Brique.svelte";
-  import "$lib/dsfr/DsfrButton.svelte";
-  import "$lib/dsfr/DsfrQuote.svelte";
-  import "$lib/composants/carrousel-tuiles/IconeFlecheGauche.svelte";
-  import "$lib/composants/carrousel-tuiles/IconeFlecheDroite.svelte";
-
-  setThemeable($host());
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
+  import DsfrQuote from "$lib/dsfr/DsfrQuote.svelte";
 
   interface Props {
     titre?: string;
@@ -55,50 +39,34 @@
       <div class="conteneur-carrousel" bind:this={elementCarrousel}>
         {#each temoignages as temoignage, idx (idx)}
           <div class="temoignage">
-            <dsfr-quote
+            <DsfrQuote
               text={temoignage.citation}
-              has-author={!!temoignage.auteur}
+              hasAuthor={!!temoignage.auteur}
               author={temoignage.auteur}
-              has-details={true}
+              hasDetails={true}
               sources={[temoignage.source]}
               {size}
-            ></dsfr-quote>
+            ></DsfrQuote>
           </div>
         {/each}
       </div>
       {#if temoignages.length > 1}
         <div class="conteneur-actions" class:deux-ou-moins={temoignages.length <= 2}>
-          <dsfr-button
+          <DsfrButton
             label="Précédent"
             kind="tertiary-no-outline"
-            has-icon
+            hasIcon={true}
             icon="arrow-left-line"
-            role="button"
-            tabindex="0"
             onclick={() => scrollVers(Direction.GAUCHE)}
-            onkeydown={(event: KeyboardEvent) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                scrollVers(Direction.GAUCHE);
-              }
-            }}
-          ></dsfr-button>
-          <dsfr-button
+          ></DsfrButton>
+          <DsfrButton
             label="Suivant"
             kind="tertiary-no-outline"
-            has-icon
+            hasIcon={true}
             icon="arrow-right-line"
-            icon-place="right"
-            role="button"
-            tabindex="0"
+            iconPlace="right"
             onclick={() => scrollVers(Direction.DROITE)}
-            onkeydown={(event: KeyboardEvent) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                scrollVers(Direction.DROITE);
-              }
-            }}
-          ></dsfr-button>
+          ></DsfrButton>
         </div>
       {/if}
     </div>

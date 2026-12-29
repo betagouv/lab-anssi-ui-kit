@@ -1,16 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      description: { reflect: false, type: "String", attribute: "description" },
-      type: { reflect: false, type: "String", attribute: "type" },
-      fermable: { reflect: false, type: "Boolean", attribute: "fermable" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-alerte"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   export interface AlerteProps {
     description?: string;
     type?: "information" | "erreur";

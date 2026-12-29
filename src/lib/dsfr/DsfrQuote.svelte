@@ -1,27 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      text: { attribute: "text", type: "String" },
-      size: { attribute: "size", type: "String" },
-      hasAuthor: { attribute: "has-author", type: "Boolean" },
-      author: { attribute: "author", type: "String" },
-      hasDetails: { attribute: "has-details", type: "Boolean" },
-      sources: { attribute: "sources", type: "Array" },
-      hasImage: { attribute: "has-image", type: "Boolean" },
-      src: { attribute: "src", type: "String" },
-      alt: { attribute: "alt", type: "String" },
-      accent: { attribute: "accent", type: "String" },
-      sourceUrl: { attribute: "source-url", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-quote"),
-  }}
-/>
-
 <script lang="ts">
   import type { Accent, Size } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
-  setThemeable($host());
 
   type QuoteSize = Extract<Size, "md" | "lg" | "xl">;
   export interface DsfrQuoteProps {
@@ -102,7 +80,5 @@
 
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/quote/main";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("quote");
 </style>

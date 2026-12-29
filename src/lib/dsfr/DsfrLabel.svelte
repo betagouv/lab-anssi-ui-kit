@@ -1,25 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      for: { attribute: "for", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hint: { attribute: "hint", type: "String" },
-      hidden: { attribute: "hidden", type: "Boolean" },
-      id: { attribute: "id", type: "String" },
-      class: { attribute: "class", type: "String" },
-      context: { attribute: "context", type: "String" },
-      inline: { attribute: "inline", type: "Boolean" },
-      status: { attribute: "status", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-label"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { TextSize, TextWeight } from "$lib/types";
 
   export interface DsfrLabelProps {
@@ -116,8 +95,6 @@
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/module/label";
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/scheme";
   @include _form-scheme();
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("label") {
     --text-spacing: 0;
 

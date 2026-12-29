@@ -1,27 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      pages: { attribute: "pages", type: "Array" },
-      hasFirstAndLast: { attribute: "has-first-and-last", type: "Boolean" },
-      first: { attribute: "first", type: "Object" },
-      last: { attribute: "last", type: "Object" },
-      firstAndLastDisplayedLg: { attribute: "first-and-last-displayed-lg", type: "Boolean" },
-      hasPrevAndNext: { attribute: "has-prev-and-next", type: "Boolean" },
-      prev: { attribute: "prev", type: "Object" },
-      next: { attribute: "next", type: "Object" },
-      prevAndNextDisplayedLg: { attribute: "prev-and-next-displayed-lg", type: "Boolean" },
-      prevAndNextHasLgLabel: { attribute: "prev-and-next-has-lg-label", type: "Boolean" },
-      currentPageIndex: { attribute: "current-page-index", type: "Number" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-pagination"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
-  setThemeable($host());
-
   type AriaCurrent = "page" | "step" | "location" | "date" | "time" | "true" | "false" | boolean;
   type PageLink = {
     label: string;
@@ -238,8 +215,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/pagination/pagination.main.css";
-
-  @include set-shadow-host($tag: "dsfr-pagination");
   @include set-dsfr-sizing("pagination") {
     &__link {
       @include set-border-radius();

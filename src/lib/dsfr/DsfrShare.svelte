@@ -1,24 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      title: { attribute: "title", type: "String" },
-      buttons: { attribute: "buttons", type: "Object" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      text: { attribute: "text", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-share", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
-
   const SOCIAL_TYPES = [
     "facebook",
     "twitter-x",
@@ -187,8 +167,6 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
   @import "@gouvfr/dsfr/dist/component/share/share.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("share");
   @include set-dsfr-sizing("btn");
 </style>

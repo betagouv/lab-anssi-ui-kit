@@ -1,22 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      badges: { attribute: "badges", type: "Array" },
-      size: { attribute: "size", type: "String" },
-      groupMarkup: { attribute: "group-markup", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-badges-group", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { BadgeSize } from "$lib/types";
   import type { DsfrBadgeProps } from "./DsfrBadge.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
 
   type GroupMarkup = "div" | "ul";
   type Badge = Omit<DsfrBadgeProps, "size">;
@@ -71,7 +56,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/display/module/ellipsis";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/badge/badge.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("badges-group");
 </style>

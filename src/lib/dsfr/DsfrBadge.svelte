@@ -1,27 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      label: { attribute: "label", type: "String" },
-      accent: { attribute: "accent", type: "String" },
-      ellipsis: { attribute: "ellipsis", type: "Boolean" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      hasNoIcon: { attribute: "has-no-icon", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      size: { attribute: "size", type: "String" },
-      status: { attribute: "status", type: "String" },
-      type: { attribute: "type", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-badge", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Accent, BadgeSize, BadgeType, Status } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
 
   export interface DsfrBadgeProps {
     label?: string;
@@ -84,7 +63,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/display/module/ellipsis";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/badge/badge.main.css";
-
-  @include set-shadow-host("inline-flex");
   @include set-dsfr-sizing("badge");
 </style>
