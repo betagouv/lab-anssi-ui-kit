@@ -389,7 +389,7 @@
               <div
                 class={["fr-header__search fr-modal", { "fr-modal--opened": openedSearchModal }]}
                 id={searchModalId}
-                aria-labelledby={searchId}
+                aria-labelledby={openedMenuModal ? menuId : undefined}
                 aria-modal={openedSearchModal ? "true" : undefined}
                 role={openedSearchModal ? "dialog" : undefined}
               >
@@ -427,7 +427,7 @@
     <div
       class={["fr-header__menu fr-modal", { "fr-modal--opened": openedMenuModal }]}
       id={menuModalId}
-      aria-labelledby={menuId}
+      aria-labelledby={openedMenuModal ? menuId : undefined}
       aria-modal={openedMenuModal ? "true" : undefined}
       role={openedMenuModal ? "dialog" : undefined}
     >
