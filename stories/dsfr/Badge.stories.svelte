@@ -43,33 +43,32 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-badge
+  <DsfrBadge
     label={args.label}
     accent={args.accent}
     ellipsis={args.ellipsis || undefined}
-    has-icon={args.hasIcon || undefined}
-    has-no-icon={args.hasNoIcon || undefined}
+    hasIcon={args.hasIcon || undefined}
+    hasNoIcon={args.hasNoIcon || undefined}
     icon={args.icon}
     size={args.size}
     status={args.status}
     type={args.type}
-  ></dsfr-badge>
+  ></DsfrBadge>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-badge");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("p.fr-badge");
 
     await step("Le badge est rendu avec la classe fr-badge", async () => {
-      const badge = shadow?.querySelector("p.fr-badge");
+      const badge = el;
 
       await expect(badge).toBeTruthy();
     });
 
     await step("Le badge affiche le bon libellé", async () => {
-      const badge = shadow?.querySelector("p.fr-badge");
+      const badge = el;
 
       await expect(badge?.textContent?.trim()).toBe(args.label);
     });
@@ -89,13 +88,13 @@
     label: badgeArgs.label,
   }}
   play={async ({ canvasElement, step }) => {
-    const badges = canvasElement.querySelectorAll("dsfr-badge");
+    const badges = canvasElement.querySelectorAll("p.fr-badge");
 
     await step("Chaque badge a la classe de statut correspondante", async () => {
       const statuses = ["success", "warning", "error", "info", "new"];
 
       for (let i = 0; i < statuses.length; i++) {
-        const badge = badges[i]?.shadowRoot?.querySelector("p.fr-badge");
+        const badge = badges[i];
 
         await expect(badge?.classList.contains(`fr-badge--${statuses[i]}`)).toBe(true);
       }
@@ -104,11 +103,11 @@
 >
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-badge label={args.label} type="status" status="success"></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="warning"></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="error"></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="info"></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="new"></dsfr-badge>
+      <DsfrBadge label={args.label} type="status" status="success"></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="warning"></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="error"></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="info"></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="new"></DsfrBadge>
     </div>
   {/snippet}
 </Story>
@@ -121,11 +120,11 @@
 >
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-badge label={args.label} type="status" status="success" has-no-icon></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="warning" has-no-icon></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="error" has-no-icon></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="info" has-no-icon></dsfr-badge>
-      <dsfr-badge label={args.label} type="status" status="new" has-no-icon></dsfr-badge>
+      <DsfrBadge label={args.label} type="status" status="success" hasNoIcon></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="warning" hasNoIcon></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="error" hasNoIcon></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="info" hasNoIcon></DsfrBadge>
+      <DsfrBadge label={args.label} type="status" status="new" hasNoIcon></DsfrBadge>
     </div>
   {/snippet}
 </Story>
@@ -146,13 +145,12 @@
       "Label très long qui sera tronqué lorem ipsum dolor sit amet consectetur adipiscing elit ut aliquam purus sit amet luctus",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-badge");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("p.fr-badge");
 
     await step(
       "Le badge contient un span avec la classe fr-ellipsis et le bon contenu",
       async () => {
-        const ellipsis = shadow?.querySelector("p.fr-badge .fr-ellipsis");
+        const ellipsis = el?.querySelector(".fr-ellipsis");
 
         await expect(ellipsis).toBeTruthy();
         await expect(ellipsis?.textContent?.trim()).toBe(args.label);
@@ -163,17 +161,17 @@
 
 <Story name="Avec usage du slot par défaut">
   {#snippet template(args: Args)}
-    <dsfr-badge
+    <DsfrBadge
       accent={args.accent}
       ellipsis={args.ellipsis || undefined}
-      has-icon={args.hasIcon || undefined}
-      has-no-icon={args.hasNoIcon || undefined}
+      hasIcon={args.hasIcon || undefined}
+      hasNoIcon={args.hasNoIcon || undefined}
       icon={args.icon}
       size={args.size}
       status={args.status}
       type={args.type}
     >
       <strong>{args.label} (slot)</strong>
-    </dsfr-badge>
+    </DsfrBadge>
   {/snippet}
 </Story>

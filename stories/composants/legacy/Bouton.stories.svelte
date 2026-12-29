@@ -48,26 +48,26 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-bouton
+  <Bouton
     titre={args.titre}
     variante={args.variante}
     taille={args.taille}
     icone={args.icone}
-    position-icone={args.positionIcone}
+    positionIcone={args.positionIcone}
     actif={args.actif || undefined}
-    largeur-maximale={args.largeurMaximale || undefined}
-  ></lab-anssi-bouton>
+    largeurMaximale={args.largeurMaximale || undefined}
+  ></Bouton>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-bouton");
+    const el = canvasElement.querySelector("button.bouton");
     const typedArgs = args as Record<string, unknown>;
-    const button = el?.shadowRoot?.querySelector("button") as HTMLButtonElement | null;
+    const button = el as HTMLButtonElement | null;
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Le libellé est affiché", async () => {
@@ -79,7 +79,7 @@
     });
 
     await step("L'élément icône est présent avec la bonne classe", async () => {
-      const icone = el?.shadowRoot?.querySelector(".icone");
+      const icone = el?.querySelector(".icone");
 
       await expect(icone).toBeTruthy();
       await expect(icone?.classList.contains(`fr-icon-${typedArgs.icone}`)).toBe(true);
@@ -89,14 +89,14 @@
 
 <Story name="Avec usage du slot par défaut">
   {#snippet template(args: Args)}
-    <lab-anssi-bouton
+    <Bouton
       variante={args.variante}
       taille={args.taille}
       icone={args.icone}
-      position-icone={args.positionIcone}
+      positionIcone={args.positionIcone}
       actif={args.actif || undefined}
     >
       Libellé via le slot
-    </lab-anssi-bouton>
+    </Bouton>
   {/snippet}
 </Story>

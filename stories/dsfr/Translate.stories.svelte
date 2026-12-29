@@ -34,53 +34,52 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-translate
+  <DsfrTranslate
     id={args.id}
-    collapse-id={args.collapseId}
-    no-border={args.noBorder || undefined}
+    collapseId={args.collapseId}
+    noBorder={args.noBorder || undefined}
     languages={args.languages}
-    button-id={args.buttonId}
-    button-title={args.buttonTitle}
-    button-kind={args.buttonKind}
-  ></dsfr-translate>
+    buttonId={args.buttonId}
+    buttonTitle={args.buttonTitle}
+    buttonKind={args.buttonKind}
+  ></DsfrTranslate>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-translate");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-translate");
     const languagesData =
       (args as unknown as { languages: { locale: string; active?: boolean }[] }).languages ?? [];
     const activeLocale = languagesData.find((l) => l.active)?.locale ?? languagesData[0]?.locale;
 
     await step("Le bouton affiche la langue active", async () => {
-      const button = shadow?.querySelector("button[aria-controls]");
+      const button = el?.querySelector("button[aria-controls]");
 
       await expect(button?.textContent?.trim()).toContain(activeLocale?.toUpperCase());
     });
 
     await step("Le menu est fermé par défaut", async () => {
-      const button = shadow?.querySelector("button[aria-controls]");
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const button = el?.querySelector("button[aria-controls]");
+      const collapse = el?.querySelector(".fr-collapse");
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(false);
     });
 
     await step("Le clic sur le bouton ouvre le menu des langues", async () => {
-      const button = shadow?.querySelector("button[aria-controls]") as HTMLElement;
+      const button = el?.querySelector("button[aria-controls]") as HTMLElement;
 
       await userEvent.click(button);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
 
       await expect(button.getAttribute("aria-expanded")).toBe("true");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(true);
     });
 
     await step("Le menu contient toutes les langues", async () => {
-      const links = shadow?.querySelectorAll(".fr-translate__language");
+      const links = el?.querySelectorAll(".fr-translate__language");
 
       await expect(links?.length).toBe(languagesData.length);
     });

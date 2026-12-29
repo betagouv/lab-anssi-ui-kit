@@ -9,8 +9,8 @@
   } from "@gouvfr/dsfr/src/dsfr/component/tile/template/stories/tile-arg-types.js";
   import CityHall from "@gouvfr/dsfr/dist/artwork/pictograms/buildings/city-hall.svg?raw";
 
-  import "$lib/dsfr/DsfrBadge.svelte";
-  import "$lib/dsfr/DsfrTag.svelte";
+  import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
+  import DsfrTag from "$lib/dsfr/DsfrTag.svelte";
   import DsfrTile from "$lib/dsfr/DsfrTile.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -69,64 +69,63 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-tile
+  <DsfrTile
     title={args.title}
-    has-description={args.hasDescription || undefined}
+    hasDescription={args.hasDescription || undefined}
     description={args.description}
-    has-details={args.hasDetails || undefined}
+    hasDetails={args.hasDetails || undefined}
     details={args.details}
-    markup-level={args.markupLevel}
-    pictogram-name={args.pictogramName}
-    has-badge={args.hasBadge || undefined}
-    has-tag={args.hasTag || undefined}
+    markupLevel={args.markupLevel}
+    pictogramName={args.pictogramName}
+    hasBadge={args.hasBadge || undefined}
+    hasTag={args.hasTag || undefined}
     enlarge={args.enlarge || undefined}
-    action-markup={args.actionMarkup}
+    actionMarkup={args.actionMarkup === false ? "false" : args.actionMarkup}
     href={args.href}
-    action-title={args.actionTitle}
-    no-link={args.noLink || undefined}
+    actionTitle={args.actionTitle}
+    noLink={args.noLink || undefined}
     disabled={args.disabled || undefined}
     blank={args.blank || undefined}
     download={args.download || undefined}
     lang={args.lang}
     assess={args.assess || undefined}
-    assess-bytes={args.assessBytes || undefined}
+    assessBytes={args.assessBytes || undefined}
     size={args.size}
     horizontal={args.horizontal || undefined}
-    vertical-breakpoint={args.verticalBreakpoint}
+    verticalBreakpoint={args.verticalBreakpoint}
     variations={args.variations}
-    no-icon={args.noIcon || undefined}
+    noIcon={args.noIcon || undefined}
   >
-    <dsfr-badge
+    <DsfrBadge
       slot="badge"
       label="Libellé Badge"
       type="accent"
       accent="purple-glycine"
       size={args.size}
-    ></dsfr-badge>
+    ></DsfrBadge>
 
-    <dsfr-tag slot="tag" label="Libellé Tag" size={args.size}></dsfr-tag>
+    <DsfrTag slot="tag" label="Libellé Tag" size={args.size}></DsfrTag>
 
     <span slot="pictogram">
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->
       {@html CityHall}
     </span>
-  </dsfr-tile>
+  </DsfrTile>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tile");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tile");
 
     await step("Le titre est affiché", async () => {
-      const title = shadow?.querySelector(".fr-tile__title");
+      const title = el?.querySelector(".fr-tile__title");
 
       await expect(title?.textContent?.trim()).toBe(args.title);
     });
 
     await step("Le lien pointe vers le bon href", async () => {
-      const link = shadow?.querySelector(".fr-tile__title a");
+      const link = el?.querySelector(".fr-tile__title a");
 
       await expect(link?.getAttribute("href")).toBe(args.href);
     });
@@ -137,11 +136,10 @@
   name="Taille SM"
   args={{ size: "sm" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tile");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tile");
 
     await step("La classe de taille SM est appliquée", async () => {
-      const tile = shadow?.querySelector(".fr-tile");
+      const tile = el;
 
       await expect(tile?.classList.contains("fr-tile--sm")).toBe(true);
     });
@@ -156,17 +154,16 @@
   name="Horizontale"
   args={{ enlarge: true, hasDescription: true, horizontal: true, hasDetails: true }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tile");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tile");
 
     await step("La tuile a la classe horizontale", async () => {
-      const tile = shadow?.querySelector(".fr-tile");
+      const tile = el;
 
       await expect(tile?.classList.contains("fr-tile--horizontal")).toBe(true);
     });
 
     await step("La description est affichée", async () => {
-      const desc = shadow?.querySelector(".fr-tile__desc");
+      const desc = el?.querySelector(".fr-tile__desc");
 
       await expect(desc?.textContent?.trim()).toBe(args.description);
     });
@@ -188,17 +185,16 @@
     details: "Détail obligatoire (Extension - Poids - Langue)",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tile");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tile");
 
     await step("La tuile a la classe download", async () => {
-      const tile = shadow?.querySelector(".fr-tile");
+      const tile = el;
 
       await expect(tile?.classList.contains("fr-tile--download")).toBe(true);
     });
 
     await step("Le détail obligatoire est affiché", async () => {
-      const detail = shadow?.querySelector(".fr-tile__detail");
+      const detail = el?.querySelector(".fr-tile__detail");
 
       await expect(detail?.textContent?.trim()).toBe(args.details);
     });
@@ -228,11 +224,9 @@
   name="Sans lien"
   args={{ actionMarkup: false, noLink: true }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tile");
-    const shadow = el?.shadowRoot;
-
     await step("Le titre est affiché sans lien", async () => {
-      const title = shadow?.querySelector(".fr-tile__title");
+      const el = canvasElement.querySelector(".fr-tile");
+      const title = el?.querySelector(".fr-tile__title");
 
       await expect(title?.textContent?.trim()).toBe(args.title);
 

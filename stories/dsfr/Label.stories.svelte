@@ -54,31 +54,30 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-label
+  <DsfrLabel
     for={args.for}
     label={args.label}
     hint={args.hint}
     hidden={args.hidden || undefined}
     id={args.id}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-label>
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  ></DsfrLabel>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-label");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("label.fr-label");
 
     await step("Le texte du label est affiché", async () => {
-      const span = shadow?.querySelector("label.fr-label > span");
+      const span = el?.querySelector(":scope > span");
 
       await expect(span?.textContent?.trim()).toContain(args.label);
     });
 
     await step("L'attribut for est défini", async () => {
-      const label = shadow?.querySelector("label.fr-label");
+      const label = el;
 
       await expect(label?.getAttribute("for")).toBe(args.for);
     });
@@ -89,11 +88,10 @@
   name="Avec texte additionnel"
   args={{ hint: "Format attendu : JJ/MM/AAAA." }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-label");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("label.fr-label");
 
     await step("Le texte additionnel est affiché", async () => {
-      const hint = shadow?.querySelector(".fr-hint-text");
+      const hint = el?.querySelector(".fr-hint-text");
 
       await expect(hint?.textContent?.trim()).toContain(args.hint);
     });
@@ -104,17 +102,16 @@
   name="Masqué (fr-sr-only)"
   args={{ hidden: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-label");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("label.fr-label");
 
     await step("Le label a la classe fr-sr-only", async () => {
-      const label = shadow?.querySelector("label.fr-label");
+      const label = el;
 
       await expect(label?.classList.contains("fr-sr-only")).toBe(true);
     });
 
     await step("Le label n'est pas visuellement visible", async () => {
-      const label = shadow?.querySelector("label.fr-label") as HTMLElement;
+      const label = el as HTMLElement;
       const rect = label?.getBoundingClientRect();
 
       await expect(rect?.width).toBeLessThanOrEqual(1);
@@ -127,8 +124,7 @@
   {#snippet template(args: Args)}
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       {#each ["xs", "sm", "md", "lg", "xl", "lead"] as size (size)}
-        <dsfr-label for={args.for} label={"Label en fr-text--" + size} label-size={size}
-        ></dsfr-label>
+        <DsfrLabel for={args.for} label={"Label en fr-text--" + size} labelSize={size}></DsfrLabel>
       {/each}
     </div>
   {/snippet}
@@ -138,8 +134,8 @@
   {#snippet template(args: Args)}
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       {#each ["light", "regular", "bold", "heavy"] as weight (weight)}
-        <dsfr-label for={args.for} label={"Label en fr-text--" + weight} label-weight={weight}
-        ></dsfr-label>
+        <DsfrLabel for={args.for} label={"Label en fr-text--" + weight} labelWeight={weight}
+        ></DsfrLabel>
       {/each}
     </div>
   {/snippet}
@@ -149,11 +145,10 @@
   name="Taille et graisse combinées"
   args={{ labelSize: "lg", labelWeight: "bold" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-label");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("label.fr-label");
 
     await step("Le span a les classes de taille et de graisse correspondantes", async () => {
-      const span = shadow?.querySelector("label.fr-label > span");
+      const span = el?.querySelector(":scope > span");
 
       await expect(span?.classList.contains(`fr-text--${args.labelSize}`)).toBe(true);
       await expect(span?.classList.contains(`fr-text--${args.labelWeight}`)).toBe(true);

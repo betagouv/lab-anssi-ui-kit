@@ -50,7 +50,7 @@
       docs: {
         description: {
           component:
-            "Le bouton est un élément d’interaction avec l’interface permettant à l’utilisateur d’effectuer une action.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/bouton)",
+            "Le bouton est un élément d'interaction avec l'interface permettant à l'utilisateur d'effectuer une action.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/bouton)",
         },
         codePanel: true,
         source: {
@@ -66,16 +66,16 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-button
+  <DsfrButton
     label={args.label}
     kind={args.kind}
     size={args.size}
     id={args.id}
     title={args.title}
     disabled={args.disabled || undefined}
-    has-icon={args.hasIcon || undefined}
+    hasIcon={args.hasIcon || undefined}
     icon={args.icon}
-    icon-place={args.iconPlace}
+    iconPlace={args.iconPlace}
     markup={args.markup}
     type={args.type}
     href={args.href}
@@ -83,29 +83,23 @@
     centered={args.centered || undefined}
     expandable={args.expandable || undefined}
     preset={args.preset}
-  ></dsfr-button>
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-button");
-    const shadow = el?.shadowRoot;
+    const button = canvasElement.querySelector(".fr-btn");
 
     await step("Le bouton affiche le bon libellé", async () => {
-      const button = shadow?.querySelector(".fr-btn");
-
       await expect(button?.textContent?.trim()).toBe(args.label);
     });
 
     await step("Le bouton a le bon 'style'", async () => {
-      const button = shadow?.querySelector(".fr-btn");
-
       await expect(button?.classList.contains(`fr-btn--${args.kind ?? "primary"}`)).toBe(true);
     });
 
     await step("L'icône est présente ou absente selon les props", async () => {
-      const button = shadow?.querySelector(".fr-btn");
       if (args.hasIcon && args.icon) {
         await expect(button?.classList.contains(`fr-icon-${args.icon}`)).toBe(true);
       } else {
@@ -122,8 +116,8 @@
 <Story name="Tertiaire">
   {#snippet template(_args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-button label="Tertiaire" kind="tertiary"></dsfr-button>
-      <dsfr-button label="Tertiaire sans bordure" kind="tertiary-no-outline"></dsfr-button>
+      <DsfrButton label="Tertiaire" kind="tertiary" />
+      <DsfrButton label="Tertiaire sans bordure" kind="tertiary-no-outline" />
     </div>
   {/snippet}
 </Story>
@@ -131,24 +125,21 @@
 <Story
   name="Désactivé"
   play={async ({ canvasElement, step }) => {
-    const buttons = canvasElement.querySelectorAll("dsfr-button");
+    const buttons = canvasElement.querySelectorAll(".fr-btn") as NodeListOf<HTMLButtonElement>;
 
     await step("Tous les boutons sont désactivés", async () => {
-      for (const el of buttons) {
-        const button = el.shadowRoot?.querySelector(".fr-btn") as HTMLButtonElement;
-
-        await expect(button?.disabled).toBe(true);
+      for (const button of buttons) {
+        await expect(button.disabled).toBe(true);
       }
     });
   }}
 >
   {#snippet template(_args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-button label="Primaire" kind="primary" disabled={true}></dsfr-button>
-      <dsfr-button label="Secondaire" kind="secondary" disabled={true}></dsfr-button>
-      <dsfr-button label="Tertiaire" kind="tertiary" disabled={true}></dsfr-button>
-      <dsfr-button label="Tertiaire sans bordure" kind="tertiary-no-outline" disabled={true}
-      ></dsfr-button>
+      <DsfrButton label="Primaire" kind="primary" disabled={true} />
+      <DsfrButton label="Secondaire" kind="secondary" disabled={true} />
+      <DsfrButton label="Tertiaire" kind="tertiary" disabled={true} />
+      <DsfrButton label="Tertiaire sans bordure" kind="tertiary-no-outline" disabled={true} />
     </div>
   {/snippet}
 </Story>
@@ -156,48 +147,46 @@
 <Story
   name="Icône à gauche"
   play={async ({ canvasElement, step }) => {
-    const buttons = canvasElement.querySelectorAll("dsfr-button");
+    const buttons = canvasElement.querySelectorAll(".fr-btn");
 
     await step("Chaque bouton a l'icône et la position gauche", async () => {
-      for (const el of buttons) {
-        const button = el.shadowRoot?.querySelector(".fr-btn");
-
-        await expect(button?.classList.contains("fr-icon-checkbox-line")).toBe(true);
-        await expect(button?.classList.contains("fr-btn--icon-left")).toBe(true);
+      for (const button of buttons) {
+        await expect(button.classList.contains("fr-icon-checkbox-line")).toBe(true);
+        await expect(button.classList.contains("fr-btn--icon-left")).toBe(true);
       }
     });
   }}
 >
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-button
+      <DsfrButton
         label={args.label}
         kind="primary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="left"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="left"
+      />
+      <DsfrButton
         label={args.label}
         kind="secondary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="left"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="left"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="left"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="left"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary-no-outline"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="left"
-      ></dsfr-button>
+        iconPlace="left"
+      />
     </div>
   {/snippet}
 </Story>
@@ -205,48 +194,46 @@
 <Story
   name="Icône à droite"
   play={async ({ canvasElement, step }) => {
-    const buttons = canvasElement.querySelectorAll("dsfr-button");
+    const buttons = canvasElement.querySelectorAll(".fr-btn");
 
     await step("Chaque bouton a l'icône et la position droite", async () => {
-      for (const el of buttons) {
-        const button = el.shadowRoot?.querySelector(".fr-btn");
-
-        await expect(button?.classList.contains("fr-icon-checkbox-line")).toBe(true);
-        await expect(button?.classList.contains("fr-btn--icon-right")).toBe(true);
+      for (const button of buttons) {
+        await expect(button.classList.contains("fr-icon-checkbox-line")).toBe(true);
+        await expect(button.classList.contains("fr-btn--icon-right")).toBe(true);
       }
     });
   }}
 >
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-button
+      <DsfrButton
         label={args.label}
         kind="primary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="right"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="right"
+      />
+      <DsfrButton
         label={args.label}
         kind="secondary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="right"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="right"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="right"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="right"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary-no-outline"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="right"
-      ></dsfr-button>
+        iconPlace="right"
+      />
     </div>
   {/snippet}
 </Story>
@@ -254,49 +241,47 @@
 <Story
   name="Icône seule"
   play={async ({ canvasElement, step }) => {
-    const buttons = canvasElement.querySelectorAll("dsfr-button");
+    const buttons = canvasElement.querySelectorAll(".fr-btn");
 
     await step("Chaque bouton a l'icône sans position gauche ni droite", async () => {
-      for (const el of buttons) {
-        const button = el.shadowRoot?.querySelector(".fr-btn");
-
-        await expect(button?.classList.contains("fr-icon-checkbox-line")).toBe(true);
-        await expect(button?.classList.contains("fr-btn--icon-left")).toBe(false);
-        await expect(button?.classList.contains("fr-btn--icon-right")).toBe(false);
+      for (const button of buttons) {
+        await expect(button.classList.contains("fr-icon-checkbox-line")).toBe(true);
+        await expect(button.classList.contains("fr-btn--icon-left")).toBe(false);
+        await expect(button.classList.contains("fr-btn--icon-right")).toBe(false);
       }
     });
   }}
 >
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-button
+      <DsfrButton
         label={args.label}
         kind="primary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="only"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="only"
+      />
+      <DsfrButton
         label={args.label}
         kind="secondary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="only"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="only"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="only"
-      ></dsfr-button>
-      <dsfr-button
+        iconPlace="only"
+      />
+      <DsfrButton
         label={args.label}
         kind="tertiary-no-outline"
-        has-icon={true}
+        hasIcon={true}
         icon="checkbox-line"
-        icon-place="only"
-      ></dsfr-button>
+        iconPlace="only"
+      />
     </div>
   {/snippet}
 </Story>
@@ -304,9 +289,9 @@
 <Story name="Tailles">
   {#snippet template(args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-      <dsfr-button label={args.label} size="sm"></dsfr-button>
-      <dsfr-button label={args.label} size="md"></dsfr-button>
-      <dsfr-button label={args.label} size="lg"></dsfr-button>
+      <DsfrButton label={args.label} size="sm" />
+      <DsfrButton label={args.label} size="md" />
+      <DsfrButton label={args.label} size="lg" />
     </div>
   {/snippet}
 </Story>

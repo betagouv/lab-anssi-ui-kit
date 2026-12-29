@@ -69,7 +69,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-messages-group
+  <DsfrMessagesGroup
     id={args.id}
     status={args.status}
     errorMessage={args.errorMessage}
@@ -77,22 +77,21 @@
     infoMessage={args.infoMessage}
     warningMessage={args.warningMessage}
     messages={args.messages}
-  ></dsfr-messages-group>
+  ></DsfrMessagesGroup>
 {/snippet}
 
 <Story
   name="Erreur"
   args={{ status: "error", errorMessage: "Le champ est obligatoire." }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-messages-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-messages-group");
 
     await step("Le message d'erreur est affiché avec le bon texte", async () => {
       const { status, errorMessage } = args as unknown as {
         status: string;
         errorMessage: string;
       };
-      const message = shadow?.querySelector(`.fr-message--${status}`);
+      const message = el?.querySelector(`.fr-message--${status}`);
 
       await expect(message?.textContent?.trim()).toBe(errorMessage);
     });
@@ -103,15 +102,14 @@
   name="Succès"
   args={{ status: "valid", validMessage: "La valeur a bien été enregistrée." }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-messages-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-messages-group");
 
     await step("Le message de succès est affiché avec le bon texte", async () => {
       const { status, validMessage } = args as unknown as {
         status: string;
         validMessage: string;
       };
-      const message = shadow?.querySelector(`.fr-message--${status}`);
+      const message = el?.querySelector(`.fr-message--${status}`);
 
       await expect(message?.textContent?.trim()).toBe(validMessage);
     });
@@ -134,12 +132,11 @@
     },
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-messages-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-messages-group");
     const errorsData = (args as unknown as { messages: { errors: string[] } }).messages.errors;
 
     await step("Les deux messages d'erreur sont rendus avec les bons textes", async () => {
-      const messages = shadow?.querySelectorAll(".fr-message--error");
+      const messages = el?.querySelectorAll(".fr-message--error");
 
       await expect(messages?.length).toBe(errorsData.length);
 
@@ -160,13 +157,12 @@
     },
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-messages-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-messages-group");
     const messagesData = (args as unknown as { messages: { errors: string[]; infos: string[] } })
       .messages;
 
     await step("Les messages d'erreur sont rendus avec les bons textes", async () => {
-      const errors = shadow?.querySelectorAll(".fr-message--error");
+      const errors = el?.querySelectorAll(".fr-message--error");
 
       await expect(errors?.length).toBe(messagesData.errors.length);
 
@@ -176,7 +172,7 @@
     });
 
     await step("Les messages d'information sont rendus avec les bons textes", async () => {
-      const infos = shadow?.querySelectorAll(".fr-message--info");
+      const infos = el?.querySelectorAll(".fr-message--info");
 
       await expect(infos?.length).toBe(messagesData.infos.length);
 

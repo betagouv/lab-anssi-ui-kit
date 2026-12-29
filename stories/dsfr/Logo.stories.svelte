@@ -34,15 +34,14 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-logo {...args}></dsfr-logo>
+  <DsfrLogo {...args}></DsfrLogo>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-logo");
-    const shadow = el?.shadowRoot;
-    const logo = shadow?.querySelector("p.fr-logo");
+    const el = canvasElement.querySelector(".fr-logo");
+    const logo = el;
     const { size, title } = args as unknown as { size?: string; title: string };
 
     await step("Le logo a la classe de taille correspondante", async () => {
@@ -59,11 +58,10 @@
   name="Taille SM"
   args={{ ...logoArgs, size: "sm" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-logo");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-logo");
 
     await step("Le logo a la classe de taille correspondante", async () => {
-      const logo = shadow?.querySelector("p.fr-logo");
+      const logo = el;
       const size = (args as unknown as { size: string }).size;
 
       await expect(logo?.classList.contains(`fr-logo--${size}`)).toBe(true);
@@ -77,11 +75,10 @@
   name="Taille LG"
   args={{ ...logoArgs, size: "lg" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-logo");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-logo");
 
     await step("Le logo a la classe de taille correspondante", async () => {
-      const logo = shadow?.querySelector("p.fr-logo");
+      const logo = el;
       const size = (args as unknown as { size: string }).size;
 
       await expect(logo?.classList.contains(`fr-logo--${size}`)).toBe(true);

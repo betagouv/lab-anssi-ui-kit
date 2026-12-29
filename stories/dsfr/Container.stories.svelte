@@ -31,7 +31,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-container {...args}>
+  <DsfrContainer {...args}>
     <p>Contenu du conteneur</p>
     <small>
       <i>
@@ -39,7 +39,7 @@
         présente lors de l'usage classique du composant
       </i>
     </small>
-  </dsfr-container>
+  </DsfrContainer>
   <style>
     .fr-container {
       border: 1px dashed black;
@@ -56,17 +56,16 @@
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-container");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-container");
 
     await step("Le conteneur a la classe fr-container", async () => {
-      const container = shadow?.querySelector(".fr-container");
+      const container = el;
 
       await expect(container).toBeTruthy();
     });
 
     await step("Le conteneur n'a pas la classe fluid", async () => {
-      const fluid = shadow?.querySelector(".fr-container--fluid");
+      const fluid = el?.querySelector(".fr-container--fluid");
 
       await expect(fluid).toBeNull();
     });
@@ -79,17 +78,14 @@
     fluid: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-container");
-    const shadow = el?.shadowRoot;
-
     await step("Le conteneur a la classe fr-container--fluid", async () => {
-      const fluid = shadow?.querySelector(".fr-container--fluid");
+      const fluid = canvasElement.querySelector(".fr-container--fluid");
 
       await expect(fluid).toBeTruthy();
     });
 
     await step("Le conteneur n'a pas la classe fr-container standard", async () => {
-      const container = shadow?.querySelector(".fr-container:not(.fr-container--fluid)");
+      const container = canvasElement.querySelector(".fr-container:not(.fr-container--fluid)");
 
       await expect(container).toBeNull();
     });

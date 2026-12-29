@@ -65,33 +65,32 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-side-menu
+  <DsfrSideMenu
     title={args.title}
     items={args.items}
-    button-label={args.buttonLabel}
+    buttonLabel={args.buttonLabel}
     button-id={args.buttonId}
     title-id={args.titleId}
-    has-title={args.hasTitle || undefined}
+    hasTitle={args.hasTitle || undefined}
     modifier={args.modifier}
     active-item={args.activeItem}
-  ></dsfr-side-menu>
+  ></DsfrSideMenu>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-side-menu");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-sidemenu");
     const itemsData = (args as unknown as { items: unknown[] }).items ?? [];
 
     await step("Le titre est affiché", async () => {
-      const title = shadow?.querySelector(".fr-sidemenu__title");
+      const title = el?.querySelector(".fr-sidemenu__title");
 
       await expect(title?.textContent?.trim()).toBe(args.title);
     });
 
     await step("Les éléments du menu correspondent aux données", async () => {
-      const list = shadow?.querySelector(
+      const list = el?.querySelector(
         ".fr-sidemenu__inner > .fr-sidemenu__collapse > .fr-sidemenu__list",
       );
       const items = list?.querySelectorAll(":scope > .fr-sidemenu__item");
@@ -100,7 +99,7 @@
     });
 
     await step("Un clic sur un bouton de sous-menu déplie le contenu", async () => {
-      const menuButton = shadow?.querySelector(
+      const menuButton = el?.querySelector(
         ".fr-sidemenu__item .fr-sidemenu__btn",
       ) as HTMLButtonElement;
 
@@ -111,7 +110,7 @@
       await expect(menuButton?.getAttribute("aria-expanded")).toBe("true");
 
       const ariaControls = menuButton?.getAttribute("aria-controls");
-      const collapse = shadow?.querySelector(`#${ariaControls}`);
+      const collapse = el?.querySelector(`#${ariaControls}`);
 
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(true);
     });

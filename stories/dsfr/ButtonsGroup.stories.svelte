@@ -61,29 +61,28 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-buttons-group
+  <DsfrButtonsGroup
     size={args.size}
-    has-icon={args.hasIcon}
-    icon-place={args.iconPlace}
-    group-markup={args.groupMarkup}
+    hasIcon={args.hasIcon}
+    iconPlace={args.iconPlace}
+    groupMarkup={args.groupMarkup}
     inline={`${args.inline}`}
     equisized={args.equisized || undefined}
     align={args.align}
     reverse={args.reverse || undefined}
     buttons={args.buttons}
-  ></dsfr-buttons-group>
+  ></DsfrButtonsGroup>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-buttons-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-btns-group");
 
     await step("Le groupe contient le bon nombre de boutons avec les bons labels", async () => {
       const buttonsData =
         (args as unknown as { buttons: { label: string; kind?: string }[] }).buttons ?? [];
-      const buttons = shadow?.querySelectorAll(".fr-btn");
+      const buttons = el?.querySelectorAll(".fr-btn");
 
       await expect(buttons?.length).toBe(buttonsData.length);
 
@@ -95,7 +94,7 @@
     await step("Chaque bouton a le bon style", async () => {
       const buttonsData =
         (args as unknown as { buttons: { label: string; kind?: string }[] }).buttons ?? [];
-      const buttons = shadow?.querySelectorAll(".fr-btn");
+      const buttons = el?.querySelectorAll(".fr-btn");
 
       for (let i = 0; i < buttonsData.length; i++) {
         if (buttonsData[i].kind) {
@@ -148,7 +147,7 @@
 <Story name="Tailles">
   {#snippet template(_args: Args)}
     <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <dsfr-buttons-group
+      <DsfrButtonsGroup
         size="sm"
         inline="true"
         buttons={[
@@ -156,8 +155,8 @@
           { label: "libellé du bouton sm 2", kind: "secondary", disabled: false },
           { label: "libellé du bouton sm 3", kind: "secondary", disabled: false },
         ]}
-      ></dsfr-buttons-group>
-      <dsfr-buttons-group
+      ></DsfrButtonsGroup>
+      <DsfrButtonsGroup
         size="md"
         inline="true"
         buttons={[
@@ -165,8 +164,8 @@
           { label: "libellé du bouton md 2", kind: "secondary", disabled: false },
           { label: "libellé du bouton md 3", kind: "secondary", disabled: false },
         ]}
-      ></dsfr-buttons-group>
-      <dsfr-buttons-group
+      ></DsfrButtonsGroup>
+      <DsfrButtonsGroup
         size="lg"
         inline="true"
         buttons={[
@@ -174,7 +173,7 @@
           { label: "libellé du bouton lg 2", kind: "secondary", disabled: false },
           { label: "libellé du bouton lg 3", kind: "secondary", disabled: false },
         ]}
-      ></dsfr-buttons-group>
+      ></DsfrButtonsGroup>
     </div>
   {/snippet}
 </Story>
