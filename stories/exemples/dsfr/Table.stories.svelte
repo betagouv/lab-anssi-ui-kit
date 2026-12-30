@@ -1,14 +1,15 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, userEvent } from "storybook/test";
+  import { expect, userEvent, waitFor } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import DsfrTable from "$lib/dsfr/DsfrTable.svelte";
   import tableData from "../../utilitaires/tableData.json";
 
-  import "$lib/dsfr/DsfrBadge.svelte";
-  import "$lib/dsfr/DsfrLink.svelte";
-  import "$lib/dsfr/DsfrTag.svelte";
+  import "../../../src/webcomponents/DsfrBadge.webc.svelte";
+  import "../../../src/webcomponents/DsfrLink.webc.svelte";
+  import "../../../src/webcomponents/DsfrTag.webc.svelte";
+  import "../../../src/webcomponents/DsfrTable.webc.svelte";
 
   const citiesKeys = ["ville", "departement", "region", "population", "superficie"];
 
@@ -149,6 +150,10 @@ En cas de besoin de personnalisation partielle _(une ou deux colonnes uniquement
   tags={["test"]}
   play={async ({ canvasElement }) => {
     const table = canvasElement.querySelector("dsfr-table")!;
+    await waitFor(() => {
+      const slot = table.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="cell:ville:0"]');
+      expect(slot).not.toBeNull();
+    });
     const slot = table.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="cell:ville:0"]')!;
     await expect(slot.assignedElements()[0].querySelector("strong")?.textContent).toBe(
       citiesRows[0]["ville"],

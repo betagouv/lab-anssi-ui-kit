@@ -9,39 +9,28 @@
     title: "Composants/Lab ANSSI/Presentation ANSSI",
     component: PresentationANSSI,
     tags: ["Avec slots"],
-    render: template,
   });
 
   type Args = ComponentProps<PresentationANSSI>;
 </script>
 
-{#snippet template(_args: Args)}
-  <lab-anssi-presentation-anssi></lab-anssi-presentation-anssi>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-presentation-anssi");
-
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
-
     await step("Le titre par défaut est affiché", async () => {
-      const titre = el?.shadowRoot?.querySelector("h2");
+      const titre = canvasElement.querySelector("h2");
 
       await expect(titre?.textContent?.trim()).toContain("Qu'est-ce que l'ANSSI");
     });
 
     await step("La description de l'ANSSI est affichée", async () => {
-      const description = el?.shadowRoot?.querySelector(".presentation-anssi__description");
+      const description = canvasElement.querySelector(".presentation-anssi__description");
 
       await expect(description?.textContent).toContain("ANSSI");
     });
 
     await step("Le logo ANSSI est affiché avec une source valide", async () => {
-      const logo = el?.shadowRoot?.querySelector(
+      const logo = canvasElement.querySelector(
         'img[alt="Logo de l\'ANSSI"]',
       ) as HTMLImageElement | null;
 
@@ -53,7 +42,7 @@
 
 <Story name="Avec usage du slot titre">
   {#snippet template(_args: Args)}
-    <lab-anssi-presentation-anssi>
+    <PresentationANSSI>
       <h2 slot="titre">Qu'est-ce que l'ANSSI ? (slot)</h2>
       <p>
         Créée en 2009, l'Agence nationale de la sécurité des systèmes d'information (<abbr>
@@ -66,6 +55,6 @@
           grandes missions : défendre, connaître, partager, accompagner, réguler (slot).
         </strong>
       </p>
-    </lab-anssi-presentation-anssi>
+    </PresentationANSSI>
   {/snippet}
 </Story>

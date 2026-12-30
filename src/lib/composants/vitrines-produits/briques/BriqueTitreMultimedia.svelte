@@ -1,15 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { reflect: false, type: "String", attribute: "titre" },
-      multimedia: { reflect: false, type: "Object", attribute: "multimedia" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-titre-multimedia"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { Video } from "$lib/types";
 
   import Brique from "$lib/composants/vitrines-produits/briques/Brique.svelte";
@@ -43,8 +32,7 @@
     align-items: center;
     gap: 48px;
 
-    h2,
-    :global(::slotted([slot="titre"])) {
+    h2 {
       color: $titre-couleur-primaire;
       font-size: 28px;
       line-height: 36px;

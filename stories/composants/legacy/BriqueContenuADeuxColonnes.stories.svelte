@@ -50,42 +50,32 @@
         },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<BriqueContenuADeuxColonnes>;
 </script>
 
-{#snippet template(args: Args)}
-  <lab-anssi-brique-contenu-a-deux-colonnes {...args}></lab-anssi-brique-contenu-a-deux-colonnes>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-brique-contenu-a-deux-colonnes");
     const typedArgs = args as Record<string, unknown>;
     const illustrationArgs = typedArgs.illustration as { lien: string; alt: string };
     const actionArgs = typedArgs.action as { titre: string; lien: string } | undefined;
 
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
-
     await step("Le titre est affiché", async () => {
-      const h2 = el?.shadowRoot?.querySelector("h2");
+      const h2 = canvasElement.querySelector("h2");
 
       await expect(h2?.textContent).toBe(typedArgs.titre);
     });
 
     await step("Le paragraphe est affiché", async () => {
-      const p = el?.shadowRoot?.querySelector("p");
+      const p = canvasElement.querySelector("p");
 
       await expect(p?.textContent).toContain(typedArgs.paragraphe as string);
     });
 
     await step("L'illustration est affichée", async () => {
-      const img = el?.shadowRoot?.querySelector("img") as HTMLImageElement | null;
+      const img = canvasElement.querySelector("img") as HTMLImageElement | null;
 
       await expect(img).toBeTruthy();
       await expect(img?.alt).toBe(illustrationArgs.alt);
@@ -93,7 +83,7 @@
     });
 
     await step("L'action est affichée ou absente selon la prop", async () => {
-      const actionLink = el?.shadowRoot?.querySelector("a[role='button']");
+      const actionLink = canvasElement.querySelector("a[role='button']");
 
       if (actionArgs) {
         await expect(actionLink).toBeTruthy();
@@ -114,23 +104,18 @@
     },
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-brique-contenu-a-deux-colonnes");
     const typedArgs = args as Record<string, unknown>;
     const actionArgs = typedArgs.action as { titre: string; lien: string };
 
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
-
     await step("Le lien d'action est affiché avec le bon texte", async () => {
-      const actionLink = el?.shadowRoot?.querySelector("a[role='button']");
+      const actionLink = canvasElement.querySelector("a[role='button']");
 
       await expect(actionLink).toBeTruthy();
       await expect(actionLink?.textContent?.trim()).toBe(actionArgs.titre);
     });
 
     await step("Le lien d'action pointe vers la bonne URL", async () => {
-      const actionLink = el?.shadowRoot?.querySelector(
+      const actionLink = canvasElement.querySelector(
         "a[role='button']",
       ) as HTMLAnchorElement | null;
 
@@ -141,7 +126,7 @@
 
 <Story name="Avec usage des slots">
   {#snippet template(args: Args)}
-    <lab-anssi-brique-contenu-a-deux-colonnes
+    <BriqueContenuADeuxColonnes
       illustration={args.illustration}
       ordre={args.ordre}
       action={args.action}
@@ -152,6 +137,6 @@
           homologuer rapidement
         </strong>
       </p>
-    </lab-anssi-brique-contenu-a-deux-colonnes>
+    </BriqueContenuADeuxColonnes>
   {/snippet}
 </Story>

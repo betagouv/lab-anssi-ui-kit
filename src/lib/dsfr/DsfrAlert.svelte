@@ -1,32 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      buttonCloseLabel: { attribute: "button-close-label", type: "String" },
-      hasTitle: { attribute: "has-title", type: "String" },
-      title: { attribute: "title", type: "String" },
-      hasDescription: { attribute: "has-description", type: "String" },
-      text: { attribute: "text", type: "String" },
-      type: { attribute: "type", type: "String" },
-      size: { attribute: "size", type: "String" },
-      id: { attribute: "id", type: "String" },
-      dismissible: { attribute: "dismissible", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      titleTag: { attribute: "title-tag", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-alert", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Size } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
+  import { setIconClass } from "$lib/utilitaires";
 
   type AlertSize = Extract<Size, "sm" | "md">;
   export interface DsfrAlertProps {
@@ -116,20 +90,5 @@
   @import "@gouvfr/dsfr/dist/component/alert/alert.main.css";
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
 
-  @include set-shadow-host();
-  @include set-dsfr-sizing("alert") {
-    :global(::slotted([slot="title"])) {
-      @include title-style(h6, true);
-      @include color.text(
-        title grey,
-        (
-          legacy: false,
-        )
-      );
-    }
-
-    :global(::slotted([slot="description"])) {
-      @include text-style(md, true);
-    }
-  }
+  @include set-dsfr-sizing("alert");
 </style>

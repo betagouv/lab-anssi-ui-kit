@@ -1,5 +1,6 @@
 <script lang="ts">
   import CarrouselTuiles from "$lib/composants/carrousel-tuiles/CarrouselTuiles.svelte";
+  import "../../src/webcomponents/CarrouselTuiles.webc.svelte";
 
   const tuiles = ["Première tuile", "Deuxième tuile", "Troisième tuile"];
 </script>

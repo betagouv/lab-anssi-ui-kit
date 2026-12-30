@@ -1,17 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { reflect: false, type: "String", attribute: "titre" },
-      description: { reflect: false, type: "String", attribute: "description" },
-      filAriane: { reflect: false, type: "Array", attribute: "fil-ariane" },
-      tag: { reflect: false, type: "Object", attribute: "tag" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-bandeau-titre"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { Lien, NoeudFilAriane, InfosTag } from "$lib/types";
   import Tag from "$lib/composants/Tag.svelte";
 
@@ -108,8 +95,7 @@
           align-items: flex-start;
           gap: 8px;
 
-          h1,
-          :global(::slotted([slot="titre"])) {
+          h1 {
             font-size: 2rem;
             font-weight: 700;
             line-height: 2.5rem;
@@ -121,8 +107,7 @@
             }
           }
 
-          span,
-          :global(::slotted([slot="description"])) {
+          span {
             font-size: 1.125rem;
             font-weight: 400;
             line-height: 1.75rem;
