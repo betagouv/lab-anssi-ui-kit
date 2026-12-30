@@ -38,3 +38,21 @@ export { default as PageCrisp } from "./PageCrisp.webc.svelte";
 export { default as ResumePssi } from "./ResumePssi.webc.svelte";
 export { default as Tag } from "./Tag.webc.svelte";
 export { default as Temoignages } from "./Temoignages.webc.svelte";
+
+// Batch 2 — event components
+export { default as DsfrCheckbox } from "./DsfrCheckbox.webc.svelte";
+export { default as DsfrCheckboxesGroup } from "./DsfrCheckboxesGroup.webc.svelte";
+export { default as DsfrCombobox } from "./DsfrCombobox.webc.svelte";
+export { default as DsfrModal } from "./DsfrModal.webc.svelte";
+export { default as DsfrRadio } from "./DsfrRadio.webc.svelte";
+export { default as DsfrRadiosGroup } from "./DsfrRadiosGroup.webc.svelte";
+export { default as DsfrRange } from "./DsfrRange.webc.svelte";
+export { default as DsfrSearch } from "./DsfrSearch.webc.svelte";
+export { default as DsfrTabnav } from "./DsfrTabnav.webc.svelte";
+export { default as DsfrTag } from "./DsfrTag.webc.svelte";
+export { default as DsfrTagsGroup } from "./DsfrTagsGroup.webc.svelte";
+export { default as DsfrToggle } from "./DsfrToggle.webc.svelte";
+export { default as DsfrUpload } from "./DsfrUpload.webc.svelte";
+export { default as FiltresCatalogue } from "./FiltresCatalogue.webc.svelte";
+export { default as MultiSelect } from "./MultiSelect.webc.svelte";
+export { default as Reactions } from "./Reactions.webc.svelte";
