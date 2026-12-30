@@ -1,6 +1,7 @@
 import { mount, tick, unmount } from "svelte";
 import { expect, test, vi } from "vitest";
 import DsfrCard from "$lib/dsfr/DsfrCard.svelte";
+import "../../src/webcomponents/DsfrCard.webc.svelte";
 import CarteAvecSnippets from "./CarteAvecSnippets.svelte";
 
 test("rend les snippets facultatifs et conserve le repli de l’image", async () => {

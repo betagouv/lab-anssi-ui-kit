@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import "$lib/dsfr/DsfrCallout.svelte";
-import "$lib/dsfr/DsfrAlert.svelte";
+import "../../src/webcomponents/DsfrCallout.webc.svelte";
+import "../../src/webcomponents/DsfrAlert.webc.svelte";
 
 const attendsLeRendu = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
