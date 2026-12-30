@@ -56,3 +56,20 @@ export { default as DsfrUpload } from "./DsfrUpload.webc.svelte";
 export { default as FiltresCatalogue } from "./FiltresCatalogue.webc.svelte";
 export { default as MultiSelect } from "./MultiSelect.webc.svelte";
 export { default as Reactions } from "./Reactions.webc.svelte";
+
+// Batch 3 — slotted + table components
+export { default as DsfrAlert } from "./DsfrAlert.webc.svelte";
+export { default as DsfrCallout } from "./DsfrCallout.webc.svelte";
+export { default as DsfrCard } from "./DsfrCard.webc.svelte";
+export { default as DsfrContent } from "./DsfrContent.webc.svelte";
+export { default as DsfrHighlight } from "./DsfrHighlight.webc.svelte";
+export { default as DsfrTable } from "./DsfrTable.webc.svelte";
+export { default as BandeauPage } from "./BandeauPage.webc.svelte";
+export { default as BandeauTitre } from "./BandeauTitre.webc.svelte";
+export { default as CarrouselTuiles } from "./CarrouselTuiles.webc.svelte";
+export { default as Marelle } from "./Marelle.webc.svelte";
+export { default as BriqueContenuADeuxColonnes } from "./BriqueContenuADeuxColonnes.webc.svelte";
+export { default as BriqueHero } from "./BriqueHero.webc.svelte";
+export { default as BriqueTitreMultimedia } from "./BriqueTitreMultimedia.webc.svelte";
+export { default as PresentationANSSI } from "./PresentationANSSI.webc.svelte";
+export { default as RejoindreLaCommunaute } from "./RejoindreLaCommunaute.webc.svelte";
