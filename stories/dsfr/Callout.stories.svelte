@@ -8,7 +8,6 @@
     calloutArgTypes,
   } from "@gouvfr/dsfr/src/dsfr/component/callout/template/stories/callout-arg-types.js";
 
-  import "$lib/composants/Bouton.svelte";
   import DsfrCallout from "$lib/dsfr/DsfrCallout.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -42,42 +41,23 @@
       docs: {
         description: {
           component:
-            "La mise en avant permet à l’utilisateur de distinguer rapidement une information qui vient compléter le contenu consulté.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/mise-en-avant)",
+            "La mise en avant permet à l'utilisateur de distinguer rapidement une information qui vient compléter le contenu consulté.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/mise-en-avant)",
         },
         source: {
           transform: webComponentSourceCode("dsfr-callout"),
         },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<DsfrCallout>;
 </script>
 
-{#snippet template(args: Args)}
-  <dsfr-callout
-    has-title={args.hasTitle || undefined}
-    title={args.title}
-    text={args.text}
-    id={args.id}
-    has-icon={args.hasIcon || undefined}
-    icon={args.icon}
-    title-markup={args.titleMarkup}
-    has-button={args.hasButton || undefined}
-    button-label={args.buttonLabel}
-    accent={args.accent}
-  ></dsfr-callout>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-callout");
-    const shadow = el?.shadowRoot;
-
     await step("Le titre est affiché selon les props hasTitle et title", async () => {
-      const title = shadow?.querySelector(".fr-callout__title");
+      const title = canvasElement.querySelector(".fr-callout__title");
 
       if (args.hasTitle !== false && args.title) {
         await expect(title?.textContent?.trim()).toBe(args.title);
@@ -87,7 +67,7 @@
     });
 
     await step("Le texte est affiché", async () => {
-      const text = shadow?.querySelector(".fr-callout__text");
+      const text = canvasElement.querySelector(".fr-callout__text");
 
       await expect(text).toBeTruthy();
       await expect(text?.textContent?.trim()).toBe(args.text);
@@ -102,11 +82,8 @@
     icon: "info-line",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-callout");
-    const shadow = el?.shadowRoot;
-
     await step("L'icône est présente ou absente selon la prop hasIcon", async () => {
-      const callout = shadow?.querySelector("div.fr-callout");
+      const callout = canvasElement.querySelector("div.fr-callout");
       if (args.hasIcon && args.icon) {
         await expect(callout?.classList.contains(`fr-icon-${args.icon}`)).toBe(true);
       } else {
@@ -123,11 +100,8 @@
     buttonLabel: "En savoir plus",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-callout");
-    const shadow = el?.shadowRoot;
-
     await step("Le bouton est rendu avec le bon label", async () => {
-      const button = shadow?.querySelector(".fr-btn");
+      const button = canvasElement.querySelector(".fr-btn");
 
       await expect(button).toBeTruthy();
       await expect(button?.textContent?.trim()).toBe(args.buttonLabel);
@@ -144,17 +118,14 @@
     buttonLabel: "En savoir plus",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-callout");
-    const shadow = el?.shadowRoot;
-
     await step("La mise en avant a la bonne icône", async () => {
-      const callout = shadow?.querySelector("div.fr-callout");
+      const callout = canvasElement.querySelector("div.fr-callout");
 
       await expect(callout?.classList.contains(`fr-icon-${args.icon}`)).toBe(true);
     });
 
     await step("Le bouton est rendu dans la mise en avant", async () => {
-      const button = shadow?.querySelector(".fr-btn");
+      const button = canvasElement.querySelector(".fr-btn");
 
       await expect(button).toBeTruthy();
       await expect(button?.textContent?.trim()).toBe(args.buttonLabel);
@@ -168,11 +139,8 @@
     accent: "pink-macaron",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-callout");
-    const shadow = el?.shadowRoot;
-
     await step("La mise en avant a la bonne couleur d'accent", async () => {
-      const callout = shadow?.querySelector("div.fr-callout");
+      const callout = canvasElement.querySelector("div.fr-callout");
 
       await expect(callout?.classList.contains(`fr-callout--${args.accent}`)).toBe(true);
     });
@@ -181,18 +149,18 @@
 
 <Story name="Avec usage des slots">
   {#snippet template(args: Args)}
-    <dsfr-callout
-      has-title={args.hasTitle || undefined}
+    <DsfrCallout
+      hasTitle={args.hasTitle || undefined}
       id={args.id}
-      has-icon={args.hasIcon || undefined}
+      hasIcon={args.hasIcon || undefined}
       icon={args.icon}
-      title-markup={args.titleMarkup}
-      has-button={args.hasButton || undefined}
-      button-label={args.buttonLabel}
+      titleMarkup={args.titleMarkup}
+      hasButton={args.hasButton || undefined}
+      buttonLabel={args.buttonLabel}
       accent={args.accent}
     >
       <h2 slot="title">{args.title}</h2>
       <p slot="description">{args.text}</p>
-    </dsfr-callout>
+    </DsfrCallout>
   {/snippet}
 </Story>

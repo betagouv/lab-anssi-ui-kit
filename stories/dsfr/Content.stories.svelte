@@ -59,7 +59,7 @@
       imgRatio: {
         if: { arg: "type", eq: "img" },
         control: { type: "select" },
-        description: "Ratio de l’image",
+        description: "Ratio de l'image",
         options: ["32x9", "16x9", "3x2", "4x3", "1x1", "3x4", "2x3"],
       },
       vidRatio: {
@@ -125,57 +125,36 @@
       docs: {
         description: {
           component:
-            "Les médias désignent vos contenus photos et vidéos. Lorsqu’ils sont intégré à une page de contenu, il est recommandé de suivre les règles décrites dans la documentation.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/contenu-medias)",
+            "Les médias désignent vos contenus photos et vidéos. Lorsqu'ils sont intégré à une page de contenu, il est recommandé de suivre les règles décrites dans la documentation.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/contenu-medias)",
         },
         source: {
           transform: webComponentSourceCode("dsfr-content"),
         },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<DsfrContent>;
 </script>
 
-{#snippet template(args: Args)}
-  <dsfr-content
-    size={args.size}
-    caption={args.caption}
-    has-link={args.hasLink || undefined}
-    link-label={args.linkLabel}
-    link-href={args.linkHref}
-    type={args.type}
-    img-ratio={args.imgRatio}
-    vid-ratio={args.vidRatio}
-    img={args.img}
-    vid={args.vid}
-    svg={args.svg}
-    role="figure"
-  ></dsfr-content>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-content");
-    const shadow = el?.shadowRoot;
-
     await step("Le composant a la classe de taille correspondante", async () => {
-      const figure = shadow?.querySelector("figure.fr-content-media");
+      const figure = canvasElement.querySelector("figure.fr-content-media");
 
       await expect(figure?.classList.contains(`fr-content-media--${args.size ?? "md"}`)).toBe(true);
     });
 
     await step("L'image est présente avec le bon ratio", async () => {
-      const img = shadow?.querySelector(".fr-content-media__img img.fr-responsive-img");
+      const img = canvasElement.querySelector(".fr-content-media__img img.fr-responsive-img");
 
       await expect(img).toBeTruthy();
       await expect(img?.classList.contains(`fr-ratio-${args.imgRatio ?? "16x9"}`)).toBe(true);
     });
 
     await step("La légende est affichée", async () => {
-      const caption = shadow?.querySelector("figcaption.fr-content-media__caption");
+      const caption = canvasElement.querySelector("figcaption.fr-content-media__caption");
 
       await expect(caption?.textContent?.trim()).toContain(args.caption);
     });
@@ -190,21 +169,19 @@
 
 <Story name="Avec usage du slot caption">
   {#snippet template(args: Args)}
-    <dsfr-content
+    <DsfrContent
       size={args.size}
-      has-link={args.hasLink || undefined}
-      link-label={args.linkLabel}
-      link-href={args.linkHref}
+      hasLink={args.hasLink || undefined}
+      linkLabel={args.linkLabel}
+      linkHref={args.linkHref}
       type={args.type}
-      img-ratio={args.imgRatio}
-      vid-ratio={args.vidRatio}
+      imgRatio={args.imgRatio}
+      vidRatio={args.vidRatio}
       vid={args.vid}
       svg={args.svg}
-      role="figure"
-      aria-labelledby="figureLegend"
     >
       <img slot="image" src="https://placehold.co/1920x1080" alt="" />
       <span slot="caption" id="figureLegend">{args.caption}</span>
-    </dsfr-content>
+    </DsfrContent>
   {/snippet}
 </Story>

@@ -7,7 +7,7 @@
 
   import CarrouselTuiles from "$lib/composants/carrousel-tuiles/CarrouselTuiles.svelte";
 
-  import "$lib/dsfr/DsfrCard.svelte";
+  import DsfrCard from "$lib/dsfr/DsfrCard.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
 
   const tuiles = [
@@ -97,27 +97,16 @@
         table: { category: "Slots" },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<CarrouselTuiles>;
 </script>
 
-{#snippet template({ regionLabel, ...args }: Args)}
-  <lab-anssi-carrousel-tuiles {...args} region-label={regionLabel}></lab-anssi-carrousel-tuiles>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-carrousel-tuiles");
-
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
-
     await step("Les titres des tuiles sont visibles", async () => {
-      const titres = el?.shadowRoot?.querySelectorAll(".fr-tile__title");
+      const titres = canvasElement.querySelectorAll(".fr-tile__title");
       const tuilesArgs = args.tuiles ?? [];
       await expect(titres?.length).toBe(tuilesArgs.length);
 
@@ -127,7 +116,7 @@
     });
 
     await step("Les boutons de navigation sont présents", async () => {
-      const buttons = el?.shadowRoot?.querySelectorAll("button");
+      const buttons = canvasElement.querySelectorAll("button");
       const boutonPrecedent = Array.from(buttons ?? []).find(
         (b) => b.textContent?.trim() === "Précédent",
       );
@@ -140,7 +129,7 @@
     });
 
     await step("La région porte le nom accessible par défaut", async () => {
-      const region = el?.shadowRoot?.querySelector('[role="region"]');
+      const region = canvasElement.querySelector('[role="region"]');
       await expect(region).toHaveAccessibleName("Contenu du carrousel");
     });
   }}
@@ -150,10 +139,8 @@
   name="Avec un nom de région personnalisé"
   args={{ regionLabel: "Les atouts de MonAideCyber" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-carrousel-tuiles");
-
     await step("La région porte le nom accessible fourni", async () => {
-      const region = el?.shadowRoot?.querySelector('[role="region"]');
+      const region = canvasElement.querySelector('[role="region"]');
       await expect(region).toHaveAccessibleName("Les atouts de MonAideCyber");
     });
   }}
@@ -167,7 +154,7 @@
   {#snippet template(args: Args)}
     <div class="section-exemple">
       <DsfrContainer>
-        <lab-anssi-carrousel-tuiles {...args}></lab-anssi-carrousel-tuiles>
+        <CarrouselTuiles {...args} />
       </DsfrContainer>
     </div>
 
@@ -184,7 +171,7 @@
   {#snippet template(args: Args)}
     <div class="section-exemple">
       <DsfrContainer>
-        <lab-anssi-carrousel-tuiles {...args}></lab-anssi-carrousel-tuiles>
+        <CarrouselTuiles {...args} />
       </DsfrContainer>
     </div>
 
@@ -201,7 +188,7 @@
   {#snippet template(args: Args)}
     <div class="section-exemple">
       <DsfrContainer>
-        <lab-anssi-carrousel-tuiles {...args}></lab-anssi-carrousel-tuiles>
+        <CarrouselTuiles {...args} />
       </DsfrContainer>
     </div>
 
@@ -224,28 +211,28 @@
   {#snippet template(args: Args)}
     <div class="section-exemple">
       <DsfrContainer>
-        <lab-anssi-carrousel-tuiles {...args}>
+        <CarrouselTuiles {...args}>
           {#each { length: 4 }}
-            <dsfr-card
+            <DsfrCard
               title="Intitulé de la carte"
               description="Lorem ipsum dolor sit amet, consectetur adipiscing, incididunt, ut labore et dolore magna aliqua. Vitae sapien pellentesque habitant morbi tristique senectus et"
-              detail-start="détail (optionnel)"
-              detail-start-icon="warning-fill"
-              detail-end="détail (optionnel)"
-              detail-end-icon="warning-fill"
+              detailStart="détail (optionnel)"
+              detailStartIcon="warning-fill"
+              detailEnd="détail (optionnel)"
+              detailEndIcon="warning-fill"
               markup="h3"
-              action-markup="a"
+              actionMarkup="a"
               href="[URL - à modifier]"
               size="md"
               src="https://betagouv.github.io/lab-anssi-ui-kit/assets/placeholder.16x9-BgJU1mfU.png"
-              alt="[À MODIFIER - vide ou texte alternatif de l’image]"
-              image-ratio="default"
+              alt="[À MODIFIER - vide ou texte alternatif de l'image]"
+              imageRatio="default"
               variations="none"
-              has-description
+              hasDescription
               enlarge
-            ></dsfr-card>
+            />
           {/each}
-        </lab-anssi-carrousel-tuiles>
+        </CarrouselTuiles>
       </DsfrContainer>
     </div>
 

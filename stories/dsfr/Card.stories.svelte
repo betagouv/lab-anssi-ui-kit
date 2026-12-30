@@ -9,10 +9,10 @@
   } from "@gouvfr/dsfr/src/dsfr/component/card/template/stories/card-arg-types.js";
   import Placeholder from "@gouvfr/dsfr/example/img/placeholder.16x9.png";
   import DsfrCard from "$lib/dsfr/DsfrCard.svelte";
-  import "$lib/dsfr/DsfrBadgesGroup.svelte";
-  import "$lib/dsfr/DsfrTagsGroup.svelte";
-  import "$lib/dsfr/DsfrButtonsGroup.svelte";
-  import "$lib/dsfr/DsfrLink.svelte";
+  import DsfrBadgesGroup from "$lib/dsfr/DsfrBadgesGroup.svelte";
+  import DsfrTagsGroup from "$lib/dsfr/DsfrTagsGroup.svelte";
+  import DsfrButtonsGroup from "$lib/dsfr/DsfrButtonsGroup.svelte";
+  import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
   const { Story } = defineMeta({
@@ -106,106 +106,98 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-card
+  <DsfrCard
     src={args.src}
     alt={args.alt}
     id={args.id}
     title={args.title}
-    has-description={args.hasDescription || undefined}
+    hasDescription={args.hasDescription || undefined}
     description={args.description}
-    has-detail-start={args.hasDetailStart || undefined}
-    detail-start={args.detailStart}
-    has-detail-start-icon={args.hasDetailStartIcon || undefined}
-    detail-start-icon={args.detailStartIcon}
-    has-detail-end={args.hasDetailEnd || undefined}
-    detail-end={args.detailEnd}
-    has-detail-end-icon={args.hasDetailEndIcon || undefined}
-    detail-end-icon={args.detailEndIcon}
-    has-badge={args.hasBadge || undefined}
-    has-tag={args.hasTag || undefined}
+    hasDetailStart={args.hasDetailStart || undefined}
+    detailStart={args.detailStart}
+    hasDetailStartIcon={args.hasDetailStartIcon || undefined}
+    detailStartIcon={args.detailStartIcon}
+    hasDetailEnd={args.hasDetailEnd || undefined}
+    detailEnd={args.detailEnd}
+    hasDetailEndIcon={args.hasDetailEndIcon || undefined}
+    detailEndIcon={args.detailEndIcon}
+    hasBadge={args.hasBadge || undefined}
+    hasTag={args.hasTag || undefined}
     markup={args.markup}
     enlarge={args.enlarge || undefined}
-    action-markup={args.actionMarkup}
-    action-title={args.actionTitle}
+    actionMarkup={args.actionMarkup}
+    actionTitle={args.actionTitle}
     href={args.href}
     blank={args.blank || undefined}
-    no-link={args.noLink || undefined}
+    noLink={args.noLink || undefined}
     disabled={args.disabled || undefined}
     size={args.size}
     horizontal={args.horizontal || undefined}
-    horizontal-proportion={args.horizontalProportion}
-    has-header-badge={args.hasHeaderBadge || undefined}
-    image-ratio={args.imageRatio}
-    has-buttons={args.hasButtons || undefined}
-    has-links={args.hasLinks || undefined}
+    horizontalProportion={args.horizontalProportion}
+    hasHeaderBadge={args.hasHeaderBadge || undefined}
+    imageRatio={args.imageRatio}
+    hasButtons={args.hasButtons || undefined}
+    hasLinks={args.hasLinks || undefined}
     variations={args.variations}
     download={args.download || undefined}
-    has-download-icon={args.hasDownloadIcon || undefined}
-    no-icon={args.noIcon || undefined}
+    hasDownloadIcon={args.hasDownloadIcon || undefined}
+    noIcon={args.noIcon || undefined}
     lang={args.lang}
   >
-    <!-- Badges Group (slot: badgesgroup) -->
-    <dsfr-badges-group
+    <DsfrBadgesGroup
       slot="badgesgroup"
       badges={[
         { label: "Libellé badge", accent: "purple-glycine" },
         { label: "Libellé badge", accent: "purple-glycine" },
       ]}
       size={args.size}
-    ></dsfr-badges-group>
+    />
 
-    <!-- Badges Group (slot: headerbadges) -->
-    <dsfr-badges-group
+    <DsfrBadgesGroup
       slot="headerbadges"
       badges={[
         { label: "Libellé badge", accent: "purple-glycine" },
         { label: "Libellé badge", accent: "purple-glycine" },
       ]}
       size={args.size}
-    ></dsfr-badges-group>
+    />
 
-    <!-- Tags Group (slot: tagsgroup) -->
-    <dsfr-tags-group
+    <DsfrTagsGroup
       slot="tagsgroup"
       tags={[
         { id: "tag-1", label: "Libellé du tag" },
         { id: "tag-2", label: "Libellé du tag" },
       ]}
       size={args.size}
-      group-markup="div"
-    ></dsfr-tags-group>
+      groupMarkup="div"
+    />
 
-    <!-- Tags Group (slot: contentend) -->
     {#if args.hasContentEnd}
-      <dsfr-tags-group
+      <DsfrTagsGroup
         slot="contentend"
         tags={[{ id: "tag-1", label: "Libellé du tag" }]}
         size={args.size}
-        group-markup="div"
-      ></dsfr-tags-group>
+        groupMarkup="div"
+      />
     {/if}
 
-    <!-- Buttons Group (slot: buttonsgroup) -->
-    <dsfr-buttons-group slot="buttonsgroup" buttons={args.buttons}></dsfr-buttons-group>
-  </dsfr-card>
+    <DsfrButtonsGroup slot="buttonsgroup" buttons={args.buttons} />
+  </DsfrCard>
 {/snippet}
 
 <Story
   name="Par défaut"
   args={{ hasHeaderBadge: undefined, hasDetailEnd: undefined }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-card");
-    const shadow = el?.shadowRoot;
-
     await step("Le titre de la carte est affiché", async () => {
-      const title = shadow?.querySelector(".fr-card__title");
+      const title = canvasElement.querySelector(".fr-card__title");
 
       await expect(title).toBeTruthy();
       await expect(title?.textContent?.trim()).toBe(args.title);
     });
 
     await step("La description est affichée selon la prop hasDescription", async () => {
-      const desc = shadow?.querySelector(".fr-card__desc");
+      const desc = canvasElement.querySelector(".fr-card__desc");
 
       if (args.hasDescription) {
         await expect(desc).toBeTruthy();
@@ -218,7 +210,7 @@
     });
 
     await step("L'image est rendue", async () => {
-      const img = shadow?.querySelector(".fr-card__img img") as HTMLImageElement;
+      const img = canvasElement.querySelector(".fr-card__img img") as HTMLImageElement;
 
       await expect(img).toBeTruthy();
       await expect(img?.src).toBeTruthy();
@@ -262,11 +254,8 @@
   name="Horizontale"
   args={{ enlarge: true, horizontal: true, hasTag: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-card");
-    const shadow = el?.shadowRoot;
-
     await step("La carte a la classe horizontale", async () => {
-      const card = shadow?.querySelector("div.fr-card");
+      const card = canvasElement.querySelector("div.fr-card");
       await expect(card?.classList.contains("fr-card--horizontal")).toBe(true);
     });
   }}
@@ -325,82 +314,75 @@
 
 <Story name="Actions liens" args={{ hasLinks: true, enlarge: false }}>
   {#snippet template(args: Args)}
-    <dsfr-card
+    <DsfrCard
       src={args.src}
       alt={args.alt}
       id={args.id}
       title={args.title}
-      has-description={args.hasDescription || undefined}
+      hasDescription={args.hasDescription || undefined}
       description={args.description}
-      has-detail-start={args.hasDetailStart || undefined}
-      detail-start={args.detailStart}
-      has-detail-start-icon={args.hasDetailStartIcon || undefined}
-      detail-start-icon={args.detailStartIcon}
-      has-detail-end={args.hasDetailEnd || undefined}
-      detail-end={args.detailEnd}
-      has-detail-end-icon={args.hasDetailEndIcon || undefined}
-      detail-end-icon={args.detailEndIcon}
-      has-badge={args.hasBadge || undefined}
-      has-tag={args.hasTag || undefined}
+      hasDetailStart={args.hasDetailStart || undefined}
+      detailStart={args.detailStart}
+      hasDetailStartIcon={args.hasDetailStartIcon || undefined}
+      detailStartIcon={args.detailStartIcon}
+      hasDetailEnd={args.hasDetailEnd || undefined}
+      detailEnd={args.detailEnd}
+      hasDetailEndIcon={args.hasDetailEndIcon || undefined}
+      detailEndIcon={args.detailEndIcon}
+      hasBadge={args.hasBadge || undefined}
+      hasTag={args.hasTag || undefined}
       markup={args.markup}
       enlarge={args.enlarge || undefined}
-      action-markup={args.actionMarkup}
-      action-title={args.actionTitle}
+      actionMarkup={args.actionMarkup}
+      actionTitle={args.actionTitle}
       href={args.href}
       blank={args.blank || undefined}
-      no-link={args.noLink || undefined}
+      noLink={args.noLink || undefined}
       disabled={args.disabled || undefined}
       size={args.size}
       horizontal={args.horizontal || undefined}
-      horizontal-proportion={args.horizontalProportion}
-      has-header-badge={args.hasHeaderBadge || undefined}
-      image-ratio={args.imageRatio}
-      has-buttons={args.hasButtons || undefined}
-      has-links={args.hasLinks || undefined}
+      horizontalProportion={args.horizontalProportion}
+      hasHeaderBadge={args.hasHeaderBadge || undefined}
+      imageRatio={args.imageRatio}
+      hasButtons={args.hasButtons || undefined}
+      hasLinks={args.hasLinks || undefined}
       variations={args.variations}
       download={args.download || undefined}
-      has-download-icon={args.hasDownloadIcon || undefined}
-      no-icon={args.noIcon || undefined}
+      hasDownloadIcon={args.hasDownloadIcon || undefined}
+      noIcon={args.noIcon || undefined}
       lang={args.lang}
     >
-      <!-- Badges Group (slot: badgesgroup) -->
-      <dsfr-badges-group
+      <DsfrBadgesGroup
         slot="badgesgroup"
         badges={[{ label: "Libellé badge", accent: "purple-glycine" }]}
         size="sm"
-      ></dsfr-badges-group>
+      />
 
-      <!-- Badges Group (slot: headerbadges) -->
-      <dsfr-badges-group
+      <DsfrBadgesGroup
         slot="headerbadges"
         badges={[{ label: "Libellé badge", accent: "purple-glycine" }]}
         size="sm"
-      ></dsfr-badges-group>
+      />
 
-      <!-- Tags Group (slot: tagsgroup) -->
-      <dsfr-tags-group
+      <DsfrTagsGroup
         slot="tagsgroup"
         tags={[{ id: "tag-1", label: "Libellé du tag" }]}
         size="sm"
-        group-markup="div"
-      ></dsfr-tags-group>
+        groupMarkup="div"
+      />
 
-      <!-- Tags Group (slot: contentend) -->
-      <dsfr-tags-group
+      <DsfrTagsGroup
         slot="contentend"
         tags={[{ id: "tag-1", label: "Libellé du tag" }]}
         size="sm"
-        group-markup="div"
-      ></dsfr-tags-group>
+        groupMarkup="div"
+      />
 
-      <!-- Links (slot: linksgroup) -->
       <div slot="linksgroup">
-        <dsfr-link label="Libellé" href="#" has-icon icon="arrow-right-line" icon-place="right"
-        ></dsfr-link>
-        <dsfr-link label="Libellé" href="#" has-icon icon="arrow-right-line" icon-place="right"
-        ></dsfr-link>
+        <DsfrLink label="Libellé" href="#" hasIcon icon="arrow-right-line" iconPlace="right" />
+        <DsfrLink label="Libellé" href="#" hasIcon icon="arrow-right-line" iconPlace="right" />
       </div>
-    </dsfr-card>
+    </DsfrCard>
   {/snippet}
 </Story>
 
@@ -427,17 +409,14 @@
   name="Désactivée"
   args={{ disabled: true, hasDescription: true, description: "Description (optionnelle)" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-card");
-    const shadow = el?.shadowRoot;
-
     await step("Le lien de la carte est désactivé", async () => {
-      const link = shadow?.querySelector(".fr-card__title a");
+      const link = canvasElement.querySelector(".fr-card__title a");
 
       await expect(link?.getAttribute("aria-disabled")).toBe("true");
     });
 
     await step("La description est affichée", async () => {
-      const desc = shadow?.querySelector(".fr-card__desc");
+      const desc = canvasElement.querySelector(".fr-card__desc");
 
       await expect(desc).toBeTruthy();
       await expect(desc?.textContent?.trim()).toBe(args.description);

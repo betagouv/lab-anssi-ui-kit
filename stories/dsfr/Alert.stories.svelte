@@ -9,7 +9,7 @@
   } from "@gouvfr/dsfr/src/dsfr/component/alert/template/stories/alert-arg-types.js";
 
   import DsfrAlert from "$lib/dsfr/DsfrAlert.svelte";
-  import "$lib/dsfr/DsfrLink.svelte";
+  import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
   const { Story } = defineMeta({
@@ -47,44 +47,24 @@
         },
       },
     },
-    render: template,
     tags: ["Avec slots"],
   });
 
   type Args = ComponentProps<DsfrAlert>;
 </script>
 
-{#snippet template(args: Args)}
-  <dsfr-alert
-    button-close-label={args.buttonCloseLabel}
-    has-title={args.hasTitle}
-    title={args.title}
-    has-description={args.hasDescription}
-    text={args.text}
-    type={args.type}
-    size={args.size}
-    id={args.id}
-    dismissible={args.dismissible || undefined}
-    icon={args.icon}
-    title-tag={args.titleTag}
-  ></dsfr-alert>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const dsfrAlert = canvasElement.querySelector("dsfr-alert");
-    const shadow = dsfrAlert?.shadowRoot;
-
     await step("L'alerte est rendue avec le bon type", async () => {
-      const alert = shadow?.querySelector(".fr-alert");
+      const alert = canvasElement.querySelector(".fr-alert");
 
       await expect(alert).toBeTruthy();
       await expect(alert?.classList.contains(`fr-alert--${args.type ?? "default"}`)).toBe(true);
     });
 
     await step("Le titre est affiché selon les props hasTitle et title", async () => {
-      const title = shadow?.querySelector(".fr-alert__title");
+      const title = canvasElement.querySelector(".fr-alert__title");
 
       if (args.hasTitle !== false && args.hasTitle !== "false" && args.title) {
         await expect(title?.textContent?.trim()).toBe(args.title);
@@ -94,7 +74,7 @@
     });
 
     await step("La description est affichée selon la prop hasDescription", async () => {
-      const description = shadow?.querySelector("p");
+      const description = canvasElement.querySelector(".fr-alert p");
 
       if (args.hasDescription !== false && args.hasDescription !== "false") {
         await expect(description).toBeTruthy();
@@ -170,14 +150,10 @@
 <Story name="Taille SM">
   {#snippet template(_args: Args)}
     <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <dsfr-alert type="success" size="sm" text="Succès : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert type="error" size="sm" text="Erreur : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert type="info" size="sm" text="Information : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert type="warning" size="sm" text="Attention : Description détaillée du message..."
-      ></dsfr-alert>
+      <DsfrAlert type="success" size="sm" text="Succès : Description détaillée du message..." />
+      <DsfrAlert type="error" size="sm" text="Erreur : Description détaillée du message..." />
+      <DsfrAlert type="info" size="sm" text="Information : Description détaillée du message..." />
+      <DsfrAlert type="warning" size="sm" text="Attention : Description détaillée du message..." />
     </div>
   {/snippet}
 </Story>
@@ -185,23 +161,26 @@
 <Story name="Taille MD">
   {#snippet template(_args: Args)}
     <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <dsfr-alert
+      <DsfrAlert
         type="success"
-        has-title={true}
+        hasTitle={true}
         title="Succès : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert type="error" has-title={true} title="Erreur : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert
+      />
+      <DsfrAlert
+        type="error"
+        hasTitle={true}
+        title="Erreur : Description détaillée du message..."
+      />
+      <DsfrAlert
         type="info"
-        has-title={true}
+        hasTitle={true}
         title="Information : Description détaillée du message..."
-      ></dsfr-alert>
-      <dsfr-alert
+      />
+      <DsfrAlert
         type="warning"
-        has-title={true}
+        hasTitle={true}
         title="Attention : Description détaillée du message..."
-      ></dsfr-alert>
+      />
     </div>
   {/snippet}
 </Story>
@@ -227,22 +206,20 @@
     dismissible: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const dsfrAlert = canvasElement.querySelector("dsfr-alert");
-
     await step("L'alerte et le bouton de fermeture sont rendus", async () => {
-      const alert = dsfrAlert?.shadowRoot?.querySelector(".fr-alert");
+      const alert = canvasElement.querySelector(".fr-alert");
       await expect(alert).toBeTruthy();
 
-      const button = dsfrAlert?.shadowRoot?.querySelector("button.fr-btn--close");
+      const button = canvasElement.querySelector("button.fr-btn--close");
       await expect(button).toBeTruthy();
     });
 
     await step("L'alerte disparaît après clic sur le bouton de fermeture", async () => {
-      const button = dsfrAlert?.shadowRoot?.querySelector("button.fr-btn--close") as HTMLElement;
+      const button = canvasElement.querySelector("button.fr-btn--close") as HTMLElement;
 
       await userEvent.click(button);
 
-      const alert = dsfrAlert?.shadowRoot?.querySelector(".fr-alert");
+      const alert = canvasElement.querySelector(".fr-alert");
       await expect(alert).toBeNull();
     });
   }}
@@ -256,11 +233,8 @@
     icon: "lock-fill",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const dsfrAlert = canvasElement.querySelector("dsfr-alert");
-    const shadow = dsfrAlert?.shadowRoot;
-
     await step("L'icône personnalisée est appliquée sur l'alerte", async () => {
-      const alert = shadow?.querySelector(".fr-alert");
+      const alert = canvasElement.querySelector(".fr-alert");
 
       await expect(alert).toBeTruthy();
       await expect(alert?.classList.contains(`fr-icon-${args.icon}`)).toBe(true);
@@ -278,26 +252,26 @@
   }}
 >
   {#snippet template(args: Args)}
-    <dsfr-alert
-      has-title={args.hasTitle}
+    <DsfrAlert
+      hasTitle={args.hasTitle}
       title={args.title}
-      has-description={args.hasDescription}
+      hasDescription={args.hasDescription}
       dismissible={args.dismissible}
     >
       <p slot="description">
         Ceci est une <strong>description personnalisée</strong> de l'alerte utilisant un slot avec
-        un&nbsp;<dsfr-link href="https://cyber.gouv.fr/" blank label="lien"></dsfr-link>.
+        un&nbsp;<DsfrLink href="https://cyber.gouv.fr/" blank label="lien" />.
       </p>
-    </dsfr-alert>
+    </DsfrAlert>
   {/snippet}
 </Story>
 
 <Story name="Avec usage des slots">
   {#snippet template(args: Args)}
-    <dsfr-alert
-      button-close-label={args.buttonCloseLabel}
-      has-title={args.hasTitle}
-      has-description={args.hasDescription}
+    <DsfrAlert
+      buttonCloseLabel={args.buttonCloseLabel}
+      hasTitle={args.hasTitle}
+      hasDescription={args.hasDescription}
       type={args.type}
       size={args.size}
       id={args.id}
@@ -306,6 +280,6 @@
     >
       <h1 slot="title">{args.title}</h1>
       <p slot="description">{args.text}</p>
-    </dsfr-alert>
+    </DsfrAlert>
   {/snippet}
 </Story>

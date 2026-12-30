@@ -63,46 +63,28 @@
         },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<BriqueHero>;
 </script>
 
-{#snippet template(args: Args)}
-  <lab-anssi-brique-hero
-    titre={args.titre}
-    soustitre={args.soustitre}
-    illustration={args.illustration}
-    badge={args.badge || undefined}
-    actiongauche={args.actiongauche}
-    actiondroite={args.actiondroite}
-    partenaires={args.partenaires}
-  ></lab-anssi-brique-hero>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-brique-hero");
     const typedArgs = args as Record<string, unknown>;
     const actionGaucheArgs = typedArgs.actiongauche as { titre: string };
     const actionDroiteArgs = typedArgs.actiondroite as { titre: string };
     const illustrationArgs = typedArgs.illustration as { alt: string };
-    const actions = el?.shadowRoot?.querySelectorAll("a[role='button']");
-
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
+    const actions = canvasElement.querySelectorAll("a[role='button']");
 
     await step("Le titre est affiché", async () => {
-      const h1 = el?.shadowRoot?.querySelector("h1");
+      const h1 = canvasElement.querySelector("h1");
 
       await expect(h1?.textContent).toBe(typedArgs.titre);
     });
 
     await step("Le sous-titre est affiché", async () => {
-      const paragraphs = el?.shadowRoot?.querySelectorAll("p");
+      const paragraphs = canvasElement.querySelectorAll("p");
       const soustitre = Array.from(paragraphs ?? []).find((p) =>
         p.textContent?.includes(typedArgs.soustitre as string),
       );
@@ -111,7 +93,7 @@
     });
 
     await step("Le badge est affiché ou masqué selon la prop", async () => {
-      const badge = el?.shadowRoot?.querySelector(".badge");
+      const badge = canvasElement.querySelector(".badge");
 
       if (typedArgs.badge) {
         await expect(badge?.textContent?.trim()).toBe("Service à impact national");
@@ -129,7 +111,7 @@
     });
 
     await step("L'illustration est affichée avec son texte alternatif", async () => {
-      const illustration = el?.shadowRoot?.querySelector(`img[alt="${illustrationArgs.alt}"]`);
+      const illustration = canvasElement.querySelector(`img[alt="${illustrationArgs.alt}"]`);
 
       await expect(illustration).toBeTruthy();
     });
@@ -138,9 +120,9 @@
 
 <Story name="Avec usage des slots">
   {#snippet template(args: Args)}
-    <lab-anssi-brique-hero
+    <BriqueHero
       illustration={args.illustration}
-      badge={args.badge || undefined}
+      badge={args.badge}
       actiongauche={args.actiongauche}
       actiondroite={args.actiondroite}
       partenaires={args.partenaires}
@@ -150,6 +132,6 @@
         L'outil pour piloter en équipe la sécurité de tous vos <strong>services numériques</strong> et
         les homologuer rapidement
       </p>
-    </lab-anssi-brique-hero>
+    </BriqueHero>
   {/snippet}
 </Story>

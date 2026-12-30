@@ -37,45 +37,30 @@
         },
       },
     },
-    render: template,
   });
 
   type Args = ComponentProps<BandeauTitre>;
 </script>
 
-{#snippet template(args: Args)}
-  <lab-anssi-bandeau-titre
-    titre={args.titre}
-    description={args.description}
-    fil-ariane={JSON.stringify(args.filAriane)}
-    infos-tag={args.infosTag}
-  ></lab-anssi-bandeau-titre>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-bandeau-titre");
     const typedArgs = args as Record<string, unknown>;
     const segments = (typedArgs.filAriane ?? []) as { label: string; href?: string }[];
 
-    await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
-    });
-
     await step("Le titre est affiché", async () => {
-      const h1 = el?.shadowRoot?.querySelector("h1");
+      const h1 = canvasElement.querySelector("h1");
 
       await expect(h1?.textContent).toBe(typedArgs.titre);
     });
 
     await step("La description est affichée", async () => {
-      const description = el?.shadowRoot?.querySelector(".conteneur-corps span");
+      const description = canvasElement.querySelector(".conteneur-corps span");
       await expect(description?.textContent).toContain(typedArgs.description as string);
     });
 
     await step("Le fil d'Ariane contient les segments attendus", async () => {
-      const filAriane = el?.shadowRoot?.querySelector(".fil-ariane");
+      const filAriane = canvasElement.querySelector(".fil-ariane");
       const liens = filAriane?.querySelectorAll("a");
       const spans = filAriane?.querySelectorAll("span");
       const segmentsAvecHref = segments.filter((s) => "href" in s);
@@ -93,9 +78,9 @@
 
 <Story name="Avec usage des slots">
   {#snippet template(args: Args)}
-    <lab-anssi-bandeau-titre fil-ariane={JSON.stringify(args.filAriane)} infos-tag={args.infosTag}>
+    <BandeauTitre filAriane={args.filAriane} infosTag={args.infosTag}>
       <h1 slot="titre">Titre de la page (slot)</h1>
       <p slot="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit (slot).</p>
-    </lab-anssi-bandeau-titre>
+    </BandeauTitre>
   {/snippet}
 </Story>

@@ -98,25 +98,18 @@
         table: { category: "Slots (Etape)" },
       },
     },
-    render: template,
     tags: ["Avec slots"],
   });
 
   type Args = ComponentProps<Marelle>;
 </script>
 
-{#snippet template(args: Args)}
-  <lab-anssi-marelle titre={args.titre} etapesmarelle={args.etapesmarelle} action={args.action}
-  ></lab-anssi-marelle>
-{/snippet}
-
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-marelle");
-
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      const marelle = canvasElement.querySelector(".lab-anssi-marelle");
+      await expect(marelle).toBeTruthy();
     });
   }}
 />
@@ -133,8 +126,8 @@
 
 <Story name="Avec usage du slot titre">
   {#snippet template(args: Args)}
-    <lab-anssi-marelle etapesmarelle={args.etapesmarelle} action={args.action}>
+    <Marelle etapesmarelle={args.etapesmarelle} action={args.action}>
       <h2 slot="marelle-titre">Titre <strong>(slot)</strong></h2>
-    </lab-anssi-marelle>
+    </Marelle>
   {/snippet}
 </Story>
