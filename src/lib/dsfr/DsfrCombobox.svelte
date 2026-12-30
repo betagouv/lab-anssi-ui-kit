@@ -1,55 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      hint: { attribute: "hint", type: "String" },
-      placeholder: { attribute: "placeholder", type: "String" },
-      multiple: { attribute: "multiple", type: "Boolean" },
-      searchable: { attribute: "searchable", type: "Boolean" },
-      selectAllButton: { attribute: "select-all-button", type: "Boolean" },
-      optionGroups: { attribute: "option-groups", type: "Object" },
-      value: { attribute: "value", type: "String", reflect: true },
-      values: { attribute: "values", type: "Object", reflect: true },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      name: { attribute: "name", type: "String", reflect: true },
-      form: { attribute: "form", type: "String", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-combobox", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-
-        connectedCallback() {
-          super.connectedCallback();
-
-          const iconsStyleSheet = getIconsStyleSheet();
-          const shadow = this.shadowRoot;
-
-          if (shadow && !shadow.adoptedStyleSheets.includes(iconsStyleSheet)) {
-            shadow.adoptedStyleSheets = [iconsStyleSheet, ...shadow.adoptedStyleSheets];
-          }
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, getIconsStyleSheet, setThemeable } from "$lib/utilitaires";
+
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
@@ -148,10 +99,7 @@
     labelSize,
     labelWeight,
   }: DsfrComboboxProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
+  let rootElement: HTMLDivElement;
   let validationElement: HTMLInputElement;
   let triggerElement: HTMLButtonElement;
   let panelElement: HTMLDivElement;
@@ -239,7 +187,7 @@
   function handleClickOutside(event: PointerEvent) {
     if (!expanded) return;
     const path = event.composedPath();
-    if (!path.includes(hostElement)) {
+    if (!path.includes(rootElement)) {
       close();
     }
   }
@@ -254,9 +202,6 @@
   function handleRadioChange(optionValue: string) {
     value = optionValue;
     onvaluechanged?.(optionValue);
-    hostElement.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: optionValue, bubbles: true }),
-    );
     close();
   }
 
@@ -267,7 +212,6 @@
       values = [...(values ?? []), optionValue];
     }
     onvalueschanged?.(values);
-    hostElement.dispatchEvent(new CustomEvent("valueschanged", { detail: values, bubbles: true }));
   }
 
   function handleSelectAll() {
@@ -279,7 +223,6 @@
       values = [...existing, ...filteredSet.values().filter((v) => !existing.has(v))];
     }
     onvalueschanged?.(values);
-    hostElement.dispatchEvent(new CustomEvent("valueschanged", { detail: values, bubbles: true }));
   }
 
   export function setCustomValidity(message: string) {
@@ -294,7 +237,7 @@
   });
 
   $effect(() => {
-    formValidation.setup(internals, validationElement, hostElement, () => {
+    formValidation.setup(internals, validationElement, undefined, () => {
       if (multiple) {
         values = [];
       } else {
@@ -339,7 +282,7 @@
   });
 </script>
 
-<div class={["fr-select-group", statusClass, disabledClass]}>
+<div bind:this={rootElement} class={["fr-select-group", statusClass, disabledClass]}>
   <DsfrLabel
     for={id}
     {label}
@@ -516,8 +459,6 @@
   @import "@gouvfr/dsfr/dist/component/input/input.main.css";
   @import "@gouvfr/dsfr/dist/component/radio/radio.main.css";
   @import "@gouvfr/dsfr/dist/component/checkbox/checkbox.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("select-group");
   @include set-dsfr-sizing("fieldset") {
     margin: 0;

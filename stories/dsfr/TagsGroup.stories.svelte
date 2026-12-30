@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -59,20 +59,20 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-tags-group
+  <DsfrTagsGroup
     tags={args.tags}
     type={args.type}
     size={args.size}
     group-markup={args.groupMarkup}
-    has-icon={args.hasIcon || undefined}
-  ></dsfr-tags-group>
+    hasIcon={args.hasIcon || undefined}
+  ></DsfrTagsGroup>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tags-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tags-group");
+    const shadow = el;
     const tagsData = (args as unknown as { tags: unknown[] }).tags ?? [];
 
     await step("Les tags correspondent aux données", async () => {
@@ -82,9 +82,7 @@
     });
 
     await step("Le groupe utilise une liste ul par défaut", async () => {
-      const ul = shadow?.querySelector("ul.fr-tags-group");
-
-      await expect(ul).toBeTruthy();
+      await expect(shadow?.tagName.toLowerCase()).toBe("ul");
     });
   }}
 />
@@ -106,13 +104,10 @@
     tags: getTagsData(),
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tags-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tags-group");
 
     await step("La classe de taille SM est appliquée", async () => {
-      const group = shadow?.querySelector(".fr-tags-group");
-
-      await expect(group?.classList.contains("fr-tags-group--sm")).toBe(true);
+      await expect(el?.classList.contains("fr-tags-group--sm")).toBe(true);
     });
   }}
 />
@@ -124,8 +119,8 @@
     tags: getTagsData(),
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tags-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tags-group");
+    const shadow = el;
     const tagsData = (args as unknown as { tags: unknown[] }).tags ?? [];
 
     await step("Les tags cliquables sont des liens", async () => {
@@ -143,8 +138,8 @@
     tags: pressableTags,
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tags-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tags-group");
+    const shadow = el;
     const tagsData = (args as unknown as { tags: unknown[] }).tags ?? [];
 
     await step("Les tags pressables sont des boutons", async () => {
@@ -153,10 +148,7 @@
       await expect(buttons?.length).toBe(tagsData.length);
     });
 
-    await step("Le clic sur un tag le sélectionne et émet selected", async () => {
-      const handler = fn();
-      el?.addEventListener("selected", handler);
-
+    await step("Le clic sur un tag le sélectionne", async () => {
       const button = shadow?.querySelector("button.fr-tag") as HTMLElement;
 
       await expect(button?.getAttribute("aria-pressed")).toBe("false");
@@ -164,23 +156,14 @@
       await userEvent.click(button);
 
       await expect(button?.getAttribute("aria-pressed")).toBe("true");
-      await expect(handler).toHaveBeenCalledOnce();
-
-      el?.removeEventListener("selected", handler);
     });
 
-    await step("Le clic sur un tag sélectionné le désélectionne et émet unselected", async () => {
-      const handler = fn();
-      el?.addEventListener("unselected", handler);
-
+    await step("Le clic sur un tag sélectionné le désélectionne", async () => {
       const button = shadow?.querySelector("button.fr-tag") as HTMLElement;
 
       await userEvent.click(button);
 
       await expect(button?.getAttribute("aria-pressed")).toBe("false");
-      await expect(handler).toHaveBeenCalledOnce();
-
-      el?.removeEventListener("unselected", handler);
     });
   }}
 />
@@ -192,8 +175,8 @@
     tags: getTagsData(),
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tags-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tags-group");
+    const shadow = el;
 
     await step("Les tags fermables ont la classe dismiss", async () => {
       const buttons = shadow?.querySelectorAll("button.fr-tag");

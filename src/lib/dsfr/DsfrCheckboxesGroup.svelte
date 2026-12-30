@@ -1,39 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      legend: { attribute: "legend", type: "String" },
-      checkboxes: { attribute: "checkboxes", type: "Object" },
-      hint: { attribute: "hint", type: "String" },
-      size: { attribute: "size", type: "String" },
-      inline: { attribute: "inline", type: "Boolean" },
-      name: { attribute: "name", type: "String", reflect: true },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      values: { attribute: "values", type: "Object", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      legendSize: { attribute: "legend-size", type: "String" },
-      legendWeight: { attribute: "legend-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-checkboxes-group", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Size, TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
@@ -107,10 +73,6 @@
     legendWeight,
     onvalueschanged,
   }: DsfrCheckboxesGroupProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
   let validityCheckbox: HTMLInputElement;
 
   // Création de l'état de validation partagé
@@ -131,7 +93,6 @@
    */
   function handleChange() {
     onvalueschanged?.(values!);
-    hostElement?.dispatchEvent(new CustomEvent("valueschanged", { detail: values, bubbles: true }));
   }
 
   /**
@@ -156,7 +117,7 @@
   // Configure la validation avec les références nécessaires
   // Pour un groupe de checkboxes, on utilise le premier input comme référence
   $effect(() => {
-    formValidation.setup(internals, validityCheckbox, hostElement, () => {
+    formValidation.setup(internals, validityCheckbox, undefined, () => {
       values = [];
     });
   });
@@ -274,8 +235,6 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/checkbox/checkbox.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("fieldset");
   @include set-dsfr-sizing("checkbox-group") {
     @include set-themeable-checkbox();

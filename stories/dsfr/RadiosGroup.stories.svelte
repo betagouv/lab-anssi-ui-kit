@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -64,7 +64,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-radios-group
+  <DsfrRadiosGroup
     id={args.id}
     legend={args.legend}
     radios={args.radios}
@@ -77,46 +77,38 @@
     disabled={args.disabled || undefined}
     value={args.value || ""}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-    legend-size={args.legendSize}
-    legend-weight={args.legendWeight}
-  ></dsfr-radios-group>
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+    legendSize={args.legendSize}
+    legendWeight={args.legendWeight}
+  ></DsfrRadiosGroup>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radios-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
     const radiosData = (args as unknown as { radios: { value?: string }[] }).radios ?? [];
 
     await step("La légende est affichée", async () => {
-      const legend = shadow?.querySelector("legend");
+      const legend = el?.querySelector("legend");
 
       await expect(legend?.textContent).toContain(args.legend);
     });
 
     await step("Les boutons radio sont rendus", async () => {
-      const radios = shadow?.querySelectorAll('input[type="radio"]');
+      const radios = el?.querySelectorAll('input[type="radio"]');
 
       await expect(radios?.length).toBe(radiosData.length);
     });
 
-    await step("Un clic sur un radio le sélectionne et émet l'événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const radios = shadow?.querySelectorAll('input[type="radio"]');
+    await step("Un clic sur un radio le sélectionne", async () => {
+      const radios = el?.querySelectorAll('input[type="radio"]');
       const secondRadio = radios?.[1] as HTMLInputElement;
 
       await userEvent.click(secondRadio);
 
       await expect(secondRadio.checked).toBe(true);
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe(radiosData[1]?.value);
-
-      el?.removeEventListener("valuechanged", handler);
     });
   }}
 />
@@ -125,11 +117,10 @@
   name="Texte d'aide de la légende"
   args={{ hint: "Texte de description additionnel" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radios-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
 
     await step("Le texte d'aide de la légende est affiché", async () => {
-      const hint = shadow?.querySelector("legend .fr-hint-text");
+      const hint = el?.querySelector("legend .fr-hint-text");
 
       await expect(hint?.textContent?.trim()).toBe(args.hint);
     });
@@ -140,12 +131,11 @@
   name="Texte d'aide des radios"
   args={{ radios: getRadiosGroupData(3, true) }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radios-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
     const radiosData = (args as unknown as { radios: { hint?: string }[] }).radios ?? [];
 
     await step("Chaque radio affiche son texte d'aide", async () => {
-      const hints = shadow?.querySelectorAll(".fr-radio-group .fr-hint-text");
+      const hints = el?.querySelectorAll(".fr-radio-group .fr-hint-text");
 
       await expect(hints?.length).toBe(radiosData.length);
 
@@ -160,13 +150,10 @@
   name="Désactivé"
   args={{ disabled: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radios-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
 
     await step("Le fieldset est désactivé", async () => {
-      const fieldset = shadow?.querySelector("fieldset") as HTMLFieldSetElement;
-
-      await expect(fieldset?.disabled).toBe(true);
+      await expect((el as HTMLFieldSetElement)?.disabled).toBe(true);
     });
   }}
 />
@@ -177,21 +164,18 @@
   name="Erreur"
   args={{ status: "error" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radios-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
     const { status, errorMessage: errorText } = args as unknown as {
       status: string;
       errorMessage: string;
     };
 
     await step("Le fieldset a le statut correspondant", async () => {
-      const fieldset = shadow?.querySelector("fieldset.fr-fieldset");
-
-      await expect(fieldset?.classList.contains(`fr-fieldset--${status}`)).toBe(true);
+      await expect(el?.classList.contains(`fr-fieldset--${status}`)).toBe(true);
     });
 
     await step("Le message d'erreur est affiché", async () => {
-      const message = shadow?.querySelector(".fr-message--error");
+      const message = el?.querySelector(".fr-message--error");
 
       await expect(message?.textContent?.trim()).toBe(errorText);
     });

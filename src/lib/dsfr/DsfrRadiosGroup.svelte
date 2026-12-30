@@ -1,39 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String", reflect: true },
-      legend: { attribute: "legend", type: "String" },
-      radios: { attribute: "radios", type: "Object" },
-      hint: { attribute: "hint", type: "String" },
-      size: { attribute: "size", type: "String" },
-      inline: { attribute: "inline", type: "Boolean" },
-      name: { attribute: "name", type: "String", reflect: true },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      value: { attribute: "value", type: "String", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      legendSize: { attribute: "legend-size", type: "String" },
-      legendWeight: { attribute: "legend-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-radios-group", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Size, TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
@@ -112,10 +78,6 @@
     legendWeight,
     onvaluechanged,
   }: DsfrRadiosGroupProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
   let firstRadioElement: HTMLInputElement;
 
   // Création de l'état de validation partagé
@@ -136,7 +98,6 @@
    */
   function handleChange() {
     onvaluechanged?.(value!);
-    hostElement?.dispatchEvent(new CustomEvent("valuechanged", { detail: value, bubbles: true }));
   }
 
   /**
@@ -162,7 +123,7 @@
   // Pour un groupe de radios, on utilise le premier input radio comme référence
   // car c'est lui qui porte l'état de validité (required)
   $effect(() => {
-    formValidation.setup(internals, firstRadioElement, hostElement, () => {
+    formValidation.setup(internals, firstRadioElement, undefined, () => {
       value = "";
     });
   });
@@ -261,7 +222,5 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/radio/radio.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("fieldset");
 </style>

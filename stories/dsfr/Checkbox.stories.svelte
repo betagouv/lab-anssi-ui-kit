@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -57,7 +57,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-checkbox
+  <DsfrCheckbox
     id={args.id}
     label={args.label}
     name={args.name}
@@ -67,36 +67,35 @@
     checked={args.checked || undefined}
     value={args.value}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
     form={args.form}
     required={args.required || undefined}
     indeterminate={args.indeterminate || undefined}
-  ></dsfr-checkbox>
+  ></DsfrCheckbox>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-checkbox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-checkbox-group");
 
     await step("Le label est affiché avec le bon texte", async () => {
-      const label = shadow?.querySelector("label.fr-label");
+      const label = el?.querySelector("label.fr-label");
 
       await expect(label).toBeTruthy();
       await expect(label?.textContent?.trim()).toContain(args.label);
     });
 
     await step("L'état initial de la checkbox correspond à la prop", async () => {
-      const input = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
+      const input = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
 
       await expect(input).toBeTruthy();
       await expect(input.checked).toBe(args.checked ?? false);
     });
 
     await step("Cliquer sur la checkbox bascule l'état", async () => {
-      const input = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
+      const input = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
       const checkedBefore = input.checked;
 
       await userEvent.click(input);
@@ -105,24 +104,19 @@
     });
 
     await step("Cliquer à nouveau rétablit l'état initial", async () => {
-      const input = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
+      const input = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
 
       await userEvent.click(input);
 
       await expect(input.checked).toBe(args.checked ?? false);
     });
 
-    await step("L'événement valuechanged est émis avec la bonne valeur", async () => {
-      const input = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
+    await step("Un clic supplémentaire coche la checkbox", async () => {
+      const input = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
 
       await userEvent.click(input);
 
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls[0][0].detail).toBe(true);
-
-      el?.removeEventListener("valuechanged", handler);
+      await expect(input.checked).toBe(true);
     });
   }}
 />

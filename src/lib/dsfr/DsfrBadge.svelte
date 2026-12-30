@@ -1,8 +1,10 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { Accent, BadgeSize, BadgeType, Status } from "$lib/types";
   import { setIconClass } from "$lib/utilitaires";
 
   export interface DsfrBadgeProps {
+    children?: Snippet;
     label?: string;
     accent?: Accent;
     ellipsis?: boolean;
@@ -15,6 +17,7 @@
   }
 
   let {
+    children,
     accent,
     ellipsis = false,
     hasIcon = false,
@@ -40,9 +43,11 @@
 </script>
 
 {#snippet labelBadge()}
-  <slot>
+  {#if children}
+    {@render children()}
+  {:else}
     {label}
-  </slot>
+  {/if}
 {/snippet}
 
 <p class={["fr-badge", `fr-badge--${size}`, accentClass, iconClass, statusClass]}>

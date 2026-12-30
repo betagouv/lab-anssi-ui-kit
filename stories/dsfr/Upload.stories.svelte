@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn } from "storybook/test";
+  import { expect } from "storybook/test";
   import { type ComponentProps } from "svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -9,7 +9,7 @@
     uploadArgs,
   } from "@gouvfr/dsfr/src/dsfr/component/upload/template/stories/upload-arg-types.js";
 
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrUpload from "$lib/dsfr/DsfrUpload.svelte";
 
   const { Story } = defineMeta({
@@ -90,7 +90,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-upload
+  <DsfrUpload
     id={args.id}
     label={args.label}
     hint={args.hint}
@@ -100,43 +100,39 @@
     disabled={args.disabled || undefined}
     required={args.required || undefined}
     status={args.status}
-    error-message={args.status === "error" ? args.errorMessage : undefined}
-    valid-message={args.status === "valid" ? args.validMessage : undefined}
-    info-message={args.status === "info" ? args.infoMessage : undefined}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-upload>
+    errorMessage={args.status === "error" ? args.errorMessage : undefined}
+    validMessage={args.status === "valid" ? args.validMessage : undefined}
+    infoMessage={args.status === "info" ? args.infoMessage : undefined}
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  ></DsfrUpload>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-upload");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-upload-group");
 
     await step("Le champ d'upload est de type file", async () => {
-      const input = shadow?.querySelector("input");
+      const input = el?.querySelector("input");
 
       await expect(input?.type).toBe("file");
     });
 
     await step("Le label est affiché", async () => {
-      const label = shadow?.querySelector(".fr-label");
+      const label = el?.querySelector(".fr-label");
 
       await expect(label).toBeTruthy();
     });
 
     await step("Le hint est affiché", async () => {
-      const hint = shadow?.querySelector(".fr-hint-text");
+      const hint = el?.querySelector(".fr-hint-text");
 
       await expect(hint).toBeTruthy();
     });
 
-    await step("Émet l'événement valuechanged lors de la sélection d'un fichier", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const input = shadow?.querySelector("input") as HTMLInputElement;
+    await step("La sélection d'un fichier met à jour l'input", async () => {
+      const input = el?.querySelector("input") as HTMLInputElement;
       const file = new File(["contenu"], "test.pdf", { type: "application/pdf" });
       const dataTransfer = new DataTransfer();
       dataTransfer.items.add(file);
@@ -144,10 +140,8 @@
       input.files = dataTransfer.files;
       input.dispatchEvent(new Event("change", { bubbles: true }));
 
-      await expect(handler).toHaveBeenCalled();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBeInstanceOf(FileList);
-
-      el?.removeEventListener("valuechanged", handler);
+      await expect(input.files).toBeInstanceOf(FileList);
+      await expect(input.files?.length).toBe(1);
     });
   }}
 />
@@ -156,11 +150,10 @@
   name="Multiple"
   args={{ multiple: true, label: "Ajouter des fichiers" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-upload");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-upload-group");
 
     await step("Le champ accepte plusieurs fichiers", async () => {
-      const input = shadow?.querySelector("input");
+      const input = el?.querySelector("input");
 
       await expect(input?.multiple).toBe(true);
     });
@@ -171,19 +164,16 @@
   name="Désactivé"
   args={{ disabled: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-upload");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-upload-group");
 
     await step("Le champ est désactivé", async () => {
-      const input = shadow?.querySelector("input");
+      const input = el?.querySelector("input");
 
       await expect(input?.disabled).toBe(true);
     });
 
     await step("Le groupe a la classe disabled", async () => {
-      const group = shadow?.querySelector(".fr-upload-group");
-
-      await expect(group?.classList.contains("fr-upload-group--disabled")).toBe(true);
+      await expect(el?.classList.contains("fr-upload-group--disabled")).toBe(true);
     });
   }}
 />
@@ -192,17 +182,14 @@
   name="Erreur"
   args={{ status: "error" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-upload");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-upload-group");
 
     await step("Le groupe a la classe de statut correspondante", async () => {
-      const group = shadow?.querySelector(".fr-upload-group");
-
-      await expect(group?.classList.contains("fr-upload-group--error")).toBe(true);
+      await expect(el?.classList.contains("fr-upload-group--error")).toBe(true);
     });
 
     await step("Le champ a un aria-describedby pour le message d'erreur", async () => {
-      const input = shadow?.querySelector("input");
+      const input = el?.querySelector("input");
 
       await expect(input?.getAttribute("aria-describedby")).toBeTruthy();
     });
@@ -213,13 +200,10 @@
   name="Succès"
   args={{ status: "valid" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-upload");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-upload-group");
 
     await step("Le groupe a la classe de statut correspondante", async () => {
-      const group = shadow?.querySelector(".fr-upload-group");
-
-      await expect(group?.classList.contains("fr-upload-group--valid")).toBe(true);
+      await expect(el?.classList.contains("fr-upload-group--valid")).toBe(true);
     });
   }}
 />
@@ -231,16 +215,16 @@
         e.preventDefault();
       }}
     >
-      <dsfr-upload
+      <DsfrUpload
         id="upload-form-validation"
         label="Ajouter un justificatif"
         hint="Taille maximale : 500 Mo. Formats supportés : jpg, png, pdf."
         name="justificatif"
         required
-      ></dsfr-upload>
+      ></DsfrUpload>
 
       <div style="margin-top: 1rem;">
-        <dsfr-button label="Soumettre" type="submit"></dsfr-button>
+        <DsfrButton label="Soumettre" type="submit" />
       </div>
     </form>
   {/snippet}

@@ -1,23 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      options: { attribute: "options", type: "Array" },
-      hint: { attribute: "hint", type: "String" },
-      placeholder: { attribute: "placeholder", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      values: { attribute: "values", type: "Array" },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-multi-select"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import {
     clickOutside,
     pressEscape,
@@ -85,13 +66,7 @@
   function handleChange() {
     // REVIEW deprecate this event in favor of valueschanged
     onvaluechanged?.(currentValues);
-    $host()?.dispatchEvent(
-      new CustomEvent<string[]>("valuechanged", { detail: currentValues, bubbles: true }),
-    );
     onvalueschanged?.(currentValues);
-    $host()?.dispatchEvent(
-      new CustomEvent<string[]>("valueschanged", { detail: currentValues, bubbles: true }),
-    );
   }
 
   let summary = $state<HTMLElement | undefined>(undefined);

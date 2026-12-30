@@ -10,6 +10,7 @@ import {
   varEnv,
   viteScssPreprocessorOptions,
 } from "./outils/index.ts";
+import { dynamicCompileOptions } from "./outils/svelte-dynamic-compile-options.ts";
 
 // On charge manuellement les valeurs d'environnement de la production, car pour une raison qu'on ignore
 // c'est la seule façon de charger Storybook avec nos valeurs
@@ -24,7 +25,7 @@ export default defineConfig({
       $lib: path.resolve(import.meta.dirname, "src/lib"),
     },
   },
-  plugins: [svelte()],
+  plugins: [svelte({ dynamicCompileOptions })],
   css: {
     postcss: {
       plugins: [replaceIconPaths({ assetsPath })],

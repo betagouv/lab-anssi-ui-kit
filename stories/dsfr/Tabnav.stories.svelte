@@ -1,10 +1,10 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn } from "storybook/test";
+  import { expect, waitFor } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import DsfrTabnav from "$lib/dsfr/DsfrTabnav.svelte";
-  import "$lib/dsfr/DsfrBadge.svelte";
+  import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
   const defaultLinks = [
@@ -98,36 +98,33 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-tabnav
+  <DsfrTabnav
     links={args.links}
-    aria-label={args.ariaLabel}
+    ariaLabel={args.ariaLabel}
     centered={args.centered || undefined}
-    router-mode={args.routerMode || undefined}
-    active-index={args.activeIndex}
-  ></dsfr-tabnav>
+    routerMode={args.routerMode || undefined}
+    activeIndex={args.activeIndex}
+  ></DsfrTabnav>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
     const { ariaLabel } = args as unknown as { ariaLabel: string };
 
     await step("La navigation a le bon aria-label", async () => {
-      const nav = shadow?.querySelector("nav.fr-tabnav");
-
-      await expect(nav?.getAttribute("aria-label")).toBe(ariaLabel);
+      await expect(el?.getAttribute("aria-label")).toBe(ariaLabel);
     });
 
     await step("Les liens correspondent aux données", async () => {
-      const links = shadow?.querySelectorAll(".fr-tabnav__link");
+      const links = el?.querySelectorAll(".fr-tabnav__link");
 
       await expect(links?.length).toBe(args.links.length);
     });
 
     await step("Le lien actif correspond au premier lien", async () => {
-      const activeLink = shadow?.querySelector(".fr-tabnav__link[aria-current='page']");
+      const activeLink = el?.querySelector(".fr-tabnav__link[aria-current='page']");
 
       await expect(activeLink?.textContent?.trim()).toBe(args.links[0].label);
     });
@@ -145,12 +142,11 @@
     ],
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
     const activeIndex = args.links.findIndex((l) => l.current);
 
     await step("Le lien actif correspond au lien marqué current", async () => {
-      const activeLink = shadow?.querySelector(".fr-tabnav__link[aria-current='page']");
+      const activeLink = el?.querySelector(".fr-tabnav__link[aria-current='page']");
 
       await expect(activeLink?.textContent?.trim()).toBe(args.links[activeIndex].label);
     });
@@ -163,13 +159,10 @@
     centered: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
 
     await step("La classe de centrage est appliquée", async () => {
-      const nav = shadow?.querySelector("nav.fr-tabnav");
-
-      await expect(nav?.classList.contains("fr-tabnav--centered")).toBe(true);
+      await expect(el?.classList.contains("fr-tabnav--centered")).toBe(true);
     });
   }}
 />
@@ -187,11 +180,10 @@
     ],
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
 
     await step("Tous les liens sont affichés", async () => {
-      const links = shadow?.querySelectorAll(".fr-tabnav__link");
+      const links = el?.querySelectorAll(".fr-tabnav__link");
 
       await expect(links?.length).toBe(args.links.length);
     });
@@ -202,12 +194,11 @@
   name="Contrôle externe"
   args={{ activeIndex: 2 }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
     const activeIdx = (args as unknown as { activeIndex: number }).activeIndex;
 
     await step("Le lien actif correspond à l'index externe", async () => {
-      const activeLink = shadow?.querySelector(".fr-tabnav__link[aria-current='page']");
+      const activeLink = el?.querySelector(".fr-tabnav__link[aria-current='page']");
 
       await expect(activeLink?.textContent?.trim()).toBe(args.links[activeIdx].label);
     });
@@ -218,40 +209,31 @@
   name="Mode routeur"
   args={{ routerMode: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabnav");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-tabnav");
 
-    await step("Le clic sur un lien inactif émet l'événement linkclicked", async () => {
-      const handler = fn();
-      el?.addEventListener("linkclicked", handler);
-
-      const inactiveLink = shadow?.querySelector(
+    await step("Le clic sur un lien inactif change le lien actif", async () => {
+      const inactiveLink = el?.querySelector(
         ".fr-tabnav__link:not([aria-current='page'])",
       ) as HTMLElement;
+      const inactiveLinkLabel = inactiveLink?.textContent?.trim();
       inactiveLink?.click();
 
-      await expect(handler).toHaveBeenCalledOnce();
-
-      const detail = handler.mock.calls.at(-1)?.[0].detail;
-
-      await expect(detail).toHaveProperty("index");
-      await expect(detail).toHaveProperty("link");
-      await expect(detail.link.label).toBe(inactiveLink?.textContent?.trim());
-
-      el?.removeEventListener("linkclicked", handler);
+      await waitFor(() => {
+        const newActiveLink = el?.querySelector(".fr-tabnav__link[aria-current='page']");
+        expect(newActiveLink?.textContent?.trim()).toBe(inactiveLinkLabel);
+      });
     });
   }}
 >
   {#snippet template(args: Args)}
-    <dsfr-tabnav
+    <DsfrTabnav
       links={args.links}
-      aria-label={args.ariaLabel}
-      router-mode
-      onlinkclicked={(e) => {
-        args.links.forEach((l) => (l.current = false));
-        args.links[e.detail.index].current = true;
+      ariaLabel={args.ariaLabel}
+      routerMode
+      onlinkclicked={({ index }) => {
+        args.links = args.links.map((l, i) => ({ ...l, current: i === index }));
       }}
-    ></dsfr-tabnav>
+    ></DsfrTabnav>
 
     <p style="margin-top: 1rem; font-style: italic; color: var(--text-mention-grey);">
       Navigation simulée — aucun rechargement de page. Page active : <strong>
@@ -263,25 +245,25 @@
 
 <Story name="Avec Slots">
   {#snippet template(args: Args)}
-    <dsfr-tabnav
+    <DsfrTabnav
       links={args.links}
-      aria-label={args.ariaLabel}
-      router-mode
-      onlinkclicked={(e) => {
+      ariaLabel={args.ariaLabel}
+      routerMode
+      onlinkclicked={({ index }) => {
         args.links.forEach((l) => (l.current = false));
-        args.links[e.detail.index].current = true;
+        args.links[index].current = true;
       }}
     >
       <span slot="link-2" class="custom-link">
         Design
-        <dsfr-badge label="3" type="status" status="error" size="sm"></dsfr-badge>
+        <DsfrBadge label="3" type="status" status="error" size="sm" />
       </span>
 
       <span slot="link-3" class="custom-link">
         Code
-        <dsfr-badge label="Nouveau" type="accent" accent="green-archipel" size="sm"></dsfr-badge>
+        <DsfrBadge label="Nouveau" type="accent" accent="green-archipel" size="sm" />
       </span>
-    </dsfr-tabnav>
+    </DsfrTabnav>
 
     <style>
       .custom-link {

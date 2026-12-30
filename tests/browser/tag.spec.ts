@@ -2,6 +2,7 @@ import { mount, tick, unmount } from "svelte";
 import { expect, test, vi } from "vitest";
 import DsfrTag from "$lib/dsfr/DsfrTag.svelte";
 import TagSelectionnable from "./TagSelectionnable.svelte";
+import "../../src/webcomponents/DsfrTag.webc.svelte";
 
 test("transmet les événements au lien du tag Svelte", async () => {
   const cible = document.createElement("div");

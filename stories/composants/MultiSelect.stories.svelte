@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { type ComponentProps } from "svelte";
 
@@ -58,7 +58,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-multi-select
+  <MultiSelect
     id={args.id}
     label={args.label}
     options={args.options}
@@ -67,36 +67,36 @@
     disabled={args.disabled || undefined}
     values={args.values}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-  ></lab-anssi-multi-select>
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+  ></MultiSelect>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-multi-select");
+    const el = canvasElement.querySelector(".fr-select-group");
     const opts = args.options ?? [];
     const vals = args.values ?? [];
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Le label est affiché", async () => {
-      const label = el?.shadowRoot?.querySelector(".fr-select-group > .fr-label");
+      const label = el?.querySelector(".fr-select-group > .fr-label");
 
       await expect(label?.textContent).toContain(args.label);
     });
 
     await step("Le hint est affiché", async () => {
-      const hint = el?.shadowRoot?.querySelector(".fr-hint-text");
+      const hint = el?.querySelector(".fr-hint-text");
 
       await expect(hint?.textContent?.trim()).toBe(args.hint);
     });
 
     await step("Le résumé indique la sélection", async () => {
-      const summary = el?.shadowRoot?.querySelector("summary");
+      const summary = el?.querySelector("summary");
 
       await expect(summary?.textContent?.trim()).toContain(
         vals.length === 1 ? "1 option sélectionnée" : `${vals.length} options sélectionnées`,
@@ -104,26 +104,25 @@
     });
 
     await step("Le résumé est nommé par le libellé et par son propre texte", async () => {
-      const summary = el?.shadowRoot?.querySelector("summary");
+      const summary = el?.querySelector("summary");
 
       await expect(summary?.getAttribute("aria-labelledby")).toBe(
         `${args.id}-label ${args.id}-summary`,
       );
-      await expect(el?.shadowRoot?.getElementById(`${args.id}-label`)?.textContent).toContain(
+      await expect(el?.querySelector(`#${CSS.escape(`${args.id}-label`)}`)?.textContent).toContain(
         args.label,
       );
     });
 
     await step("Les cases à cocher sont regroupées sous le libellé", async () => {
-      const groupe = el?.shadowRoot?.querySelector(".fr-select__dropdown");
+      const groupe = el?.querySelector(".fr-select__dropdown");
 
       await expect(groupe?.getAttribute("role")).toBe("group");
       await expect(groupe?.getAttribute("aria-labelledby")).toBe(`${args.id}-label`);
     });
 
     await step("L'option pré-sélectionnée est cochée", async () => {
-      const checkboxes =
-        el?.shadowRoot?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+      const checkboxes = el?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
 
       for (let i = 0; i < opts.length; i++) {
         if (vals.includes(opts[i].value)) {
@@ -135,34 +134,28 @@
     });
 
     await step("Le dropdown s'ouvre au clic sur le résumé", async () => {
-      const details = el?.shadowRoot?.querySelector("details");
-      const summary = el?.shadowRoot?.querySelector("summary");
+      const details = el?.querySelector("details");
+      const summary = el?.querySelector("summary");
 
       await userEvent.click(summary!);
 
       await expect(details?.open).toBe(true);
     });
 
-    await step("Le clic sur une checkbox émet l'événement valueschanged", async () => {
-      const summary = el?.shadowRoot?.querySelector("summary");
+    await step("Le clic sur une checkbox la coche", async () => {
+      const summary = el?.querySelector("summary");
 
       await userEvent.click(summary!);
 
-      const spy = fn();
-      el?.addEventListener("valueschanged", spy);
-
-      const checkboxes =
-        el?.shadowRoot?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+      const checkboxes = el?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
 
       await userEvent.click(checkboxes![0]);
 
-      await expect(spy).toHaveBeenCalledOnce();
-
-      el?.removeEventListener("valueschanged", spy);
+      await expect(checkboxes![0].checked).toBe(true);
     });
 
     await step("Le dropdown se ferme à l'appui sur Échap", async () => {
-      const details = el?.shadowRoot?.querySelector("details");
+      const details = el?.querySelector("details");
 
       await userEvent.keyboard("{Escape}");
 
@@ -178,15 +171,14 @@
   tags={["!autodocs"]}
   args={{ status: "error", errorMessage: "Message d'erreur" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-multi-select");
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Le résumé et les cases sont décrits par le message du composant", async () => {
       const idMessages = `${args.id}-messages`;
-      const summary = el?.shadowRoot?.querySelector("summary");
-      const checkboxes =
-        el?.shadowRoot?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+      const summary = el?.querySelector("summary");
+      const checkboxes = el?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
 
-      await expect(el?.shadowRoot?.getElementById(idMessages)).toBeTruthy();
+      await expect(el?.querySelector(`#${CSS.escape(idMessages)}`)).toBeTruthy();
       await expect(summary?.getAttribute("aria-describedby")).toBe(idMessages);
       for (const checkbox of checkboxes ?? []) {
         await expect(checkbox.getAttribute("aria-describedby")).toBe(idMessages);
@@ -200,11 +192,11 @@
   tags={["!autodocs"]}
   args={{ label: "", hint: "" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-multi-select");
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Aucune référence vers un libellé vide", async () => {
-      const summary = el?.shadowRoot?.querySelector("summary");
-      const groupe = el?.shadowRoot?.querySelector(".fr-select__dropdown");
+      const summary = el?.querySelector("summary");
+      const groupe = el?.querySelector(".fr-select__dropdown");
 
       await expect(summary?.hasAttribute("aria-labelledby")).toBe(false);
       await expect(groupe?.hasAttribute("aria-labelledby")).toBe(false);

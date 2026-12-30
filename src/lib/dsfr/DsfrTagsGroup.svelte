@@ -1,27 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      tags: { attribute: "tags", type: "Array" },
-      type: { attribute: "type", type: "String" },
-      size: { attribute: "size", type: "String" },
-      groupMarkup: { attribute: "group-markup", type: "String" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-tags-group", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { BadgeSize, TagType } from "$lib/types";
   import type { DsfrTagProps } from "./DsfrTag.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
-
   type TagMarkup = "a" | "button" | "p";
   type Tag = Omit<DsfrTagProps, "onselected" | "onunselected">;
   type GroupMarkup = "div" | "ul";
@@ -75,10 +54,8 @@
     button.ariaPressed = (!isPressed).toString();
     if (isPressed) {
       onunselected?.(button.id);
-      $host()?.dispatchEvent(new CustomEvent("unselected", { detail: button.id, bubbles: true }));
     } else {
       onselected?.(button.id);
-      $host()?.dispatchEvent(new CustomEvent("selected", { detail: button.id, bubbles: true }));
     }
   };
 </script>
@@ -133,7 +110,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/tag/tag.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("tags-group");
 </style>

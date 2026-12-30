@@ -1,31 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      title: { attribute: "title", type: "String" },
-      icon: { attribute: "icon", type: "String" },
-      size: { attribute: "size", type: "String" },
-      top: { attribute: "top", type: "Boolean" },
-      concealingBackdrop: { attribute: "concealing-backdrop", type: "Boolean" },
-      opened: { attribute: "opened", type: "Boolean" },
-      footer: { attribute: "has-footer", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-modal", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Size } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
   import { trapFocus } from "$lib/directives/actions.svelte";
-
-  setThemeable($host());
-
   type Markup = "div" | "dialog";
   type ModalSize = Extract<Size, "sm" | "md" | "lg">;
 
@@ -113,7 +89,6 @@
       });
 
       onopen?.();
-      $host()?.dispatchEvent(new CustomEvent("open", { bubbles: true }));
     } else if (!opened && previousOpened) {
       hasScrollDivider = false;
       document.body.style.overflow = "";
@@ -124,7 +99,6 @@
       previouslyFocused = null;
 
       onclose?.();
-      $host()?.dispatchEvent(new CustomEvent("close", { bubbles: true }));
     }
 
     previousOpened = opened;
@@ -206,7 +180,7 @@
             {/if}
             <slot></slot>
           </div>
-          {#if footer && $$slots.footer}
+          {#if footer}
             <div class="fr-modal__footer">
               <slot name="footer"></slot>
             </div>
@@ -232,8 +206,6 @@
   @include _core-scheme();
   @import "@gouvfr/dsfr/dist/component/modal/modal.main.css";
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("modal") {
     :global(::slotted([slot="footer"]:where(dsfr-buttons-group, .fr-btns-group))) {
       margin-bottom: -1rem;

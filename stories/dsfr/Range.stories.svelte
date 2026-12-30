@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn } from "storybook/test";
+  import { expect } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -74,10 +74,10 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-range
+  <DsfrRange
     id={args.id}
     label={args.label}
-    hide-label={args.hideLabel || undefined}
+    hideLabel={args.hideLabel || undefined}
     name={args.name}
     hint={args.hint}
     size={args.size}
@@ -88,25 +88,25 @@
     prefix={args.prefix}
     suffix={args.suffix}
     disabled={args.disabled || undefined}
-    is-double={args.isDouble || undefined}
+    isDouble={args.isDouble || undefined}
     value2={args.value2}
-    min-value-label={args.minValueLabel}
-    max-value-label={args.maxValueLabel}
-    is-step={args.isStep || undefined}
+    minValueLabel={args.minValueLabel}
+    maxValueLabel={args.maxValueLabel}
+    isStep={args.isStep || undefined}
     indicators={args.indicators ?? true}
     status={args.status}
-    error-message={args.errorMessage}
-    hide-output-label={args.hideOutputLabel || undefined}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-range>
+    errorMessage={args.errorMessage}
+    hideOutputLabel={args.hideOutputLabel || undefined}
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  ></DsfrRange>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-range");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-range-group");
+    const shadow = el;
 
     await step("Le label est affiché", async () => {
       const label = shadow?.querySelector("label.fr-label");
@@ -128,10 +128,7 @@
       await expect(output?.textContent?.trim()).toBe(String(args.value));
     });
 
-    await step("Le changement de valeur émet l'événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
+    await step("Le changement de valeur met à jour l'affichage", async () => {
       const input = shadow?.querySelector('input[type="range"]') as HTMLInputElement;
       const newValue = 75;
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
@@ -139,10 +136,7 @@
       setter?.call(input, newValue);
       input.dispatchEvent(new Event("input", { bubbles: true }));
 
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe(newValue);
-
-      el?.removeEventListener("valuechanged", handler);
+      await expect(Number(input.value)).toBe(newValue);
     });
   }}
 />
