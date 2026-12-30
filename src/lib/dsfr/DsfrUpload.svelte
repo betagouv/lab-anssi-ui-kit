@@ -1,38 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hint: { attribute: "hint", type: "String" },
-      name: { attribute: "name", type: "String", reflect: true },
-      accept: { attribute: "accept", type: "String" },
-      multiple: { attribute: "multiple", type: "Boolean" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-upload", (CustomElementClass) => {
-      return class extends CustomElementClass {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
@@ -96,10 +63,6 @@
     labelSize,
     labelWeight,
   }: DsfrUploadProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
   let formControlElement: HTMLInputElement;
 
   const formValidation = createFormValidation();
@@ -166,7 +129,6 @@
     }
 
     onvaluechanged?.(files);
-    hostElement?.dispatchEvent(new CustomEvent("valuechanged", { detail: files, bubbles: true }));
   }
 
   /**
@@ -181,7 +143,7 @@
 
   // Configure la validation avec les références nécessaires
   $effect(() => {
-    formValidation.setup(internals, formControlElement, hostElement, () => {
+    formValidation.setup(internals, formControlElement, undefined, () => {
       if (formControlElement) {
         formControlElement.value = "";
       }
@@ -263,7 +225,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/upload/upload.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("upload-group");
 </style>

@@ -1,33 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      label: { attribute: "label", type: "String" },
-      type: { attribute: "type", type: "String" },
-      size: { attribute: "size", type: "String" },
-      href: { attribute: "href", type: "String" },
-      blank: { attribute: "blank", type: "Boolean" },
-      title: { attribute: "title", type: "String" },
-      pressed: { attribute: "pressed", type: "Boolean" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      accent: { attribute: "accent", type: "String" },
-      id: { attribute: "id", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-tag", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Accent, BadgeSize, TagType } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-  setThemeable($host());
-
+  import { setIconClass } from "$lib/utilitaires";
   type Markup = "a" | "button" | "p" | undefined;
   export interface DsfrTagProps {
     /** Libellé du tag */
@@ -111,10 +84,8 @@
     button.ariaPressed = pressed.toString();
     if (isPressed) {
       onunselected?.(button.id);
-      $host()?.dispatchEvent(new CustomEvent("unselected", { detail: button.id, bubbles: true }));
     } else {
       onselected?.(button.id);
-      $host()?.dispatchEvent(new CustomEvent("selected", { detail: button.id, bubbles: true }));
     }
     onclick?.(event);
   };
@@ -158,7 +129,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/icon/module";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/tag/tag.main.css";
-
-  @include set-shadow-host("inline-flex");
   @include set-dsfr-sizing("tag");
 </style>

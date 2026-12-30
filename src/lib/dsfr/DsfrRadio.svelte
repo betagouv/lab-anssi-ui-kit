@@ -1,38 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      name: { attribute: "name", type: "String" },
-      label: { attribute: "label", type: "String" },
-      value: { attribute: "value", type: "String", reflect: true },
-      size: { attribute: "size", type: "String" },
-      hint: { attribute: "hint", type: "String" },
-      rich: { attribute: "rich", type: "Boolean" },
-      hasPictogram: { attribute: "has-pictogram", type: "Boolean" },
-      pictogramName: { attribute: "pictogram-name", type: "String" },
-      pictogramAccent: { attribute: "pictogram-accent", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      form: { attribute: "form", type: "String" },
-      required: { attribute: "required", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-radio", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Accent, Size } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-  setThemeable($host());
-
   type RadioSize = Extract<Size, "sm" | "md">;
   export interface DsfrRadioProps {
     /** Attribut id du radio */
@@ -95,9 +62,6 @@
   function handleChange(event: Event) {
     const target = event.target as HTMLInputElement;
     onvaluechanged?.(target.value);
-    $host()?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.value, bubbles: true }),
-    );
   }
 </script>
 
@@ -125,7 +89,5 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/radio/radio.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("radio-group");
 </style>

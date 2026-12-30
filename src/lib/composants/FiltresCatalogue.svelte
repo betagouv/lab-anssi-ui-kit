@@ -1,20 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      elements: { attribute: "elements", type: "Array" },
-      filtres: { attribute: "filtres", type: "Array" },
-      horizontal: { attribute: "horizontal", type: "Boolean" },
-      elementActif: { attribute: "element-actif", type: "String" },
-      valeur: { attribute: "valeur", type: "String" },
-      type: { attribute: "type", type: "String" },
-      legende: { attribute: "legende", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-filtres"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   type ElementFiltre = {
     icone: string;
     libelle: string;
@@ -63,9 +47,6 @@
     if (elementActifEffectif === nouvelleValeur) return;
     elementActif = nouvelleValeur;
     onvaleurachangee?.(nouvelleValeur);
-    $host()?.dispatchEvent(
-      new CustomEvent("valeurachangee", { detail: nouvelleValeur, bubbles: true }),
-    );
   }
 
   const avecDescription = $derived(elementsEffectifs.some((element) => !!element.description));

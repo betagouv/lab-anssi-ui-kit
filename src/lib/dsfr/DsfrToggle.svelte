@@ -1,31 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      hint: { attribute: "hint", type: "String" },
-      hintId: { attribute: "hint-id", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      checked: { attribute: "checked", type: "Boolean" },
-      border: { attribute: "border", type: "Boolean" },
-      state: { attribute: "state", type: "Boolean" },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      form: { attribute: "form", type: "String" },
-      required: { attribute: "required", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-toggle"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
-
-  setThemeable($host());
-
   type Status = "default" | "valid" | "error";
   export interface DsfrToggleProps {
     /** Attribut id de l'input */
@@ -98,9 +72,6 @@
   function handleChange(event: Event) {
     const target = event.target as HTMLInputElement;
     onvaluechanged?.(target.checked);
-    $host()?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.checked, bubbles: true }),
-    );
   }
 </script>
 
@@ -160,8 +131,6 @@
   // DSFR Components
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/toggle/toggle.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("toggle") {
     $toggle-width: 40px;
     $half-grip: 12px;

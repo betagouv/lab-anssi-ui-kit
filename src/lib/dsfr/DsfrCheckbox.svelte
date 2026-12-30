@@ -1,37 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      name: { attribute: "name", type: "String", reflect: true },
-      size: { attribute: "size", type: "String" },
-      hint: { attribute: "hint", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      checked: { attribute: "checked", type: "Boolean", reflect: true },
-      value: { attribute: "value", type: "String", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      indeterminate: { attribute: "indeterminate", type: "Boolean", reflect: true },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-checkbox", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Size } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
   import { setIndeterminate } from "$lib/directives/actions.svelte";
 
@@ -93,10 +61,6 @@
     indeterminate,
     onvaluechanged,
   }: DsfrCheckboxProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
   let formControlElement: HTMLInputElement;
 
   // Création de l'état de validation partagé
@@ -127,7 +91,6 @@
     checked = target.checked;
 
     onvaluechanged?.(checked);
-    hostElement?.dispatchEvent(new CustomEvent("valuechanged", { detail: checked, bubbles: true }));
   }
 
   /**
@@ -142,7 +105,7 @@
 
   // Configure la validation avec les références nécessaires
   $effect(() => {
-    formValidation.setup(internals, formControlElement, hostElement, () => {
+    formValidation.setup(internals, formControlElement, undefined, () => {
       checked = false;
     });
   });
@@ -232,8 +195,6 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/checkbox/checkbox.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("checkbox-group") {
     @include set-themeable-checkbox();
     @include set-themeable-checkbox-sm();

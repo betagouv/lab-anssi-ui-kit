@@ -1,44 +1,8 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      name: { attribute: "name", type: "String" },
-      hint: { attribute: "hint", type: "String" },
-      size: { attribute: "size", type: "String" },
-      min: { attribute: "min", type: "Number" },
-      max: { attribute: "max", type: "Number" },
-      value: { attribute: "value", type: "Number", reflect: true },
-      step: { attribute: "step", type: "Number" },
-      prefix: { attribute: "prefix", type: "String" },
-      suffix: { attribute: "suffix", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      isDouble: { attribute: "is-double", type: "Boolean" },
-      value2: { attribute: "value2", type: "Number", reflect: true },
-      minValueLabel: { attribute: "min-value-label", type: "String" },
-      maxValueLabel: { attribute: "max-value-label", type: "String" },
-      isStep: { attribute: "is-step", type: "Boolean" },
-      indicators: { attribute: "indicators", type: "Boolean" },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      hideOutputLabel: { attribute: "hide-output-label", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-range"),
-  }}
-/>
-
 <script lang="ts">
   import { untrack } from "svelte";
   import type { Size, TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
-
-  setThemeable($host());
-
   type RangeSize = Extract<Size, "sm" | "md">;
   type RangeStatus = "default" | "error";
 
@@ -205,12 +169,9 @@
     value = newVal;
 
     onvaluechanged?.(newVal);
-    $host()?.dispatchEvent(new CustomEvent("valuechanged", { detail: newVal, bubbles: true }));
-
     if (isDouble && value2 < newVal) {
       untrack(() => (value2 = newVal));
       onvalue2changed?.(newVal);
-      $host()?.dispatchEvent(new CustomEvent("value2changed", { detail: newVal, bubbles: true }));
     }
   }
 
@@ -220,12 +181,9 @@
     value2 = newVal;
 
     onvalue2changed?.(newVal);
-    $host()?.dispatchEvent(new CustomEvent("value2changed", { detail: newVal, bubbles: true }));
-
     if (isDouble && value > newVal) {
       untrack(() => (value = newVal));
       onvaluechanged?.(newVal);
-      $host()?.dispatchEvent(new CustomEvent("valuechanged", { detail: newVal, bubbles: true }));
     }
   }
 </script>
@@ -326,8 +284,6 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/range/range.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("range-group") {
     *,
     *::after,

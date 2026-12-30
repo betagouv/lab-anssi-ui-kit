@@ -1,41 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      inputId: { attribute: "input-id", type: "String" },
-      inputLabel: { attribute: "input-label", type: "String" },
-      buttonLabel: { attribute: "button-label", type: "String" },
-      buttonTitle: { attribute: "button-title", type: "String" },
-      buttonType: { attribute: "button-type", type: "String" },
-      size: { attribute: "size", type: "String" },
-      placeholder: { attribute: "placeholder", type: "String" },
-      value: { attribute: "value", type: "String", reflect: true },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      form: { attribute: "form", type: "String", reflect: true },
-      maxlength: { attribute: "maxlength", type: "Number" },
-      minlength: { attribute: "minlength", type: "Number" },
-      name: { attribute: "name", type: "String", reflect: true },
-      pattern: { attribute: "pattern", type: "String" },
-      readonly: { attribute: "readonly", type: "Boolean" },
-      required: { attribute: "required", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-search", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Size, TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
@@ -112,10 +76,6 @@
     labelSize,
     labelWeight,
   }: DsfrSearchProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
-
   let formControlElement: HTMLInputElement;
 
   const formValidation = createFormValidation();
@@ -133,9 +93,6 @@
     value = target.value;
 
     onvaluechanged?.(target.value);
-    hostElement?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.value, bubbles: true }),
-    );
   }
 
   /**
@@ -154,7 +111,6 @@
     }
 
     onsearch?.(value ?? "");
-    hostElement?.dispatchEvent(new CustomEvent("search", { detail: value ?? "", bubbles: true }));
   }
 
   /**
@@ -174,7 +130,7 @@
   }
 
   $effect(() => {
-    formValidation.setup(internals, formControlElement, hostElement, () => {
+    formValidation.setup(internals, formControlElement, undefined, () => {
       value = "";
     });
   });
@@ -238,7 +194,5 @@
   @import "@gouvfr/dsfr/dist/component/input/input.main.css";
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
   @import "@gouvfr/dsfr/dist/component/search/search.main.css";
-
-  @include set-shadow-host($tag: "dsfr-search");
   @include set-dsfr-sizing("search-bar");
 </style>
