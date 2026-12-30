@@ -1,21 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      title: { attribute: "title", type: "String" },
-      fullscreen: { attribute: "fullscreen", type: "String" },
-      fullscreenAriaLabel: { attribute: "fullscreen-aria-label", type: "String" },
-      isExpanded: { attribute: "is-expanded", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-transcription"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
-  setThemeable($host());
-
   export interface DsfrTranscriptionProps {
     /** Identifiant unique de la transcription */
     id?: string;
@@ -120,7 +103,5 @@
   @import "@gouvfr/dsfr/src/dsfr/component/button/main";
   @import "@gouvfr/dsfr/src/dsfr/component/modal/main";
   @import "@gouvfr/dsfr/src/dsfr/component/transcription/main";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("transcription");
 </style>

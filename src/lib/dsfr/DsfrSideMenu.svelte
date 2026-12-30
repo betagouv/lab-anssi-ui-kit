@@ -1,24 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      title: { attribute: "title", type: "String" },
-      items: { attribute: "items", type: "Object" },
-      buttonLabel: { attribute: "button-label", type: "String" },
-      buttonId: { attribute: "button-id", type: "String" },
-      titleId: { attribute: "title-id", type: "String" },
-      hasTitle: { attribute: "has-title", type: "Boolean" },
-      modifier: { attribute: "modifier", type: "String" },
-      activeItem: { attribute: "active-item", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-side-menu"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
-  setThemeable($host());
-
   type MenuItem = {
     id: string;
     label: string;
@@ -207,8 +187,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/sidemenu/sidemenu.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("sidemenu") {
     &,
     &__inner {

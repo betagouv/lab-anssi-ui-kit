@@ -42,50 +42,49 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-accordion
-    is-expanded={args.isExpanded || undefined}
+  <DsfrAccordion
+    isExpanded={args.isExpanded || undefined}
     id={args.id}
     label={args.label}
     content={args.content}
-    title-markup-level={args.titleMarkupLevel}
+    titleMarkupLevel={args.titleMarkupLevel}
   >
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     {@html args.content}
-  </dsfr-accordion>
+  </DsfrAccordion>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-accordion");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-accordion");
 
     await step("L'accordéon est rendu avec le bouton et le contenu", async () => {
-      const section = shadow?.querySelector("section.fr-accordion");
+      const section = el;
       await expect(section).toBeTruthy();
 
-      const button = shadow?.querySelector("button.fr-accordion__btn");
+      const button = el?.querySelector("button.fr-accordion__btn");
       await expect(button).toBeTruthy();
       await expect(button?.textContent?.trim()).toBe(args.label);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
       await expect(collapse).toBeTruthy();
     });
 
     await step("L'état initial de aria-expanded correspond à la prop", async () => {
-      const button = shadow?.querySelector("button.fr-accordion__btn");
+      const button = el?.querySelector("button.fr-accordion__btn");
       const expectedExpanded = args.isExpanded ? "true" : "false";
 
       await expect(button?.getAttribute("aria-expanded")).toBe(expectedExpanded);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(
         args.isExpanded ?? false,
       );
     });
 
     await step("Cliquer sur le bouton bascule l'état de l'accordéon", async () => {
-      const button = shadow?.querySelector("button.fr-accordion__btn") as HTMLElement;
+      const button = el?.querySelector("button.fr-accordion__btn") as HTMLElement;
       const expandedBefore = button?.getAttribute("aria-expanded");
 
       await userEvent.click(button);
@@ -93,21 +92,21 @@
       const expectedAfterClick = expandedBefore === "true" ? "false" : "true";
       await expect(button?.getAttribute("aria-expanded")).toBe(expectedAfterClick);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(
         expectedAfterClick === "true",
       );
     });
 
     await step("Cliquer à nouveau rétablit l'état initial", async () => {
-      const button = shadow?.querySelector("button.fr-accordion__btn") as HTMLElement;
+      const button = el?.querySelector("button.fr-accordion__btn") as HTMLElement;
 
       await userEvent.click(button);
 
       const expectedExpanded = args.isExpanded ? "true" : "false";
       await expect(button?.getAttribute("aria-expanded")).toBe(expectedExpanded);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(
         args.isExpanded ?? false,
       );

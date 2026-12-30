@@ -53,30 +53,29 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-pagination
+  <DsfrPagination
     pages={args.pages}
-    has-first-and-last={args.hasFirstAndLast || undefined}
+    hasFirstAndLast={args.hasFirstAndLast || undefined}
     first={args.first}
     last={args.last}
-    first-and-last-displayed-lg={args.firstAndLastDisplayedLg || undefined}
-    has-prev-and-next={args.hasPrevAndNext || undefined}
+    firstAndLastDisplayedLg={args.firstAndLastDisplayedLg || undefined}
+    hasPrevAndNext={args.hasPrevAndNext || undefined}
     prev={args.prev}
     next={args.next}
-    prev-and-next-displayed-lg={args.prevAndNextDisplayedLg || undefined}
-    prev-and-next-has-lg-label={args.prevAndNextHasLgLabel || undefined}
-    current-page-index={args.currentPageIndex}
-  ></dsfr-pagination>
+    prevAndNextDisplayedLg={args.prevAndNextDisplayedLg || undefined}
+    prevAndNextHasLgLabel={args.prevAndNextHasLgLabel || undefined}
+    currentPageIndex={args.currentPageIndex}
+  ></DsfrPagination>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-pagination");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-pagination");
     const pagesData = (args as unknown as { pages: { label: string }[] }).pages ?? [];
 
     await step("Les liens de page correspondent au nombre de pages", async () => {
-      const pageLinks = shadow?.querySelectorAll(
+      const pageLinks = el?.querySelectorAll(
         ".fr-pagination__link:not(.fr-pagination__link--first):not(.fr-pagination__link--last):not(.fr-pagination__link--prev):not(.fr-pagination__link--next)",
       );
 
@@ -84,16 +83,16 @@
     });
 
     await step("La page courante est marquée aria-current=page", async () => {
-      const current = shadow?.querySelector('.fr-pagination__link[aria-current="page"]');
+      const current = el?.querySelector('.fr-pagination__link[aria-current="page"]');
 
       await expect(current).toBeTruthy();
     });
 
     await step("Les boutons première/dernière et précédent/suivant sont présents", async () => {
-      const first = shadow?.querySelector(".fr-pagination__link--first");
-      const last = shadow?.querySelector(".fr-pagination__link--last");
-      const prev = shadow?.querySelector(".fr-pagination__link--prev");
-      const next = shadow?.querySelector(".fr-pagination__link--next");
+      const first = el?.querySelector(".fr-pagination__link--first");
+      const last = el?.querySelector(".fr-pagination__link--last");
+      const prev = el?.querySelector(".fr-pagination__link--prev");
+      const next = el?.querySelector(".fr-pagination__link--next");
 
       await expect(first).toBeTruthy();
       await expect(last).toBeTruthy();
@@ -109,17 +108,16 @@
     currentPageIndex: paginationArgs.pages.length,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-pagination");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-pagination");
 
     await step("Le bouton dernière page est désactivé", async () => {
-      const last = shadow?.querySelector(".fr-pagination__link--last");
+      const last = el?.querySelector(".fr-pagination__link--last");
 
       await expect(last?.getAttribute("aria-disabled")).toBe("true");
     });
 
     await step("Le bouton suivant est désactivé", async () => {
-      const next = shadow?.querySelector(".fr-pagination__link--next");
+      const next = el?.querySelector(".fr-pagination__link--next");
 
       await expect(next?.getAttribute("aria-disabled")).toBe("true");
     });

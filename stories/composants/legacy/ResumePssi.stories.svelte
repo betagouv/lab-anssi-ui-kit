@@ -21,24 +21,20 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-resume-pssi nom-service={args.nomService}></lab-anssi-resume-pssi>
+  <ResumePssi nomService={args.nomService}></ResumePssi>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-resume-pssi");
+    const el = canvasElement.querySelector("p");
 
     await step("Le composant est rendu", async () => {
-      const paragraph = el?.shadowRoot?.querySelector("p");
-
-      await expect(paragraph).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Le composant contient du contenu textuel", async () => {
-      const paragraphs = el?.shadowRoot?.querySelectorAll("p");
-
-      await expect(paragraphs?.length).toBeGreaterThan(0);
+      await expect(el?.textContent?.trim().length).toBeGreaterThan(0);
     });
   }}
 />

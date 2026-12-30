@@ -1,14 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      conforme: { type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-navigation-pied-de-page"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   export interface NavigationPiedDePageProps {
     conforme?: boolean;
   }

@@ -1,49 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      title: { attribute: "title", type: "String" },
-      hasDescription: { attribute: "has-description", type: "Boolean" },
-      desc: { attribute: "desc", type: "String" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      type: { attribute: "type", type: "String" },
-      markup: { attribute: "markup", type: "String" },
-      notice: { attribute: "notice", type: "Boolean" },
-      dismissible: { attribute: "dismissible", type: "Boolean" },
-      hasLink: { attribute: "has-link", type: "Boolean" },
-      linkLabel: { attribute: "link-label", type: "String" },
-      linkTitle: { attribute: "link-title", type: "String" },
-      linkHref: { attribute: "link-href", type: "String" },
-      blank: { attribute: "blank", type: "Boolean" },
-      buttonLabel: { attribute: "button-label", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-notice", (CustomElementClass) => {
-      return class extends CustomElementClass {
-        connectedCallback() {
-          super.connectedCallback();
-
-          const iconsStyleSheet = getIconsStyleSheet();
-          const shadow = this.shadowRoot;
-
-          if (shadow && !shadow.adoptedStyleSheets.includes(iconsStyleSheet)) {
-            shadow.adoptedStyleSheets = [iconsStyleSheet, ...shadow.adoptedStyleSheets];
-          }
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
-  import {
-    avecEnregistrementIdempotent,
-    getIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
   import DsfrContainer from "./DsfrContainer.svelte";
-
-  setThemeable($host());
 
   export type NoticeType =
     | "info"
@@ -174,7 +131,5 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/button/main"; // TODO: voir dans quel mesure on peut utiliser le composant DsfrButton à la place
   @import "@gouvfr/dsfr/src/dsfr/component/notice/main";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("notice");
 </style>

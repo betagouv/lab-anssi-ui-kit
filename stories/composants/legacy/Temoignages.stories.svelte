@@ -50,22 +50,22 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-temoignages {...args}></lab-anssi-temoignages>
+  <Temoignages {...args}></Temoignages>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-temoignages");
+    const el = canvasElement.querySelector(".brique-temoignages");
     const typedArgs = args as Record<string, unknown>;
     const temoignagesArgs = (typedArgs.temoignages ?? []) as { citation: string }[];
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Le titre est affiché ou absent selon la prop", async () => {
-      const h3 = el?.shadowRoot?.querySelector("h3");
+      const h3 = el?.querySelector("h3");
 
       if (typedArgs.titre) {
         await expect(h3).toBeTruthy();
@@ -76,7 +76,7 @@
     });
 
     await step("Les témoignages sont présents", async () => {
-      const quotes = el?.shadowRoot?.querySelectorAll("dsfr-quote");
+      const quotes = el?.querySelectorAll(".fr-quote");
 
       await expect(quotes?.length).toBe(temoignagesArgs.length);
     });
@@ -84,7 +84,7 @@
     await step(
       "Les boutons de navigation sont présents ou absents selon le nombre de témoignages",
       async () => {
-        const buttons = el?.shadowRoot?.querySelectorAll(".conteneur-actions dsfr-button");
+        const buttons = el?.querySelectorAll(".conteneur-actions .fr-btn");
 
         if (temoignagesArgs.length > 1) {
           await expect(buttons?.length).toBe(2);

@@ -34,30 +34,29 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-badges-group badges={args.badges} size={args.size} group-markup={args.groupMarkup}
-  ></dsfr-badges-group>
+  <DsfrBadgesGroup badges={args.badges} size={args.size} groupMarkup={args.groupMarkup}
+  ></DsfrBadgesGroup>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-badges-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-badges-group");
 
     await step("Le groupe est rendu avec le bon nombre de badges", async () => {
-      const group = shadow?.querySelector(".fr-badges-group");
+      const group = el;
       await expect(group).toBeTruthy();
 
       const badgesData =
         (args as unknown as { badges: { label: string; accent?: string }[] }).badges ?? [];
-      const badges = shadow?.querySelectorAll("p.fr-badge");
+      const badges = el?.querySelectorAll("p.fr-badge");
       await expect(badges?.length).toBe(badgesData.length);
     });
 
     await step("Chaque badge affiche le bon label", async () => {
       const badgesData =
         (args as unknown as { badges: { label: string; accent?: string }[] }).badges ?? [];
-      const badges = shadow?.querySelectorAll("p.fr-badge");
+      const badges = el?.querySelectorAll("p.fr-badge");
 
       for (let i = 0; i < badgesData.length; i++) {
         await expect(badges?.[i]?.textContent?.trim()).toBe(badgesData[i].label);
@@ -67,7 +66,7 @@
     await step("Chaque badge avec un accent a la classe correspondante", async () => {
       const badgesData =
         (args as unknown as { badges: { label: string; accent?: string }[] }).badges ?? [];
-      const badges = shadow?.querySelectorAll("p.fr-badge");
+      const badges = el?.querySelectorAll("p.fr-badge");
 
       for (let i = 0; i < badgesData.length; i++) {
         if (badgesData[i].accent) {

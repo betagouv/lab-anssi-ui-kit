@@ -42,9 +42,9 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-transcription
+  <DsfrTranscription
     id={args.id}
-    is-expanded={args.isExpanded || undefined}
+    isExpanded={args.isExpanded || undefined}
     fullscreen={args.fullscreen}
     fullscreen-aria-label={args.fullscreenAriaLabel}
   >
@@ -66,35 +66,34 @@
       ut. Accumsan lacus vel facilisis volutpat est. Ut aliquam purus sit amet luctus. Lorem ipsum
       dolor sit amet consectetur adipiscing elit ut.
     </p>
-  </dsfr-transcription>
+  </DsfrTranscription>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-transcription");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-transcription");
 
     await step("Le bouton Transcription est affiché", async () => {
-      const button = shadow?.querySelector(".fr-transcription__btn");
+      const button = el?.querySelector(".fr-transcription__btn");
 
       await expect(button?.textContent?.trim()).toBe("Transcription");
     });
 
     await step("Le contenu est fermé par défaut", async () => {
-      const button = shadow?.querySelector(".fr-transcription__btn");
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const button = el?.querySelector(".fr-transcription__btn");
+      const collapse = el?.querySelector(".fr-collapse");
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(false);
     });
 
     await step("Le clic sur le bouton ouvre la transcription", async () => {
-      const button = shadow?.querySelector(".fr-transcription__btn") as HTMLElement;
+      const button = el?.querySelector(".fr-transcription__btn") as HTMLElement;
 
       await userEvent.click(button);
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = el?.querySelector(".fr-collapse");
 
       await expect(button.getAttribute("aria-expanded")).toBe("true");
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(true);

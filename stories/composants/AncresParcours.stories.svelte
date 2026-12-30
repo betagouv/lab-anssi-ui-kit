@@ -23,20 +23,19 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-ancres ancres={args.ancres} index-actif={args.indexActif}></lab-anssi-ancres>
+  <AncresParcours ancres={args.ancres} indexActif={args.indexActif}></AncresParcours>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-ancres");
+    const el = canvasElement.querySelector("nav");
 
     await step("Le composant est rendu", async () => {
-      const navEl = el?.shadowRoot?.querySelector("nav");
-      await expect(navEl).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
-    const links = el?.shadowRoot?.querySelectorAll("a");
+    const links = el?.querySelectorAll("a");
 
     await step("Les ancres sont affichées avec leur texte et leur href", async () => {
       await expect(links?.length).toBe(args.ancres.length);

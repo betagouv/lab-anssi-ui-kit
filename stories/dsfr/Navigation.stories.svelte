@@ -113,18 +113,17 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-navigation id={args.id} aria-label={args.ariaLabel} items={args.items}></dsfr-navigation>
+  <DsfrNavigation id={args.id} aria-label={args.ariaLabel} items={args.items}></DsfrNavigation>
 {/snippet}
 
 <Story
   name="Navigation"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-navigation");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-nav");
     const itemsData = (args as unknown as { items: unknown[] }).items ?? [];
 
     await step("Les items de navigation sont présents", async () => {
-      const items = shadow?.querySelectorAll(".fr-nav__item");
+      const items = el?.querySelectorAll(".fr-nav__item");
 
       await expect(items?.length).toBe(itemsData.length);
     });
@@ -143,19 +142,18 @@
     ],
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-navigation");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-nav");
     const itemsData = (args as unknown as { items: { label: string; active?: boolean }[] }).items;
 
     await step("Les liens de navigation sont rendus", async () => {
-      const links = shadow?.querySelectorAll(".fr-nav__link");
+      const links = el?.querySelectorAll(".fr-nav__link");
 
       await expect(links?.length).toBe(itemsData.length);
     });
 
     await step("Le lien actif est marqué aria-current=page", async () => {
       const activeItem = itemsData.find((item) => item.active);
-      const activeLink = shadow?.querySelector('.fr-nav__link[aria-current="page"]');
+      const activeLink = el?.querySelector('.fr-nav__link[aria-current="page"]');
 
       await expect(activeLink?.textContent?.trim()).toBe(activeItem?.label);
     });
@@ -201,18 +199,17 @@
     ],
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-navigation");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-nav");
     const itemsData = (args as unknown as { items: { items?: unknown[] }[] }).items;
 
     await step("Les boutons de menu sont rendus", async () => {
-      const buttons = shadow?.querySelectorAll(".fr-nav__btn");
+      const buttons = el?.querySelectorAll(".fr-nav__btn");
 
       await expect(buttons?.length).toBe(itemsData.length);
     });
 
     await step("Le clic sur un bouton ouvre le sous-menu", async () => {
-      const button = shadow?.querySelector(".fr-nav__btn") as HTMLElement;
+      const button = el?.querySelector(".fr-nav__btn") as HTMLElement;
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
 
@@ -220,26 +217,26 @@
 
       await expect(button?.getAttribute("aria-expanded")).toBe("true");
 
-      const expanded = shadow?.querySelector(".fr-collapse--expanded");
+      const expanded = el?.querySelector(".fr-collapse--expanded");
 
       await expect(expanded).toBeTruthy();
     });
 
     await step("Le sous-menu contient le bon nombre de liens", async () => {
       const firstMenuItems = itemsData[0]?.items ?? [];
-      const submenuLinks = shadow?.querySelectorAll(".fr-collapse--expanded .fr-nav__link");
+      const submenuLinks = el?.querySelectorAll(".fr-collapse--expanded .fr-nav__link");
 
       await expect(submenuLinks?.length).toBe(firstMenuItems.length);
     });
 
     await step("Un second clic ferme le sous-menu", async () => {
-      const button = shadow?.querySelector(".fr-nav__btn") as HTMLElement;
+      const button = el?.querySelector(".fr-nav__btn") as HTMLElement;
 
       await userEvent.click(button);
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
 
-      const expanded = shadow?.querySelector(".fr-collapse--expanded");
+      const expanded = el?.querySelector(".fr-collapse--expanded");
 
       await expect(expanded).toBeNull();
     });

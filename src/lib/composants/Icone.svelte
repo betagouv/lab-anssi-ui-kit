@@ -1,19 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      nom: { reflect: false, type: "String", attribute: "nom" },
-      taille: { reflect: false, type: "String", attribute: "taille" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-icone", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
 
   export interface IconeProps {
     nom: string;

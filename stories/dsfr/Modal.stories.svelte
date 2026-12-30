@@ -12,7 +12,7 @@
   import DsfrModal from "$lib/dsfr/DsfrModal.svelte";
 
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
-  import "$lib/dsfr/DsfrButtonsGroup.svelte";
+  import DsfrButtonsGroup from "$lib/dsfr/DsfrButtonsGroup.svelte";
 
   const body = `<p>Lorem ipsum dolor sit amet, consectetur adipiscing, incididunt, ut labore et dolore magna aliqua. Vitae sapien pellentesque habitant morbi tristique senectus et. Diam maecenas sed enim ut. Accumsan lacus vel facilisis volutpat est. Ut aliquam purus sit amet luctus. Lorem ipsum dolor sit amet consectetur adipiscing elit ut.</p>
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing, incididunt, ut labore et dolore magna aliqua. Vitae sapien pellentesque habitant morbi tristique senectus et. Diam maecenas sed enim ut. Accumsan lacus vel facilisis volutpat est. Ut aliquam purus sit amet luctus. Lorem ipsum dolor sit amet consectetur adipiscing elit ut.</p>
@@ -113,12 +113,15 @@
 
       {#if args.footer}
         {#if args.footerType === "buttonsgroup"}
-          <dsfr-buttons-group slot="footer" {buttons} size="md" inline="lg" align="center"
-          ></dsfr-buttons-group>
+          <div slot="footer">
+            <DsfrButtonsGroup {buttons} size="md" inline="lg" align="center" />
+          </div>
         {/if}
 
         {#if args.footerType === "button"}
-          <dsfr-button slot="footer" label="Bouton simple"></dsfr-button>
+          <div slot="footer">
+            <DsfrButton label="Bouton simple" />
+          </div>
         {/if}
       {/if}
     </dsfr-modal>
@@ -141,7 +144,7 @@
       await userEvent.click(openButton);
 
       await waitFor(() => {
-        const dialog = modal.shadowRoot?.querySelector(".fr-modal");
+        const dialog = modal?.shadowRoot?.querySelector(".fr-modal");
         expect(dialog?.classList.contains("fr-modal--opened")).toBe(true);
       });
       await expect(openHandler).toHaveBeenCalledOnce();
@@ -150,7 +153,7 @@
     });
 
     await step("Le titre de la modale est affiché", async () => {
-      const title = modal.shadowRoot?.querySelector(".fr-modal__title");
+      const title = modal?.shadowRoot?.querySelector(".fr-modal__title");
 
       await expect(title?.textContent?.trim()).toBeTruthy();
     });
@@ -161,12 +164,12 @@
         const closeHandler = fn();
         modal.addEventListener("close", closeHandler);
 
-        const closeButton = modal.shadowRoot!.querySelector<HTMLButtonElement>(".fr-btn--close")!;
+        const closeButton = modal.shadowRoot?.querySelector<HTMLButtonElement>(".fr-btn--close");
 
         await userEvent.click(closeButton);
 
         await waitFor(() => {
-          const dialog = modal.shadowRoot?.querySelector(".fr-modal");
+          const dialog = modal?.shadowRoot?.querySelector(".fr-modal");
           expect(dialog?.classList.contains("fr-modal--opened")).toBe(false);
         });
         await expect(closeHandler).toHaveBeenCalledOnce();
@@ -199,19 +202,19 @@
       ".story-container > button.fr-btn",
     );
     const modal = canvasElement.querySelector("dsfr-modal");
-    if (!openButton || !modal?.shadowRoot) return;
+    if (!openButton || !modal) return;
 
     await userEvent.click(openButton);
 
     await step("Les boutons d'action du pied de page sont présents", async () => {
-      const buttonsGroup = modal.querySelector("dsfr-buttons-group[slot='footer']");
-      const actionButtons = buttonsGroup?.shadowRoot?.querySelectorAll("button");
+      const buttonsGroup = modal.querySelector("[slot='footer']");
+      const actionButtons = buttonsGroup?.querySelectorAll("button");
 
       await expect(actionButtons?.length).toBeGreaterThanOrEqual(2);
     });
 
     await step("Le bouton de fermeture est présent", async () => {
-      const closeButton = modal.shadowRoot!.querySelector(".fr-btn--close");
+      const closeButton = modal.shadowRoot?.querySelector(".fr-btn--close");
 
       await expect(closeButton).toBeTruthy();
     });

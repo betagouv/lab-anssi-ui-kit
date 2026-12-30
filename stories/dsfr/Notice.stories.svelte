@@ -34,40 +34,39 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-notice
+  <DsfrNotice
     title={args.title}
-    has-description={args.hasDescription || undefined}
+    hasDescription={args.hasDescription || undefined}
     desc={args.desc}
-    has-icon={args.hasIcon || undefined}
+    hasIcon={args.hasIcon || undefined}
     icon={args.icon}
     type={args.type}
     markup={args.markup}
     notice={args.notice || undefined}
     dismissible={args.dismissible || undefined}
-    has-link={args.hasLink || undefined}
-    link-label={args.linkLabel}
-    link-title={args.linkTitle}
-    link-href={args.linkHref}
+    hasLink={args.hasLink || undefined}
+    linkLabel={args.linkLabel}
+    linkTitle={args.linkTitle}
+    linkHref={args.linkHref}
     blank={args.blank || undefined}
-    button-label={args.buttonLabel}
-  ></dsfr-notice>
+    buttonLabel={args.buttonLabel}
+  ></DsfrNotice>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-notice");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-notice");
     const type = (args as unknown as { type?: string }).type ?? "info";
 
     await step("Le bandeau a la classe de type correspondante", async () => {
-      const notice = shadow?.querySelector(".fr-notice");
+      const notice = el;
 
       await expect(notice?.classList.contains(`fr-notice--${type}`)).toBe(true);
     });
 
     await step("Le titre est affiché", async () => {
-      const title = shadow?.querySelector(".fr-notice__title");
+      const title = el?.querySelector(".fr-notice__title");
 
       await expect(title?.textContent?.trim()).toBe(args.title);
     });
@@ -85,18 +84,17 @@
     dismissible: true,
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-notice");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-notice");
     const { type, linkLabel } = args as unknown as { type?: string; linkLabel?: string };
 
     await step("Le bandeau a la classe de type correspondante", async () => {
-      const notice = shadow?.querySelector(".fr-notice");
+      const notice = el;
 
       await expect(notice?.classList.contains(`fr-notice--${type ?? "info"}`)).toBe(true);
     });
 
     await step("Le lien est présent", async () => {
-      const link = shadow?.querySelector(".fr-notice__link");
+      const link = el?.querySelector(".fr-notice__link");
 
       await expect(link?.textContent?.trim()).toBe(linkLabel);
     });
@@ -114,28 +112,27 @@
     dismissible: true,
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-notice");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-notice");
     const type = (args as unknown as { type?: string }).type ?? "info";
 
     await step("Le bandeau a la classe de type correspondante", async () => {
-      const notice = shadow?.querySelector(".fr-notice");
+      const notice = el;
 
       await expect(notice?.classList.contains(`fr-notice--${type}`)).toBe(true);
     });
 
     await step("Le bouton de fermeture est présent", async () => {
-      const closeBtn = shadow?.querySelector("button.fr-btn--close");
+      const closeBtn = el?.querySelector("button.fr-btn--close");
 
       await expect(closeBtn).toBeTruthy();
     });
 
     await step("Le bandeau disparaît après clic sur le bouton de fermeture", async () => {
-      const closeBtn = shadow?.querySelector("button.fr-btn--close") as HTMLElement;
+      const closeBtn = el?.querySelector("button.fr-btn--close") as HTMLElement;
 
       await userEvent.click(closeBtn);
 
-      const notice = shadow?.querySelector(".fr-notice");
+      const notice = canvasElement.querySelector(".fr-notice");
 
       await expect(notice).toBeNull();
     });

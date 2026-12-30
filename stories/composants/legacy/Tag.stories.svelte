@@ -36,28 +36,28 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-tag
+  <Tag
     label={args.label}
-    couleur-texte={args.couleurTexte}
-    couleur-fond={args.couleurFond}
+    couleurTexte={args.couleurTexte}
+    couleurFond={args.couleurFond}
     taille={args.taille}
     type={args.type}
     presse={args.presse || undefined}
-  ></lab-anssi-tag>
+  ></Tag>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-tag");
+    const el = canvasElement.querySelector(".tag, button");
     const typedArgs = args as Record<string, unknown>;
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     if (typedArgs.type === "selectionnable") {
-      const button = el?.shadowRoot?.querySelector("button") as HTMLButtonElement | null;
+      const button = el as HTMLButtonElement | null;
 
       await step("Le tag sélectionnable est rendu comme un bouton", async () => {
         await expect(button).toBeTruthy();
@@ -88,7 +88,7 @@
         await expect(button?.getAttribute("aria-pressed")).toBe(expectedPressed);
       });
     } else {
-      const span = el?.shadowRoot?.querySelector("span.tag");
+      const span = el;
 
       await step("Le tag par défaut est rendu comme un span", async () => {
         await expect(span).toBeTruthy();
@@ -103,14 +103,14 @@
 
 <Story name="Avec usage du slot par défaut">
   {#snippet template(args: Args)}
-    <lab-anssi-tag
-      couleur-texte={args.couleurTexte}
-      couleur-fond={args.couleurFond}
+    <Tag
+      couleurTexte={args.couleurTexte}
+      couleurFond={args.couleurFond}
       taille={args.taille}
       type={args.type}
       presse={args.presse || undefined}
     >
       Libellé via le slot
-    </lab-anssi-tag>
+    </Tag>
   {/snippet}
 </Story>

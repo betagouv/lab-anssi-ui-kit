@@ -37,21 +37,20 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-stepper
+  <DsfrStepper
     title={args.title}
-    next-step={args.nextStep}
-    current-step={args.currentStep}
-    step-count={args.stepCount}
+    nextStep={args.nextStep}
+    currentStep={args.currentStep}
+    stepCount={args.stepCount}
     level={args.level}
-    hide-details={args.hideDetails || undefined}
-  ></dsfr-stepper>
+    hideDetails={args.hideDetails || undefined}
+  ></DsfrStepper>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-stepper");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-stepper");
     const { currentStep, stepCount, nextStep } = args as unknown as {
       currentStep: number;
       stepCount: number;
@@ -59,26 +58,26 @@
     };
 
     await step("Le titre de l'étape est affiché", async () => {
-      const title = shadow?.querySelector(".fr-stepper__title");
+      const title = el?.querySelector(".fr-stepper__title");
 
       await expect(title?.textContent).toContain(args.title);
     });
 
     await step("L'état de l'étape correspond aux données", async () => {
-      const state = shadow?.querySelector(".fr-stepper__state");
+      const state = el?.querySelector(".fr-stepper__state");
 
       await expect(state?.textContent?.trim()).toBe(`Étape ${currentStep} sur ${stepCount}`);
     });
 
     await step("La barre de progression a les bons attributs", async () => {
-      const steps = shadow?.querySelector(".fr-stepper__steps");
+      const steps = el?.querySelector(".fr-stepper__steps");
 
       await expect(steps?.getAttribute("data-fr-current-step")).toBe(String(currentStep));
       await expect(steps?.getAttribute("data-fr-steps")).toBe(String(stepCount));
     });
 
     await step("Les détails de l'étape suivante sont affichés", async () => {
-      const details = shadow?.querySelector(".fr-stepper__details");
+      const details = el?.querySelector(".fr-stepper__details");
 
       await expect(details?.textContent).toContain(nextStep);
     });

@@ -1,14 +1,3 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      ariaLabel: { attribute: "aria-label", type: "String" },
-      items: { attribute: "items", type: "Array" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-navigation", withIconsStyleSheet),
-  }}
-/>
-
 <script module lang="ts">
   import type { LinkIconPlace } from "$lib/types";
 
@@ -67,17 +56,10 @@
 </script>
 
 <script lang="ts">
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
   import { createSlot } from "$lib/directives/actions.svelte";
 
   import DsfrButton from "./DsfrButton.svelte";
   import DsfrLink from "./DsfrLink.svelte";
-
-  setThemeable($host());
 
   let { id, ariaLabel, items = [] }: DsfrNavigationProps = $props();
 
@@ -322,8 +304,6 @@
   @import "@gouvfr/dsfr/src/dsfr/component/navigation/style/module/mega-menu";
   @import "@gouvfr/dsfr/src/dsfr/component/navigation/style/scheme";
   @include _navigation-scheme;
-
-  @include set-shadow-host("block", $tag: "dsfr-navigation");
   @include set-dsfr-sizing("nav") {
     position: var(--dsfr-nav-position, relative);
 

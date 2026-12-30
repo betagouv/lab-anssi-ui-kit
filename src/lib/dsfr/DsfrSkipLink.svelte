@@ -1,18 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      items: { attribute: "items", type: "Array" },
-      ariaLabel: { attribute: "aria-label", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-skiplink"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import DsfrLink from "./DsfrLink.svelte";
-
-  setThemeable($host());
 
   type Link = {
     label: string;
@@ -49,7 +36,5 @@
   @include grid($grid-settings);
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/skiplink/skiplink.main.min.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("skiplinks");
 </style>

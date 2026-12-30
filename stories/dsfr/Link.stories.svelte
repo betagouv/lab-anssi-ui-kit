@@ -50,7 +50,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-link
+  <DsfrLink
     label={args.label}
     size={args.size}
     id={args.id}
@@ -62,19 +62,18 @@
     detail={args.detail}
     hreflang={args.hreflang}
     assess={args.assess || undefined}
-    has-icon={args.hasIcon || undefined}
+    hasIcon={args.hasIcon || undefined}
     icon={args.icon}
-    icon-place={args.iconPlace}
+    iconPlace={args.iconPlace}
     neutral={args.neutral || undefined}
-  ></dsfr-link>
+  ></DsfrLink>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-link");
-    const shadow = el?.shadowRoot;
-    const link = shadow?.querySelector("a.fr-link");
+    const el = canvasElement.querySelector("a.fr-link");
+    const link = el;
 
     await step("Le lien a la classe de taille correspondante", async () => {
       await expect(link?.classList.contains(`fr-link--${args.size ?? "md"}`)).toBe(true);
@@ -93,8 +92,7 @@
 <Story name="Lien texte (neutre)">
   {#snippet template(_args: Args)}
     <p>
-      Lorem [...] elit, <dsfr-link label="lien interne" href="#" neutral></dsfr-link> incididunt [...]
-      morbi.
+      Lorem [...] elit, <DsfrLink label="lien interne" href="#" neutral></DsfrLink> incididunt [...] morbi.
     </p>
   {/snippet}
 </Story>
@@ -102,20 +100,20 @@
 <Story name="Icône">
   {#snippet template(_args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <dsfr-link
+      <DsfrLink
         label={linkArgs.label}
         href={linkArgs.href}
-        has-icon
+        hasIcon
         icon="arrow-left-line"
-        icon-place="left"
-      ></dsfr-link>
-      <dsfr-link
+        iconPlace="left"
+      ></DsfrLink>
+      <DsfrLink
         label={linkArgs.label}
         href={linkArgs.href}
-        has-icon
+        hasIcon
         icon="arrow-right-line"
-        icon-place="right"
-      ></dsfr-link>
+        iconPlace="right"
+      ></DsfrLink>
     </div>
   {/snippet}
 </Story>
@@ -123,9 +121,9 @@
 <Story name="Tailles">
   {#snippet template(_args: Args)}
     <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-      <dsfr-link label={linkArgs.label} href={linkArgs.href} size="sm"></dsfr-link>
-      <dsfr-link label={linkArgs.label} href={linkArgs.href} size="md"></dsfr-link>
-      <dsfr-link label={linkArgs.label} href={linkArgs.href} size="lg"></dsfr-link>
+      <DsfrLink label={linkArgs.label} href={linkArgs.href} size="sm"></DsfrLink>
+      <DsfrLink label={linkArgs.label} href={linkArgs.href} size="md"></DsfrLink>
+      <DsfrLink label={linkArgs.label} href={linkArgs.href} size="lg"></DsfrLink>
     </div>
   {/snippet}
 </Story>
@@ -134,11 +132,10 @@
   name="Désactivé"
   args={{ ...linkArgs, disabled: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-link");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("a.fr-link");
 
     await step("Le lien est désactivé", async () => {
-      const link = shadow?.querySelector("a.fr-link");
+      const link = el;
 
       await expect(link?.getAttribute("aria-disabled")).toBe("true");
       await expect(link?.hasAttribute("href")).toBe(false);
@@ -156,17 +153,16 @@
     detail: "JPG – 61,88 ko",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-link");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("a.fr-link");
 
     await step("Le lien est en mode téléchargement", async () => {
-      const link = shadow?.querySelector("a.fr-link");
+      const link = el;
 
       await expect(link?.classList.contains("fr-link--download")).toBe(true);
     });
 
     await step("Le détail du fichier est affiché", async () => {
-      const detail = shadow?.querySelector(".fr-link__detail");
+      const detail = el?.querySelector(".fr-link__detail");
 
       await expect(detail?.textContent?.trim()).toContain(args.detail);
     });
@@ -177,11 +173,10 @@
   name="Externe"
   args={{ ...linkArgs, blank: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-link");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector("a.fr-link");
 
     await step("Le lien s'ouvre dans un nouvel onglet avec les bons attributs", async () => {
-      const link = shadow?.querySelector("a.fr-link");
+      const link = el;
 
       await expect(link?.getAttribute("target")).toBe("_blank");
       await expect(link?.getAttribute("rel")).toBe("noopener external");
@@ -203,8 +198,8 @@
 
 <Story name="Avec usage du slot par défaut">
   {#snippet template(args: Args)}
-    <dsfr-link size={args.size} href={args.href} blank={args.blank || undefined} title={args.title}>
+    <DsfrLink size={args.size} href={args.href} blank={args.blank || undefined} title={args.title}>
       {args.label}
-    </dsfr-link>
+    </DsfrLink>
   {/snippet}
 </Story>

@@ -1,11 +1,4 @@
-<svelte:options
-  customElement={{
-    extend: avecEnregistrementIdempotent("lab-anssi-resume-pssi"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   export interface ResumePssiProps {
     nomService: string;
   }

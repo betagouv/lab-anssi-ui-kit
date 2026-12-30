@@ -29,19 +29,19 @@
 
 {#snippet template(args: Args)}
   <span style={args.couleur ? `color: ${args.couleur}` : undefined}>
-    <lab-anssi-icone {...args}></lab-anssi-icone>
+    <Icone {...args}></Icone>
   </span>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-icone");
+    const el = canvasElement.querySelector(".icone");
     const typedArgs = args as Record<string, unknown>;
-    const span = el?.shadowRoot?.querySelector("span");
+    const span = el;
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("L'élément icône est présent avec la bonne classe", async () => {

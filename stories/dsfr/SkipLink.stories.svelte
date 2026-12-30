@@ -34,45 +34,42 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-skiplink items={args.items} aria-label={args.ariaLabel}></dsfr-skiplink>
+  <DsfrSkipLink items={args.items} aria-label={args.ariaLabel}></DsfrSkipLink>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-skiplink");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-skiplinks");
     const { items: itemsData, ariaLabel } = args as unknown as {
       items: { label: string }[];
       ariaLabel: string;
     };
 
     await step("La navigation a le bon aria-label", async () => {
-      const nav = shadow?.querySelector("nav[role='navigation']");
+      const nav = el?.querySelector("nav[role='navigation']");
 
       await expect(nav?.getAttribute("aria-label")).toBe(ariaLabel);
     });
 
     await step("Les liens d'évitement correspondent aux données", async () => {
-      const items = shadow?.querySelectorAll(".fr-skiplinks__list li");
+      const items = el?.querySelectorAll(".fr-skiplinks__list li");
 
       await expect(items?.length).toBe(itemsData.length);
     });
 
     await step("Le composant est masqué par défaut", async () => {
-      const skiplinks = shadow?.querySelector(".fr-skiplinks") as HTMLElement;
-      const rect = skiplinks?.getBoundingClientRect();
+      const rect = (el as HTMLElement)?.getBoundingClientRect();
 
       await expect(rect?.bottom).toBeLessThanOrEqual(0);
     });
 
     await step("Le composant devient visible au focus sur un lien", async () => {
-      const link = shadow?.querySelector("a") as HTMLElement;
+      const link = el?.querySelector("a") as HTMLElement;
 
       link?.focus();
 
-      const skiplinks = shadow?.querySelector(".fr-skiplinks") as HTMLElement;
-      const rect = skiplinks?.getBoundingClientRect();
+      const rect = (el as HTMLElement)?.getBoundingClientRect();
 
       await expect(rect?.top).toBeGreaterThanOrEqual(0);
 

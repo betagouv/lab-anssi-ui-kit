@@ -1,15 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      title: { attribute: "title", type: "String" },
-      size: { attribute: "size", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-logo"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { Size } from "$lib/types";
 
   type LogoSize = Extract<Size, "sm" | "md" | "lg">;
@@ -36,7 +25,5 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/box-sizing";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/logo/logo.main.css";
-
-  @include set-shadow-host("inline-block");
   @include set-dsfr-sizing("logo");
 </style>

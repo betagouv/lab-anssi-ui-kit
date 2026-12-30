@@ -69,20 +69,20 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-connect
+  <DsfrConnect
     id={args.id}
     href={args.href}
     variant={args.variant}
     markup={args.markup}
     disabled={args.disabled || undefined}
-  ></dsfr-connect>
+  ></DsfrConnect>
 {/snippet}
 
 <Story
   name="Défaut (Pro Connect)"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-connect");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-connect-group");
+    const button = el?.querySelector(".fr-connect");
     const variant = ((args as unknown as { variant?: string }).variant ?? "pro") as
       "default" | "plus" | "pro";
     const brands: Record<string, { label: string; name: string }> = {
@@ -93,8 +93,6 @@
     const expectedBrand = brands[variant];
 
     await step("Le bouton a la classe de variante correspondante", async () => {
-      const button = shadow?.querySelector(".fr-connect");
-
       if (variant !== "default") {
         await expect(button?.classList.contains(`fr-connect--${variant}`)).toBe(true);
       } else {
@@ -104,17 +102,17 @@
     });
 
     await step("Le texte de la marque correspond à la variante", async () => {
-      const brand = shadow?.querySelector(".fr-connect__brand");
+      const brand = el?.querySelector(".fr-connect__brand");
 
       await expect(brand?.textContent?.trim()).toBe(expectedBrand.label);
 
-      const login = shadow?.querySelector(".fr-connect__login");
+      const login = el?.querySelector(".fr-connect__login");
 
       await expect(login?.textContent?.trim()).toBe("S'identifier avec");
     });
 
     await step("Le lien d'information est présent", async () => {
-      const link = shadow?.querySelector("a.fr-link");
+      const link = el?.querySelector("a.fr-link");
 
       await expect(link).toBeTruthy();
       await expect(link?.textContent?.trim()).toContain(expectedBrand.name);
@@ -126,18 +124,16 @@
   name="France Connect"
   args={{ id: "france-connect", variant: "default" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-connect");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-connect-group");
+    const button = el?.querySelector(".fr-connect");
 
     await step("Le bouton n'a pas la classe pro ou plus", async () => {
-      const button = shadow?.querySelector(".fr-connect");
-
       await expect(button?.classList.contains("fr-connect--pro")).toBe(false);
       await expect(button?.classList.contains("fr-connect--plus")).toBe(false);
     });
 
     await step("Le texte de la marque est FranceConnect", async () => {
-      const brand = shadow?.querySelector(".fr-connect__brand");
+      const brand = el?.querySelector(".fr-connect__brand");
 
       await expect(brand?.textContent?.trim()).toBe("FranceConnect");
     });
@@ -148,23 +144,21 @@
   name="France Connect Plus"
   args={{ id: "france-connect-plus", variant: "plus" }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-connect");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-connect-group");
+    const button = el?.querySelector(".fr-connect");
 
     await step("Le bouton a la classe fr-connect--plus", async () => {
-      const button = shadow?.querySelector(".fr-connect");
-
       await expect(button?.classList.contains("fr-connect--plus")).toBe(true);
     });
 
     await step("Le texte de la marque est FranceConnect", async () => {
-      const brand = shadow?.querySelector(".fr-connect__brand");
+      const brand = el?.querySelector(".fr-connect__brand");
 
       await expect(brand?.textContent?.trim()).toBe("FranceConnect");
     });
 
     await step("Le lien mentionne FranceConnect+", async () => {
-      const link = shadow?.querySelector("a.fr-link");
+      const link = el?.querySelector("a.fr-link");
 
       await expect(link?.textContent?.trim()).toContain("FranceConnect+");
     });

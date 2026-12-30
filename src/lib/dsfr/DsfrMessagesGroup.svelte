@@ -1,21 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      warningMessage: { attribute: "warning-message", type: "String" },
-      messages: { attribute: "messages", type: "Object" },
-      context: { attribute: "context", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-messages-group"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   /**
    * Structure de messages contrainte :
    * - `errors` et `valids` sont mutuellement exclusifs (union discriminée)
@@ -125,8 +108,6 @@
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/module/message";
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/scheme";
   @include _form-scheme();
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("messages-group") {
     &--field {
       // Contexte field (défaut) : input, select, checkbox, toggle…

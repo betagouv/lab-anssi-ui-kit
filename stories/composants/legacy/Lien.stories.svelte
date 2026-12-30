@@ -53,7 +53,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-lien
+  <Lien
     titre={args.titre}
     href={args.href}
     variante={args.variante}
@@ -61,18 +61,18 @@
     icone={args.icone}
     apparence={args.apparence}
     cible={args.cible}
-    position-icone={args.positionIcone}
+    positionIcone={args.positionIcone}
     actif={args.actif || undefined}
-    largeur-maximale={args.largeurMaximale || undefined}
-  ></lab-anssi-lien>
+    largeurMaximale={args.largeurMaximale || undefined}
+  ></Lien>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-lien");
+    const el = canvasElement.querySelector("a");
     const typedArgs = args as Record<string, unknown>;
-    const link = el?.shadowRoot?.querySelector("a") as HTMLAnchorElement | null;
+    const link = el as HTMLAnchorElement | null;
 
     await step("Le composant est rendu", async () => {
       await expect(link).toBeTruthy();
@@ -89,7 +89,7 @@
     });
 
     await step("L'icône est présente ou absente selon les props", async () => {
-      const icone = el?.shadowRoot?.querySelector(".icone");
+      const icone = el?.querySelector(".icone");
 
       if (typedArgs.positionIcone !== "sans" && typedArgs.icone) {
         await expect(icone).toBeTruthy();
@@ -103,31 +103,29 @@
 
 <Story name="Taille de police 1rem">
   <p style="font-size: 1rem; line-height: 1.5rem; color: #584cfc">
-    Lorem ipsum <lab-anssi-lien titre="dolor sit plop" cible="#" apparence="lien-texte"
-    ></lab-anssi-lien> amet.
+    Lorem ipsum <Lien titre="dolor sit plop" cible="#" apparence="lien-texte"></Lien> amet.
   </p>
 </Story>
 
 <Story name="Taille de police 2rem">
   <p style="font-size: 2rem; line-height: 3rem; color: #18753c">
-    Lorem ipsum <lab-anssi-lien titre="dolor sit plop" cible="#" apparence="lien-texte"
-    ></lab-anssi-lien> amet.
+    Lorem ipsum <Lien titre="dolor sit plop" cible="#" apparence="lien-texte"></Lien> amet.
   </p>
 </Story>
 
 <Story name="Avec usage du slot par défaut">
   {#snippet template(args: Args)}
-    <lab-anssi-lien
+    <Lien
       href={args.href}
       variante={args.variante}
       taille={args.taille}
       icone={args.icone}
       apparence={args.apparence}
       cible={args.cible}
-      position-icone={args.positionIcone}
+      positionIcone={args.positionIcone}
       actif={args.actif || undefined}
     >
       Libellé via le slot
-    </lab-anssi-lien>
+    </Lien>
   {/snippet}
 </Story>

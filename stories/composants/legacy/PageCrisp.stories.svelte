@@ -44,34 +44,31 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-page-crisp
-    contenu={args.contenu}
-    table-des-matieres={JSON.stringify(args.tableDesMatieres)}
-  ></lab-anssi-page-crisp>
+  <PageCrisp contenu={args.contenu} tableDesMatieres={args.tableDesMatieres}></PageCrisp>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-page-crisp");
+    const el = canvasElement.querySelector("div");
     const typedArgs = args as Record<string, unknown>;
     const tableDesMatieresArgs = (typedArgs.tableDesMatieres ?? []) as { texte: string }[];
 
     await step("Le composant est rendu", async () => {
-      const article = el?.shadowRoot?.querySelector("article");
+      const article = el?.querySelector("article");
 
       await expect(article).toBeTruthy();
     });
 
     await step("Le contenu HTML est injecté", async () => {
-      const contenu = el?.shadowRoot?.querySelector(".contenu");
+      const contenu = el?.querySelector(".contenu");
 
       await expect(contenu).toBeTruthy();
       await expect(contenu?.textContent?.length).toBeGreaterThan(0);
     });
 
     await step("La table des matières contient les bons liens", async () => {
-      const sommaire = el?.shadowRoot?.querySelector(".sommaire");
+      const sommaire = el?.querySelector(".sommaire");
       const liens = sommaire?.querySelectorAll("a");
 
       await expect(liens?.length).toBe(tableDesMatieresArgs.length);

@@ -35,26 +35,25 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-quote
+  <DsfrQuote
     text={args.text}
     size={args.size}
-    has-author={args.hasAuthor || undefined}
+    hasAuthor={args.hasAuthor || undefined}
     author={args.author}
-    has-details={args.hasDetails || undefined}
+    hasDetails={args.hasDetails || undefined}
     sources={args.sources}
-    has-image={args.hasImage || undefined}
+    hasImage={args.hasImage || undefined}
     src={args.src}
     alt={args.alt}
     accent={args.accent}
-    source-url={args.sourceUrl}
-  ></dsfr-quote>
+    sourceUrl={args.sourceUrl}
+  ></DsfrQuote>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-quote");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-quote");
     const {
       text,
       author: authorName,
@@ -66,25 +65,25 @@
     };
 
     await step("Le texte de la citation est affiché", async () => {
-      const blockquote = shadow?.querySelector("blockquote");
+      const blockquote = el?.querySelector("blockquote");
 
       await expect(blockquote?.textContent).toContain(text);
     });
 
     await step("L'auteur est affiché", async () => {
-      const author = shadow?.querySelector(".fr-quote__author");
+      const author = el?.querySelector(".fr-quote__author");
 
       await expect(author?.textContent?.trim()).toBe(authorName);
     });
 
     await step("Les sources sont affichées", async () => {
-      const items = shadow?.querySelectorAll(".fr-quote__source li");
+      const items = el?.querySelectorAll(".fr-quote__source li");
 
       await expect(items?.length).toBe(sourcesData?.length ?? 0);
     });
 
     await step("L'image est affichée avec la bonne source", async () => {
-      const image = shadow?.querySelector(".fr-quote__image img") as HTMLImageElement;
+      const image = el?.querySelector(".fr-quote__image img") as HTMLImageElement;
 
       await expect(image?.src).toBeTruthy();
     });
@@ -97,11 +96,10 @@
     hasAuthor: false,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-quote");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-quote");
 
     await step("L'auteur n'est pas affiché", async () => {
-      const author = shadow?.querySelector(".fr-quote__author");
+      const author = el?.querySelector(".fr-quote__author");
 
       await expect(author).toBeNull();
     });
@@ -121,19 +119,16 @@
     hasImage: false,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-quote");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-quote");
 
     await step("L'image n'est pas affichée", async () => {
-      const image = shadow?.querySelector(".fr-quote__image");
+      const image = el?.querySelector(".fr-quote__image");
 
       await expect(image).toBeNull();
     });
 
     await step("La classe column n'est pas appliquée", async () => {
-      const figure = shadow?.querySelector("figure.fr-quote");
-
-      await expect(figure?.classList.contains("fr-quote--column")).toBe(false);
+      await expect(el?.classList.contains("fr-quote--column")).toBe(false);
     });
   }}
 />

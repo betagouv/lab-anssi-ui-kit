@@ -1,18 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      href: { attribute: "href", type: "String" },
-      variant: { attribute: "variant", type: "String" },
-      markup: { attribute: "markup", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-connect"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import DsfrLink from "./DsfrLink.svelte";
 
   export interface DsfrConnectProps {
@@ -90,8 +76,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/reset/module/tap-highlight";
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/connect/connect.main.css";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("connect-group");
 
   .fr-connect {

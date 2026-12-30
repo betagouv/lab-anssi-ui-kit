@@ -1,21 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      isExpanded: { attribute: "is-expanded", type: "Boolean" },
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      content: { attribute: "content", type: "String" },
-      titleMarkupLevel: { attribute: "title-markup-level", type: "Number" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-accordion"),
-  }}
-/>
-
 <script lang="ts">
   import { headingLevels, type HeadingLevel, type HeadingMarkup } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
-  setThemeable($host());
   export interface DsfrAccordionProps {
     /** 'Attribut 'id' du collapse de l'accordéon */
     id?: string;
@@ -80,7 +65,5 @@
   @include _core-scheme;
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/accordion/main";
-
-  @include set-shadow-host();
   @include set-dsfr-sizing("accordion");
 </style>

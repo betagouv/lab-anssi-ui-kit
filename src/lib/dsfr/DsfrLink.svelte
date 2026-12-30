@@ -1,36 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      label: { attribute: "label", type: "String" },
-      size: { attribute: "size", type: "String" },
-      id: { attribute: "id", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      blank: { attribute: "blank", type: "Boolean" },
-      title: { attribute: "title", type: "String" },
-      href: { attribute: "href", type: "String" },
-      download: { attribute: "download", type: "String" },
-      detail: { attribute: "detail", type: "String" },
-      hreflang: { attribute: "hreflang", type: "String" },
-      assess: { attribute: "assess", type: "Boolean" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      icon: { attribute: "icon", type: "String" },
-      iconPlace: { attribute: "icon-place", type: "String" },
-      neutral: { attribute: "neutral", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-link", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { ButtonSize, LinkIconPlace } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
+  import { setIconClass } from "$lib/utilitaires";
   export interface DsfrLinkProps {
     /** Libellé du lien. Optionnel si le slot par défaut est utilisé. */
     label?: string;
@@ -137,8 +107,6 @@
   @include _core-scheme;
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/link/main";
-
-  @include set-shadow-host("inline", false, $tag: "dsfr-link");
   @include set-dsfr-sizing("link") {
     &--neutral {
       color: currentColor;
