@@ -1,18 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { reflect: false, type: "String", attribute: "titre" },
-      paragraphe: { reflect: false, type: "String", attribute: "paragraphe" },
-      action: { reflect: false, type: "Object", attribute: "action" },
-      ordre: { reflect: false, type: "String", attribute: "ordre" },
-      illustration: { reflect: false, type: "Object", attribute: "illustration" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-brique-contenu-a-deux-colonnes"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import Brique from "$lib/composants/vitrines-produits/briques/Brique.svelte";
   import type { Action, Image } from "$lib/types";
 
@@ -164,14 +150,6 @@
           max-height: 330px;
         }
       }
-    }
-
-    :global(::slotted([slot="titre"])) {
-      @include titre();
-    }
-
-    :global(::slotted([slot="paragraphe"])) {
-      @include paragraphe();
     }
   }
 </style>

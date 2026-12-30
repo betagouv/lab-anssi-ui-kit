@@ -1,28 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { attribute: "titre", type: "String" },
-      baliseTitre: { attribute: "balise-titre", type: "String" },
-      description: { attribute: "description", type: "String" },
-      mention: { attribute: "mention", type: "String" },
-      urlImage: { attribute: "url-image", type: "String" },
-      sansBoutons: { attribute: "sans-boutons", type: "Boolean" },
-      sansImage: { attribute: "sans-image", type: "Boolean" },
-      sansMention: { attribute: "sans-mention", type: "Boolean" },
-      avecFilAriane: { attribute: "avec-fil-ariane", type: "Boolean" },
-      liensFilAriane: { attribute: "liens-fil-ariane", type: "Array" },
-      type: { attribute: "type", type: "String" },
-      theme: { attribute: "theme", type: "String" },
-      inverse: { attribute: "inverse", type: "Boolean" },
-      simple: { attribute: "simple", type: "Boolean" },
-      ficheCatalogue: { attribute: "fiche-catalogue", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-bandeau-page"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import DsfrBreadcrumb, { type DsfrBreadcrumbProps } from "$lib/dsfr/DsfrBreadcrumb.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
 
@@ -160,12 +136,6 @@
   @import "@gouvfr/dsfr/src/dsfr/core/style/selector/setting/breakpoint";
   @import "@gouvfr/dsfr/src/dsfr/core/style/selector/tool/breakpoint";
 
-  :host {
-    display: block;
-    background-color: transparent;
-    box-sizing: border-box;
-  }
-
   .lab-anssi-bandeau-page {
     background-color: var(--background-color, var(--artwork-major-blue-france));
     overflow: hidden;
@@ -202,8 +172,7 @@
       }
     }
 
-    &__titre,
-    :global(::slotted([slot="titre"])) {
+    &__titre {
       color: var(--text-color-titre, var(--text-inverted-grey));
       font-weight: 700;
       font-size: rem(40px);
@@ -211,8 +180,7 @@
       margin-block: 0 rem(12px);
     }
 
-    &__description,
-    :global(::slotted([slot="description"])) {
+    &__description {
       color: var(--text-color-description, var(--text-inverted-grey));
       font-size: rem(18px);
       line-height: rem(28px);
@@ -229,8 +197,7 @@
       }
     }
 
-    &__mention,
-    :global(::slotted([slot="mention"])) {
+    &__mention {
       color: var(--text-color-description, var(--text-inverted-grey));
       font-size: rem(14px);
       line-height: rem(24px);

@@ -1,24 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      size: { attribute: "size", type: "String" },
-      caption: { attribute: "caption", type: "String" },
-      hasLink: { attribute: "has-link", type: "Boolean" },
-      linkLabel: { attribute: "link-label", type: "String" },
-      linkHref: { attribute: "link-href", type: "String" },
-      type: { attribute: "type", type: "String" },
-      imgRatio: { attribute: "img-ratio", type: "String" },
-      vidRatio: { attribute: "vid-ratio", type: "String" },
-      img: { attribute: "img", type: "Object" },
-      vid: { attribute: "vid", type: "Object" },
-      svg: { attribute: "svg", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-content"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent } from "$lib/utilitaires";
   import type { Size } from "$lib/types";
 
   type Image = {
@@ -130,10 +110,5 @@
   @import "@gouvfr/dsfr/dist/component/content/content.main.css";
   @import "@gouvfr/dsfr/dist/component/link/link.main.css";
 
-  @include set-shadow-host();
-  @include set-dsfr-sizing("content-media") {
-    :global(::slotted([slot="image"])) {
-      @include size(100%, auto);
-    }
-  }
+  @include set-dsfr-sizing("content-media");
 </style>

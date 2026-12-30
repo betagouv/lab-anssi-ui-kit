@@ -1,20 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      text: { attribute: "text", type: "String" },
-      id: { attribute: "id", type: "String" },
-      size: { attribute: "size", type: "String" },
-      accent: { attribute: "accent", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-highlight"),
-  }}
-/>
-
 <script lang="ts">
   import type { Accent, Size } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
-  setThemeable($host());
 
   type HighlightSize = Extract<Size, "sm" | "md" | "lg">;
   export interface DsfrHighlightProps {
@@ -53,10 +38,5 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/highlight/highlight.main.min.css";
 
-  @include set-shadow-host();
-  @include set-dsfr-sizing("highlight") {
-    :global(::slotted([slot="text"])) {
-      @include text-style("md", true, true, null, true);
-    }
-  }
+  @include set-dsfr-sizing("highlight");
 </style>

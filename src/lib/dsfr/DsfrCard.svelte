@@ -1,58 +1,8 @@
-<svelte:options
-  customElement={{
-    props: {
-      src: { attribute: "src", type: "String" },
-      alt: { attribute: "alt", type: "String" },
-      id: { attribute: "id", type: "String" },
-      title: { attribute: "title", type: "String" },
-      hasDescription: { attribute: "has-description", type: "Boolean" },
-      description: { attribute: "description", type: "String" },
-      hasDetailStart: { attribute: "has-detail-start", type: "Boolean" },
-      detailStart: { attribute: "detail-start", type: "String" },
-      hasDetailStartIcon: { attribute: "has-detail-start-icon", type: "Boolean" },
-      detailStartIcon: { attribute: "detail-start-icon", type: "String" },
-      hasDetailEnd: { attribute: "has-detail-end", type: "Boolean" },
-      detailEnd: { attribute: "detail-end", type: "String" },
-      hasDetailEndIcon: { attribute: "has-detail-end-icon", type: "Boolean" },
-      detailEndIcon: { attribute: "detail-end-icon", type: "String" },
-      markup: { attribute: "markup", type: "String" },
-      hasBadge: { attribute: "has-badge", type: "Boolean" },
-      hasTag: { attribute: "has-tag", type: "Boolean" },
-      enlarge: { attribute: "enlarge", type: "Boolean" },
-      actionMarkup: { attribute: "action-markup", type: "String" },
-      actionTitle: { attribute: "action-title", type: "String" },
-      href: { attribute: "href", type: "String" },
-      blank: { attribute: "blank", type: "Boolean" },
-      noLink: { attribute: "no-link", type: "Boolean" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      size: { attribute: "size", type: "String" },
-      horizontal: { attribute: "horizontal", type: "Boolean" },
-      horizontalProportion: { attribute: "horizontal-proportion", type: "String" },
-      hasHeaderBadge: { attribute: "has-header-badge", type: "Boolean" },
-      imageRatio: { attribute: "image-ratio", type: "String" },
-      hasButtons: { attribute: "has-buttons", type: "Boolean" },
-      hasLinks: { attribute: "has-links", type: "Boolean" },
-      variations: { attribute: "variations", type: "String" },
-      download: { attribute: "download", type: "Boolean" },
-      noIcon: { attribute: "no-icon", type: "Boolean" },
-      lang: { attribute: "lang", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-card", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Size } from "$lib/types";
   import DsfrCardContent from "./DsfrCardContent.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-
-  setThemeable($host());
+  import { setIconClass } from "$lib/utilitaires";
 
   type CardSize = Extract<Size, "sm" | "md" | "lg">;
 
@@ -368,13 +318,11 @@
   @import "@gouvfr/dsfr/dist/component/link/link.main.css";
   @import "@gouvfr/dsfr/dist/component/card/card.main.css";
 
-  @include set-shadow-host();
   @include set-dsfr-sizing("card") {
     height: 100%;
 
     &__header:not(.fr-card__header--custom-badges) :global(.fr-badges-group),
-    &__header-badges,
-    :global(::slotted([slot="headerbadges"])) {
+    &__header-badges {
       left: 0;
       padding: 0.75rem;
       position: absolute;

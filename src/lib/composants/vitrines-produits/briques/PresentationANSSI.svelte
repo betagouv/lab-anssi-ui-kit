@@ -1,16 +1,5 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { attribute: "titre", type: "String" },
-      labelBouton: { attribute: "label-bouton", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-presentation-anssi"),
-  }}
-/>
-
 <script lang="ts">
   import { srcAsset } from "$lib/assets/assets.js";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
 
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
@@ -23,8 +12,6 @@
   }
 
   const { titre = "Qu'est-ce que l'ANSSI ?", labelBouton = "En savoir plus" }: Props = $props();
-
-  setThemeable($host());
 </script>
 
 <section class="presentation-anssi">
@@ -118,8 +105,7 @@
       }
     }
 
-    &__titre,
-    :global(::slotted([slot="titre"])) {
+    &__titre {
       color: var(--presentation-anssi-couleur-titre, var(--text-title-grey));
 
       margin: 0 auto 1rem;

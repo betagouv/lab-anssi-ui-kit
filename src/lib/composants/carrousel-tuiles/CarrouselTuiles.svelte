@@ -1,22 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      tuiles: { attribute: "tuiles", type: "Array" },
-      fond: { attribute: "fond", type: "String" },
-      regionLabel: { attribute: "region-label", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-carrousel-tuiles", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Tuiles } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
 
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrTile from "$lib/dsfr/DsfrTile.svelte";
@@ -35,8 +19,6 @@
     fond = "clair",
     regionLabel = "Contenu du carrousel",
   }: CarrouselTuilesProps = $props();
-
-  setThemeable($host());
 
   let elementCarrousel: HTMLDivElement | undefined = $state();
   let estAuDebut = $state(true);
@@ -161,11 +143,6 @@
 <style lang="scss">
   @import "@gouvfr/dsfr/src/dsfr/core/index";
 
-  :host(lab-anssi-carrousel-tuiles) {
-    display: block;
-    box-sizing: border-box;
-  }
-
   .lab-anssi-carrousel-tuiles {
     --espacement: 16px;
     box-sizing: border-box;
@@ -225,8 +202,7 @@
     }
 
     &__element,
-    &__conteneur > :global(:where(:not(slot))),
-    :global(::slotted(*)) {
+    &__conteneur > :global(*) {
       @include respond-to("sm") {
         min-width: calc(100% - (var(--espacement) * 2));
         scroll-snap-align: center;
