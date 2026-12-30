@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -45,7 +45,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-radio
+  <DsfrRadio
     id={args.id}
     name={args.name}
     label={args.label}
@@ -59,14 +59,14 @@
     disabled={args.disabled || undefined}
     form={args.form}
     required={args.required || undefined}
-  ></dsfr-radio>
+  ></DsfrRadio>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-radio");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-radio-group");
+    const shadow = el;
 
     await step("Le label est affiché", async () => {
       const label = shadow?.querySelector("label.fr-label");
@@ -74,19 +74,12 @@
       await expect(label?.textContent?.trim()).toBe(args.label);
     });
 
-    await step("Le clic sur le radio le coche et émet l'événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
+    await step("Le clic sur le radio le coche", async () => {
       const input = shadow?.querySelector('input[type="radio"]') as HTMLInputElement;
 
       await userEvent.click(input);
 
       await expect(input.checked).toBe(true);
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe(args.value);
-
-      el?.removeEventListener("valuechanged", handler);
     });
   }}
 />

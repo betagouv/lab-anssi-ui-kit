@@ -97,7 +97,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-checkboxes-group
+  <DsfrCheckboxesGroup
     id={args.id}
     legend={args.legend}
     checkboxes={args.checkboxes}
@@ -107,21 +107,20 @@
     disabled={args.disabled || undefined}
     values={args.values}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-    legend-size={args.legendSize}
-    legend-weight={args.legendWeight}
-  ></dsfr-checkboxes-group>
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+    legendSize={args.legendSize}
+    legendWeight={args.legendWeight}
+  ></DsfrCheckboxesGroup>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-checkboxes-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
 
     await step("La légende est affichée avec le bon texte", async () => {
-      const legend = shadow?.querySelector("legend.fr-fieldset__legend");
+      const legend = el?.querySelector("legend.fr-fieldset__legend");
 
       await expect(legend).toBeTruthy();
       await expect(legend?.textContent?.trim()).toContain(args.legend);
@@ -130,11 +129,11 @@
     await step("Le bon nombre de checkboxes est rendu avec les bons labels", async () => {
       const checkboxesData =
         (args as unknown as { checkboxes: { label: string }[] }).checkboxes ?? [];
-      const inputs = shadow?.querySelectorAll("input[type='checkbox']");
+      const inputs = el?.querySelectorAll("input[type='checkbox']");
 
       await expect(inputs?.length).toBe(checkboxesData.length);
 
-      const labels = shadow?.querySelectorAll("label.fr-label");
+      const labels = el?.querySelectorAll("label.fr-label");
 
       for (let i = 0; i < checkboxesData.length; i++) {
         await expect(labels?.[i]?.textContent?.trim()).toContain(checkboxesData[i].label);
@@ -142,7 +141,7 @@
     });
 
     await step("Cocher une checkbox met à jour son état", async () => {
-      const firstCheckbox = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
+      const firstCheckbox = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
 
       await userEvent.click(firstCheckbox);
 
@@ -150,7 +149,7 @@
     });
 
     await step("Cliquer à nouveau décoche la checkbox", async () => {
-      const firstCheckbox = shadow?.querySelector("input[type='checkbox']") as HTMLInputElement;
+      const firstCheckbox = el?.querySelector("input[type='checkbox']") as HTMLInputElement;
 
       await userEvent.click(firstCheckbox);
 
@@ -176,13 +175,10 @@
   name="Désactivé"
   args={{ ...args, disabled: true, checkboxes: checkboxes3 }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-checkboxes-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
 
     await step("Le fieldset est désactivé", async () => {
-      const fieldset = shadow?.querySelector("fieldset.fr-fieldset") as HTMLFieldSetElement;
-
-      await expect(fieldset?.disabled).toBe(true);
+      await expect((el as HTMLFieldSetElement)?.disabled).toBe(true);
     });
   }}
 />
@@ -191,17 +187,14 @@
   name="Erreur"
   args={{ ...args, status: "error", checkboxes: checkboxes3 }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-checkboxes-group");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-fieldset");
 
     await step("Le fieldset a la classe de statut correspondante", async () => {
-      const fieldset = shadow?.querySelector("fieldset.fr-fieldset");
-
-      await expect(fieldset?.classList.contains(`fr-fieldset--${args.status}`)).toBe(true);
+      await expect(el?.classList.contains(`fr-fieldset--${args.status}`)).toBe(true);
     });
 
     await step("Le message d'erreur est affiché", async () => {
-      const message = shadow?.querySelector(`.fr-message--${args.status}`);
+      const message = el?.querySelector(`.fr-message--${args.status}`);
 
       await expect(message).toBeTruthy();
     });

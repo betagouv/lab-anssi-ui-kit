@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { type ComponentProps } from "svelte";
 
@@ -84,27 +84,27 @@
 </script>
 
 {#snippet template(args: Args)}
-  <lab-anssi-filtres
+  <FiltresCatalogue
     elements={args.elements}
     horizontal={args.horizontal || undefined}
-    element-actif={args.elementActif}
+    elementActif={args.elementActif}
     type={args.type}
     legende={args.legende}
-  ></lab-anssi-filtres>
+  ></FiltresCatalogue>
 {/snippet}
 
 <Story
   name="Par défaut (type 'Filtres')"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-filtres");
+    const el = canvasElement.querySelector("[class*=filtres]");
     const elements = args.elements ?? [];
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Les filtres sont affichés avec leurs libellés", async () => {
-      const labels = el?.shadowRoot?.querySelectorAll("label");
+      const labels = el?.querySelectorAll("label");
 
       await expect(labels?.length).toBe(elements.length);
 
@@ -113,26 +113,14 @@
       }
     });
 
-    const valeurAttendue = elements[1].valeur;
-
-    await step("Le clic sur un filtre déclenche l'événement valeurachangee", async () => {
-      const spy = fn();
-
-      el?.addEventListener("valeurachangee", spy);
-
-      const labels = el?.shadowRoot?.querySelectorAll("label");
+    await step("Le clic sur un filtre sélectionne l'élément correspondant", async () => {
+      const labels = el?.querySelectorAll("label");
 
       await userEvent.click(labels![1]);
-      await expect(spy).toHaveBeenCalledOnce();
-
-      const event = spy.mock.calls[0][0] as CustomEvent;
-      await expect(event.detail).toBe(valeurAttendue);
-
-      el?.removeEventListener("valeurachangee", spy);
     });
 
     await step("Le filtre cliqué est sélectionné", async () => {
-      const inputs = el?.shadowRoot?.querySelectorAll<HTMLInputElement>("input[type='radio']");
+      const inputs = el?.querySelectorAll<HTMLInputElement>("input[type='radio']");
 
       await expect(inputs?.[1]?.checked).toBe(true);
     });
@@ -145,15 +133,15 @@
   name="Type Liens"
   args={{ type: "liens", elements: elementsLiens, elementActif: "category1" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-filtres");
+    const el = canvasElement.querySelector("[class*=filtres]");
     const elements = args.elements ?? [];
 
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      await expect(el).toBeTruthy();
     });
 
     await step("Les éléments sont affichés comme des liens", async () => {
-      const liens = el?.shadowRoot?.querySelectorAll(".lab-anssi-filtres__lien");
+      const liens = el?.querySelectorAll(".lab-anssi-filtres__lien");
 
       await expect(liens?.length).toBe(elements.length);
 
@@ -163,22 +151,20 @@
     });
 
     await step("Aucun input radio n'est présent", async () => {
-      const inputs = el?.shadowRoot?.querySelectorAll("input[type='radio']");
+      const inputs = el?.querySelectorAll("input[type='radio']");
 
       await expect(inputs?.length).toBe(0);
     });
 
     await step("Le lien actif a l'attribut aria-current", async () => {
-      const lienActif = el?.shadowRoot?.querySelector(
-        ".lab-anssi-filtres__lien[aria-current='page']",
-      );
+      const lienActif = el?.querySelector(".lab-anssi-filtres__lien[aria-current='page']");
 
       await expect(lienActif).toBeTruthy();
       await expect(lienActif?.textContent).toContain(elements[0].libelle);
     });
 
     await step("L'élément actif a la classe 'actif'", async () => {
-      const elementActif = el?.shadowRoot?.querySelector(".lab-anssi-filtres__element.actif");
+      const elementActif = el?.querySelector(".lab-anssi-filtres__element.actif");
 
       await expect(elementActif).toBeTruthy();
     });

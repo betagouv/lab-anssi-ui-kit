@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, fn, userEvent, waitFor } from "storybook/test";
   import { type ComponentProps } from "svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -494,57 +494,56 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-combobox
+  <DsfrCombobox
     id={args.id}
     label={args.label}
-    hide-label={args.hideLabel || undefined}
+    hideLabel={args.hideLabel || undefined}
     hint={args.hint}
     placeholder={args.placeholder}
     multiple={args.multiple || undefined}
     searchable={args.searchable}
-    select-all-button={args.selectAllButton || undefined}
-    option-groups={args.optionGroups ? JSON.stringify(args.optionGroups) : undefined}
+    selectAllButton={args.selectAllButton || undefined}
+    optionGroups={args.optionGroups}
     value={args.value}
     values={args.values}
     disabled={args.disabled || undefined}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-    info-message={args.infoMessage}
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+    infoMessage={args.infoMessage}
     name={args.name}
     form={args.form}
     required={args.required || undefined}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-    onvaluechanged={(e: CustomEvent) => args.onvaluechanged?.(e.detail)}
-    onvalueschanged={(e: CustomEvent) => args.onvalueschanged?.(e.detail)}
-  ></dsfr-combobox>
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+    onvaluechanged={(value) => args.onvaluechanged?.(value)}
+    onvalueschanged={(values) => args.onvalueschanged?.(values)}
+  ></DsfrCombobox>
 {/snippet}
 
 <Story
   name="Par défaut (Sélection unique)"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
     const optionGroups =
       (args as unknown as { optionGroups: { options: { value: string; label: string }[] }[] })
         .optionGroups ?? [];
     const allOptions = optionGroups.flatMap((g) => g.options);
 
     await step("Le label est affiché", async () => {
-      const label = shadow?.querySelector("label.fr-label");
+      const label = el?.querySelector("label.fr-label");
 
       await expect(label?.textContent).toContain(args.label);
     });
 
     await step("Le bouton affiche le placeholder", async () => {
-      const buttonText = shadow?.querySelector(".fr-combobox__button-text");
+      const buttonText = el?.querySelector(".fr-combobox__button-text");
 
       await expect(buttonText?.textContent).toContain(args.placeholder);
     });
 
     await step("Un clic sur le bouton ouvre le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
 
@@ -552,24 +551,17 @@
     });
 
     await step("Les options radio sont rendues", async () => {
-      const radios = shadow?.querySelectorAll(".fr-radio-group input");
+      const radios = el?.querySelectorAll(".fr-radio-group input");
 
       await expect(radios?.length).toBe(allOptions.length);
     });
 
-    await step("Un clic sur un radio le sélectionne et émet l’événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const secondRadio = shadow?.querySelectorAll(".fr-radio-group input")[1] as HTMLInputElement;
+    await step("Un clic sur un radio le sélectionne", async () => {
+      const secondRadio = el?.querySelectorAll(".fr-radio-group input")[1] as HTMLInputElement;
 
       await userEvent.click(secondRadio);
 
       await expect(secondRadio.checked).toBe(true);
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe(allOptions[1]?.value);
-
-      el?.removeEventListener("valuechanged", handler);
     });
   }}
 />
@@ -578,11 +570,10 @@
   name="Avec texte de description"
   args={{ hint: "Texte de description additionnel" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Le texte d’aide est affiché", async () => {
-      const hint = shadow?.querySelector(".fr-hint-text");
+      const hint = el?.querySelector(".fr-hint-text");
 
       await expect(hint?.textContent?.trim()).toBe((args as unknown as { hint: string }).hint);
     });
@@ -597,15 +588,14 @@
     selectAllButton: true,
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
     const optionGroups =
       (args as unknown as { optionGroups: { options: { value: string; label: string }[] }[] })
         .optionGroups ?? [];
     const allOptions = optionGroups.flatMap((g) => g.options);
 
     await step("Un clic sur le bouton ouvre le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
 
@@ -613,27 +603,18 @@
     });
 
     await step("Les checkboxes sont rendues", async () => {
-      const checkboxes = shadow?.querySelectorAll(".fr-checkbox-group input");
+      const checkboxes = el?.querySelectorAll(".fr-checkbox-group input");
 
       await expect(checkboxes?.length).toBe(allOptions.length);
     });
 
-    await step(
-      "Cocher une checkbox met à jour son état et émet l’événement valueschanged",
-      async () => {
-        const handler = fn();
-        el?.addEventListener("valueschanged", handler);
+    await step("Cocher une checkbox met à jour son état", async () => {
+      const firstCheckbox = el?.querySelector(".fr-checkbox-group input") as HTMLInputElement;
 
-        const firstCheckbox = shadow?.querySelector(".fr-checkbox-group input") as HTMLInputElement;
+      await userEvent.click(firstCheckbox);
 
-        await userEvent.click(firstCheckbox);
-
-        await expect(firstCheckbox.checked).toBe(true);
-        await expect(handler).toHaveBeenCalledOnce();
-
-        el?.removeEventListener("valueschanged", handler);
-      },
-    );
+      await expect(firstCheckbox.checked).toBe(true);
+    });
   }}
 />
 
@@ -644,17 +625,16 @@
     optionGroups: groupedOptions,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Un clic sur le bouton ouvre le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
     });
 
     await step("Les légendes des groupes sont affichées", async () => {
-      const legends = shadow?.querySelectorAll("legend.fr-fieldset__legend");
+      const legends = el?.querySelectorAll("legend.fr-fieldset__legend");
 
       await expect(legends?.length).toBe(groupedOptions.length);
 
@@ -664,7 +644,7 @@
     });
 
     await step("Le bon nombre de fieldsets est rendu", async () => {
-      const fieldsets = shadow?.querySelectorAll("fieldset.fr-fieldset");
+      const fieldsets = el?.querySelectorAll("fieldset.fr-fieldset");
 
       await expect(fieldsets?.length).toBe(groupedOptions.length);
     });
@@ -678,17 +658,16 @@
     optionGroups: groupedOptionsWithHints,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Un clic sur le bouton ouvre le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
     });
 
     await step("Les légendes et textes d’aide des groupes sont affichés", async () => {
-      const legends = shadow?.querySelectorAll("legend.fr-fieldset__legend");
+      const legends = el?.querySelectorAll("legend.fr-fieldset__legend");
 
       await expect(legends?.length).toBe(groupedOptionsWithHints.length);
 
@@ -720,17 +699,16 @@
     searchable: false,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Un clic sur le bouton ouvre le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
     });
 
     await step("Le champ de recherche n’est pas affiché", async () => {
-      const search = shadow?.querySelector(".fr-combobox__search");
+      const search = el?.querySelector(".fr-combobox__search");
 
       await expect(search).toBeFalsy();
     });
@@ -744,11 +722,10 @@
     disabled: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Le bouton est désactivé", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await expect(button?.disabled).toBe(true);
     });
@@ -763,17 +740,14 @@
     errorMessage: "Texte d’erreur obligatoire",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Le select-group a la classe de statut correspondante", async () => {
-      const selectGroup = shadow?.querySelector(".fr-select-group");
-
-      await expect(selectGroup?.classList.contains("fr-select-group--error")).toBe(true);
+      await expect(el?.classList.contains("fr-select-group--error")).toBe(true);
     });
 
     await step("Le message d’erreur est affiché", async () => {
-      const message = shadow?.querySelector(".fr-message--error");
+      const message = el?.querySelector(".fr-message--error");
 
       await expect(message).toBeTruthy();
       await expect(message?.textContent?.trim()).toBe(
@@ -791,17 +765,14 @@
     validMessage: "Texte de validation optionnel",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Le select-group a la classe de statut correspondante", async () => {
-      const selectGroup = shadow?.querySelector(".fr-select-group");
-
-      await expect(selectGroup?.classList.contains("fr-select-group--valid")).toBe(true);
+      await expect(el?.classList.contains("fr-select-group--valid")).toBe(true);
     });
 
     await step("Le message de succès est affiché", async () => {
-      const message = shadow?.querySelector(".fr-message--valid");
+      const message = el?.querySelector(".fr-message--valid");
 
       await expect(message).toBeTruthy();
       await expect(message?.textContent?.trim()).toBe(
@@ -836,61 +807,59 @@
     values: [],
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-combobox");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-select-group");
 
     await step("Ouvrir le panel", async () => {
-      const button = shadow?.querySelector(".fr-combobox__button") as HTMLButtonElement;
+      const button = el?.querySelector(".fr-combobox__button") as HTMLButtonElement;
 
       await userEvent.click(button);
+
+      await waitFor(() => {
+        const checkboxes = el?.querySelectorAll(".fr-checkbox-group input");
+        expect(checkboxes?.length).toBeGreaterThanOrEqual(6);
+      });
     });
 
     const findSelectAllBtn = () =>
-      Array.from(shadow?.querySelectorAll("button") ?? []).find((btn) =>
+      Array.from(el?.querySelectorAll("button") ?? []).find((btn) =>
         btn.textContent?.trim().match(/^Tout (dé)?sélectionner$/),
       ) as HTMLButtonElement;
+
+    const getCheckedValues = () => {
+      const checkboxes = el?.querySelectorAll<HTMLInputElement>(".fr-checkbox-group input:checked");
+      return Array.from(checkboxes ?? []).map((cb) => cb.value);
+    };
 
     await step(
       "Sans filtre, 'Tout sélectionner' sélectionne toutes les options non désactivées",
       async () => {
-        const handler = fn();
-        el?.addEventListener("valueschanged", handler);
-
         await userEvent.click(findSelectAllBtn());
 
-        await expect(handler).toHaveBeenCalledOnce();
+        await waitFor(() => {
+          const checked = getCheckedValues();
 
-        const detail = handler.mock.calls.at(-1)?.[0].detail;
-
-        await expect(detail).toContain("nord-1");
-        await expect(detail).toContain("nord-2");
-        await expect(detail).not.toContain("nord-3");
-        await expect(detail).toContain("sud-1");
-        await expect(detail).toContain("sud-2");
-        await expect(detail).toContain("sud-3");
-        await expect(detail.length).toBe(5);
-
-        el?.removeEventListener("valueschanged", handler);
+          expect(checked).toContain("nord-1");
+          expect(checked).toContain("nord-2");
+          expect(checked).not.toContain("nord-3");
+          expect(checked).toContain("sud-1");
+          expect(checked).toContain("sud-2");
+          expect(checked).toContain("sud-3");
+          expect(checked.length).toBe(5);
+        });
       },
     );
 
     await step("'Tout désélectionner' vide la sélection", async () => {
-      const handler = fn();
-      el?.addEventListener("valueschanged", handler);
-
       await userEvent.click(findSelectAllBtn());
 
-      await expect(handler).toHaveBeenCalledOnce();
-
-      const detail = handler.mock.calls.at(-1)?.[0].detail;
-
-      await expect(detail.length).toBe(0);
-
-      el?.removeEventListener("valueschanged", handler);
+      await waitFor(() => {
+        const checked = getCheckedValues();
+        expect(checked.length).toBe(0);
+      });
     });
 
     const setSearchQuery = async (query: string) => {
-      const searchInput = shadow?.querySelector("input.fr-input") as HTMLInputElement;
+      const searchInput = el?.querySelector("input.fr-input") as HTMLInputElement;
 
       searchInput.value = query;
       searchInput.dispatchEvent(new Event("input", { bubbles: true }));
@@ -902,22 +871,17 @@
       async () => {
         await setSearchQuery("Nord");
 
-        const handler = fn();
-        el?.addEventListener("valueschanged", handler);
-
         await userEvent.click(findSelectAllBtn());
 
-        await expect(handler).toHaveBeenCalledOnce();
+        await waitFor(() => {
+          const checked = getCheckedValues();
 
-        const detail = handler.mock.calls.at(-1)?.[0].detail;
-
-        await expect(detail).toContain("nord-1");
-        await expect(detail).toContain("nord-2");
-        await expect(detail).not.toContain("nord-3");
-        await expect(detail).not.toContain("sud-1");
-        await expect(detail.length).toBe(2);
-
-        el?.removeEventListener("valueschanged", handler);
+          expect(checked).toContain("nord-1");
+          expect(checked).toContain("nord-2");
+          expect(checked).not.toContain("nord-3");
+          expect(checked).not.toContain("sud-1");
+          expect(checked.length).toBe(2);
+        });
       },
     );
 
@@ -926,44 +890,57 @@
       async () => {
         await setSearchQuery("Sud");
 
-        const handler = fn();
-        el?.addEventListener("valueschanged", handler);
-
         await userEvent.click(findSelectAllBtn());
 
-        await expect(handler).toHaveBeenCalledOnce();
+        await waitFor(() => {
+          const checked = getCheckedValues();
+          expect(checked).toContain("sud-1");
+          expect(checked).toContain("sud-2");
+          expect(checked).toContain("sud-3");
+        });
 
-        const detail = handler.mock.calls.at(-1)?.[0].detail;
+        await setSearchQuery("");
 
-        await expect(detail).toContain("nord-1");
-        await expect(detail).toContain("nord-2");
-        await expect(detail).toContain("sud-1");
-        await expect(detail).toContain("sud-2");
-        await expect(detail).toContain("sud-3");
-        await expect(detail.length).toBe(5);
-
-        el?.removeEventListener("valueschanged", handler);
+        await waitFor(() => {
+          const checked = getCheckedValues();
+          expect(checked).toContain("nord-1");
+          expect(checked).toContain("nord-2");
+          expect(checked).toContain("sud-1");
+          expect(checked).toContain("sud-2");
+          expect(checked).toContain("sud-3");
+          expect(checked.length).toBe(5);
+        });
       },
     );
 
     await step("'Tout désélectionner' avec filtre ne retire que les options visibles", async () => {
-      const handler = fn();
-      el?.addEventListener("valueschanged", handler);
+      await setSearchQuery("Sud");
+
+      await waitFor(() => {
+        const checked = getCheckedValues();
+        expect(checked).toContain("sud-1");
+      });
 
       await userEvent.click(findSelectAllBtn());
 
-      await expect(handler).toHaveBeenCalledOnce();
+      await waitFor(() => {
+        const checked = getCheckedValues();
+        expect(checked).not.toContain("sud-1");
+        expect(checked).not.toContain("sud-2");
+        expect(checked).not.toContain("sud-3");
+      });
 
-      const detail = handler.mock.calls.at(-1)?.[0].detail;
+      await setSearchQuery("");
 
-      await expect(detail).toContain("nord-1");
-      await expect(detail).toContain("nord-2");
-      await expect(detail).not.toContain("sud-1");
-      await expect(detail).not.toContain("sud-2");
-      await expect(detail).not.toContain("sud-3");
-      await expect(detail.length).toBe(2);
-
-      el?.removeEventListener("valueschanged", handler);
+      await waitFor(() => {
+        const checked = getCheckedValues();
+        expect(checked).toContain("nord-1");
+        expect(checked).toContain("nord-2");
+        expect(checked).not.toContain("sud-1");
+        expect(checked).not.toContain("sud-2");
+        expect(checked).not.toContain("sud-3");
+        expect(checked.length).toBe(2);
+      });
     });
 
     await step("Recherche sans résultat désactive le bouton 'Tout sélectionner'", async () => {

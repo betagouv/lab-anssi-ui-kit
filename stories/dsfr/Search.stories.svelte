@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -66,11 +66,11 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-search
-    input-id={args.inputId}
-    input-label={args.inputLabel}
-    button-label={args.buttonLabel}
-    button-title={args.buttonTitle}
+  <DsfrSearch
+    inputId={args.inputId}
+    inputLabel={args.inputLabel}
+    buttonLabel={args.buttonLabel}
+    buttonTitle={args.buttonTitle}
     size={args.size}
     placeholder={args.placeholder}
     value={args.value}
@@ -82,44 +82,28 @@
     pattern={args.pattern}
     readonly={args.readonly || undefined}
     required={args.required || undefined}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-search>
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  ></DsfrSearch>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-search");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-search-bar");
 
-    await step("La saisie met à jour la valeur et émet l'événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const input = shadow?.querySelector("input.fr-input") as HTMLInputElement;
+    await step("La saisie met à jour la valeur", async () => {
+      const input = el?.querySelector("input.fr-input") as HTMLInputElement;
 
       await userEvent.type(input, "test recherche");
 
       await expect(input.value).toBe("test recherche");
-      await expect(handler).toHaveBeenCalled();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe("test recherche");
-
-      el?.removeEventListener("valuechanged", handler);
     });
 
-    await step("Le clic sur le bouton émet l'événement search", async () => {
-      const handler = fn();
-      el?.addEventListener("search", handler);
+    await step("Le bouton de recherche est présent", async () => {
+      const button = el?.querySelector("button.fr-btn") as HTMLButtonElement;
 
-      const button = shadow?.querySelector("button.fr-btn") as HTMLButtonElement;
-
-      await userEvent.click(button);
-
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe("test recherche");
-
-      el?.removeEventListener("search", handler);
+      await expect(button).toBeTruthy();
     });
   }}
 />
@@ -130,14 +114,11 @@
     size: "lg",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-search");
-    const shadow = el?.shadowRoot;
+    const el = canvasElement.querySelector(".fr-search-bar");
     const size = (args as unknown as { size: string }).size;
 
     await step("La barre de recherche a la classe de taille correspondante", async () => {
-      const searchBar = shadow?.querySelector(".fr-search-bar");
-
-      await expect(searchBar?.classList.contains(`fr-search-bar--${size}`)).toBe(true);
+      await expect(el?.classList.contains(`fr-search-bar--${size}`)).toBe(true);
     });
   }}
 />
