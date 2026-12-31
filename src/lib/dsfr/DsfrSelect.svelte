@@ -1,43 +1,9 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      value: { attribute: "value", type: "String", reflect: true },
-      groupedOptions: { attribute: "grouped-options", type: "Boolean" },
-      options: { attribute: "options", type: "Array" },
-      optionGroups: { attribute: "option-groups", type: "Object" },
-      hint: { attribute: "hint", type: "String" },
-      placeholder: { attribute: "placeholder", type: "String" },
-      placeholderDisabled: { attribute: "placeholder-disabled", type: "Boolean" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      required: { attribute: "required", type: "Boolean" },
-      name: { attribute: "name", type: "String", reflect: true },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-select", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
+<script module lang="ts">
+  export type { DsfrSelectProps };
+</script>
 
 <script lang="ts">
   import type { TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
@@ -52,7 +18,7 @@
     options: Option[];
   };
 
-  export interface DsfrSelectProps {
+  interface DsfrSelectProps {
     /** Attribut id de la liste déroulante */
     id?: string;
     /** Libellé de la liste déroulante */
@@ -91,6 +57,8 @@
     onvaluechanged?: (value: string) => void;
     /** `ElementInternals` interface pour l'association du composant aux formulaires */
     internals?: ElementInternals;
+    /** Élément hôte du Custom Element (passé par le wrapper WC) */
+    hostElement?: HTMLElement;
     /** Attribut name du champs de saisie */
     name?: string;
     /** Applique une classe utilitaire de taille de texte DSFR (fr-text--xs à fr-text--xl, fr-text--lead) sur le label */
@@ -121,13 +89,11 @@
     required,
     onvaluechanged,
     internals,
+    hostElement,
     name,
     labelSize,
     labelWeight,
   }: DsfrSelectProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
 
   let formControlElement: HTMLSelectElement;
 
@@ -163,9 +129,6 @@
     value = target.value;
 
     onvaluechanged?.(target.value);
-    hostElement?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.value, bubbles: true }),
-    );
   }
 
   /**
@@ -271,9 +234,6 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/select/select.main.css";
-
-  @include set-shadow-host($tag: "dsfr-select");
-  @include set-dsfr-sizing("select-group");
 
   .fr-select-group:not(:last-child) {
     margin-bottom: 0;

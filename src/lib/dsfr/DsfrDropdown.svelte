@@ -1,35 +1,8 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      collapseId: { attribute: "collapse-id", type: "String" },
-      buttonId: { attribute: "button-id", type: "String" },
-      buttonTitle: { attribute: "button-title", type: "String" },
-      buttonKind: { attribute: "button-kind", type: "String" },
-      buttonSize: { attribute: "button-size", type: "String" },
-      buttonIcon: { attribute: "button-icon", type: "String" },
-      buttonIconPlace: { attribute: "button-icon-place", type: "String" },
-      contentType: { attribute: "content-type", type: "String" },
-      align: { attribute: "align", type: "String" },
-      items: { attribute: "items", type: "Array" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-dropdown", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { ButtonKind, ButtonSize, IconPlace } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setThemeable,
-  } from "$lib/utilitaires";
 
   import DsfrButton from "./DsfrButton.svelte";
-
-  setThemeable($host());
 
   type ButtonItem = {
     label: string;
@@ -109,8 +82,7 @@
    * mais qu'il n'y a pas assez d'espace à gauche, le dropdown sera aligné à gauche.
    */
   function defineAlignment(collapseElement: HTMLElement): "left" | "right" {
-    const host = $host() ?? dropdown;
-    const hostRect = host.getBoundingClientRect();
+    const hostRect = dropdown.getBoundingClientRect();
     const containerWidth = collapseElement.offsetWidth || collapseElement.scrollWidth;
     const viewportWidth = window.innerWidth;
 
@@ -251,9 +223,6 @@
     event.stopPropagation();
     closeDropdownAndFocusTrigger();
     onitemclicked?.({ item, index });
-    ($host() ?? dropdown)?.dispatchEvent(
-      new CustomEvent("itemclicked", { detail: { item, index }, bubbles: true }),
-    );
   }
 
   /**
@@ -353,105 +322,104 @@
   @import "@gouvfr/dsfr/dist/component/navigation/navigation.main.min.css";
 
   // DSFR Dropdown
-  @include set-shadow-host("inline-flex");
-  @include set-dsfr-sizing("dropdown") {
+  .fr-dropdown {
     --rows: 8;
 
     display: inline-flex;
     position: relative;
+  }
 
-    &__container {
-      filter: drop-shadow(var(--overlap-shadow));
-      pointer-events: none;
+  .fr-dropdown__container {
+    filter: drop-shadow(var(--overlap-shadow));
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    margin: -4px -1rem;
+    padding: 4px 1rem;
+    width: auto;
+    z-index: calc(var(--ground) + 1000);
+
+    &--right {
+      left: auto;
+      right: 0;
+    }
+  }
+
+  .fr-dropdown__content {
+    --idle: transparent;
+    --hover: var(--background-overlap-grey-hover);
+    --active: var(--background-overlap-grey-active);
+
+    background-color: var(--background-overlap-grey);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-image: linear-gradient(
+      0deg,
+      var(--background-open-blue-france),
+      var(--background-open-blue-france)
+    );
+    margin: 0;
+    margin-bottom: 2rem;
+    padding: 0;
+    pointer-events: auto;
+    width: 20rem;
+
+    &--custom {
+      padding: 0.75rem 1rem;
+    }
+  }
+
+  .fr-dropdown__list {
+    --idle: transparent;
+    --hover: var(--background-overlap-grey-hover);
+    --active: var(--background-overlap-grey-active);
+    background-color: var(--background-overlap-grey);
+    padding: 0;
+
+    background-image: linear-gradient(
+      0deg,
+      var(--background-open-blue-france),
+      var(--background-open-blue-france)
+    );
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    margin-bottom: 2rem;
+    pointer-events: auto;
+    width: 20rem;
+  }
+
+  .fr-dropdown__item {
+    --component-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 0 1 auto;
+    position: relative;
+
+    &::before {
+      content: "";
+      display: block;
       position: absolute;
-      top: 100%;
-      margin: -4px -1rem;
-      padding: 4px 1rem;
-      width: auto;
-      z-index: calc(var(--ground) + 1000);
-
-      &--right {
-        left: auto;
-        right: 0;
-      }
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      box-shadow:
+        0 -1px 0 0 var(--border-default-grey),
+        inset 0 -1px 0 0 var(--border-default-grey);
     }
 
-    &__content {
-      --idle: transparent;
-      --hover: var(--background-overlap-grey-hover);
-      --active: var(--background-overlap-grey-active);
-
-      background-color: var(--background-overlap-grey);
-      background-position: 0 0;
-      background-repeat: no-repeat;
-      background-size: 100% 1px;
-      background-image: linear-gradient(
-        0deg,
-        var(--background-open-blue-france),
-        var(--background-open-blue-france)
-      );
-      margin: 0;
-      margin-bottom: 2rem;
-      padding: 0;
-      pointer-events: auto;
-      width: 20rem;
-
-      &--custom {
-        padding: 0.75rem 1rem;
-      }
+    &:first-child:last-child::before {
+      box-shadow: none;
     }
 
-    &__list {
-      --idle: transparent;
-      --hover: var(--background-overlap-grey-hover);
-      --active: var(--background-overlap-grey-active);
-      background-color: var(--background-overlap-grey);
-      padding: 0;
-
-      background-image: linear-gradient(
-        0deg,
-        var(--background-open-blue-france),
-        var(--background-open-blue-france)
-      );
-      background-position: 0 0;
-      background-repeat: no-repeat;
-      background-size: 100% 1px;
-      margin-bottom: 2rem;
-      pointer-events: auto;
-      width: 20rem;
-    }
-
-    &__item {
-      --component-width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      flex: 0 1 auto;
-      position: relative;
-
-      &::before {
-        content: "";
-        display: block;
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        box-shadow:
-          0 -1px 0 0 var(--border-default-grey),
-          inset 0 -1px 0 0 var(--border-default-grey);
-      }
-
-      &:first-child:last-child::before {
-        box-shadow: none;
-      }
-
-      &:first-child::before {
-        box-shadow: inset 0 -1px 0 0 var(--border-default-grey);
-      }
+    &:first-child::before {
+      box-shadow: inset 0 -1px 0 0 var(--border-default-grey);
     }
   }
 </style>

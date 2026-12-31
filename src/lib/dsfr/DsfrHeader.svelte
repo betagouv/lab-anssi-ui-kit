@@ -1,64 +1,10 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      isMourning: { attribute: "is-mourning", type: "Boolean" },
-      menuId: { attribute: "menu-id", type: "String" },
-      menuModalId: { attribute: "menu-modal-id", type: "String" },
-      hasToolLinks: { attribute: "has-tool-links", type: "Boolean" },
-      toolLinks: { attribute: "tool-links", type: "Object" },
-      duplicateToolLinks: { attribute: "duplicate-tool-links", type: "Boolean" },
-      hasTranslate: { attribute: "has-translate", type: "Boolean" },
-      translateId: { attribute: "translate-id", type: "String" },
-      translateCollapseId: { attribute: "translate-collapse-id", type: "String" },
-      translateButtonTitle: { attribute: "translate-button-title", type: "String" },
-      translateButtonKind: { attribute: "translate-button-kind", type: "String" },
-      translateLanguages: { attribute: "translate-languages", type: "Object" },
-      hasSearch: { attribute: "has-search", type: "Boolean" },
-      searchId: { attribute: "search-id", type: "String" },
-      searchModalId: { attribute: "search-modal-id", type: "String" },
-      searchBtnId: { attribute: "search-btn-id", type: "String" },
-      searchInputId: { attribute: "search-input-id", type: "String" },
-      searchLabel: { attribute: "search-label", type: "String" },
-      searchPlaceholder: { attribute: "search-placeholder", type: "String" },
-      searchTitle: { attribute: "search-title", type: "String" },
-      brandLogoTitle: { attribute: "brand-logo-title", type: "String" },
-      brandService: { attribute: "brand-service", type: "String" },
-      hasBrandTagline: { attribute: "has-brand-tagline", type: "Boolean" },
-      brandTagline: { attribute: "brand-tagline", type: "String" },
-      brandLinkId: { attribute: "brand-link-id", type: "String" },
-      brandLinkTitle: { attribute: "brand-link-title", type: "String" },
-      brandLinkHref: { attribute: "brand-link-href", type: "String" },
-      hasBrandOperator: { attribute: "has-brand-operator", type: "Boolean" },
-      brandOperatorAlt: { attribute: "brand-operator-alt", type: "String" },
-      brandOperatorSrc: { attribute: "brand-operator-src", type: "String" },
-      brandOperatorStyle: { attribute: "brand-operator-style", type: "String" },
-      hasNavigation: { attribute: "has-navigation", type: "Boolean" },
-      hasSlotAfterNavigation: { attribute: "has-slot-after-navigation", type: "Boolean" },
-      navigationId: { attribute: "navigation-id", type: "String" },
-      navigationAriaLabel: { attribute: "navigation-aria-label", type: "String" },
-      navigationItems: { attribute: "navigation-items", type: "Object" },
-      hasHeaderTag: { attribute: "has-header-tag", type: "Boolean" },
-      fluid: { attribute: "fluid", type: "Boolean" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-header", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { ButtonKind, TranslateLanguage } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    setIconClass,
-    withIconsStyleSheet,
-    setThemeable,
-  } from "$lib/utilitaires";
-  import { createSlot } from "$lib/directives/actions.svelte";
+  import { setIconClass } from "$lib/utilitaires";
+
   import DsfrButton from "./DsfrButton.svelte";
   import DsfrNavigation from "./DsfrNavigation.svelte";
   import DsfrSearch from "./DsfrSearch.svelte";
-
-  setThemeable($host(), false);
   type ToolLinkPreset =
     "close" | "tooltip" | "fullscreen" | "display" | "account" | "team" | "briefcase" | "sort";
   type ToolLink = {
@@ -160,6 +106,8 @@
     fluid?: boolean;
     /** Callback appelé lors du clic sur un lien d'accès rapide */
     ontoolLinkClick?: (link: ToolLink) => void;
+    /** Élément racine pour l'attribut data-fr-mourning (injecté par le wrapper WC) */
+    rootElement?: HTMLElement;
   }
 
   let {
@@ -203,6 +151,7 @@
     hasHeaderTag = true,
     fluid = false,
     ontoolLinkClick,
+    rootElement,
   }: DsfrHeaderProps = $props();
 
   let openedMenuModal = $state(false);
@@ -210,9 +159,6 @@
 
   function handleToolLinkClick(link: ToolLink) {
     ontoolLinkClick?.(link);
-    $host()?.dispatchEvent(
-      new CustomEvent("toolLinkClick", { detail: link, bubbles: true, composed: true }),
-    );
   }
 
   /**
@@ -247,42 +193,15 @@
   }
 
   $effect(() => {
-    const rootElement = $host() ?? document.documentElement;
+    const target = rootElement ?? document.documentElement;
 
     if (isMourning) {
-      rootElement.setAttribute("data-fr-mourning", "");
+      target.setAttribute("data-fr-mourning", "");
     } else {
-      rootElement.removeAttribute("data-fr-mourning");
+      target.removeAttribute("data-fr-mourning");
     }
   });
 </script>
-
-{#snippet toolLinksRendered()}
-  {#if toolLinks?.length}
-    <ul class="fr-btns-group">
-      {#each toolLinks as link, index (index)}
-        {@const { label, url, icon, preset, classes = [], markup = "a" } = link}
-        <li>
-          <svelte:element
-            this={markup}
-            href={markup === "a" ? url : undefined}
-            type={markup === "button" ? "button" : undefined}
-            role={markup === "button" ? "button" : undefined}
-            class={[
-              "fr-btn",
-              icon && setIconClass(icon),
-              preset && `fr-btn--${preset}`,
-              ...classes,
-            ]}
-            onclick={markup === "button" ? () => handleToolLinkClick(link) : undefined}
-          >
-            {label}
-          </svelte:element>
-        </li>
-      {/each}
-    </ul>
-  {/if}
-{/snippet}
 
 <svelte:element
   this={hasHeaderTag ? "header" : "div"}
@@ -378,7 +297,32 @@
 
                 <!-- Tool Links -->
                 <slot name="toolLinks">
-                  {@render toolLinksRendered()}
+                  {#if toolLinks?.length}
+                    <ul class="fr-btns-group">
+                      {#each toolLinks as link, index (index)}
+                        {@const { label, url, icon, preset, classes = [], markup = "a" } = link}
+                        <li>
+                          <svelte:element
+                            this={markup}
+                            href={markup === "a" ? url : undefined}
+                            type={markup === "button" ? "button" : undefined}
+                            role={markup === "button" ? "button" : undefined}
+                            class={[
+                              "fr-btn",
+                              icon && setIconClass(icon),
+                              preset && `fr-btn--${preset}`,
+                              ...classes,
+                            ]}
+                            onclick={markup === "button"
+                              ? () => handleToolLinkClick(link)
+                              : undefined}
+                          >
+                            {label}
+                          </svelte:element>
+                        </li>
+                      {/each}
+                    </ul>
+                  {/if}
                 </slot>
 
                 <!-- Translate -->
@@ -449,7 +393,30 @@
         {#if hasToolLinks}
           <div class="fr-header__menu-links">
             <slot name="modalToolLinks">
-              {@render toolLinksRendered()}
+              {#if toolLinks?.length}
+                <ul class="fr-btns-group">
+                  {#each toolLinks as link, index (index)}
+                    {@const { label, url, icon, preset, classes = [], markup = "a" } = link}
+                    <li>
+                      <svelte:element
+                        this={markup}
+                        href={markup === "a" ? url : undefined}
+                        type={markup === "button" ? "button" : undefined}
+                        role={markup === "button" ? "button" : undefined}
+                        class={[
+                          "fr-btn",
+                          icon && setIconClass(icon),
+                          preset && `fr-btn--${preset}`,
+                          ...classes,
+                        ]}
+                        onclick={markup === "button" ? () => handleToolLinkClick(link) : undefined}
+                      >
+                        {label}
+                      </svelte:element>
+                    </li>
+                  {/each}
+                </ul>
+              {/if}
             </slot>
             <slot name="aftermodaltoollinks"></slot>
           </div>
@@ -464,11 +431,9 @@
                 ariaLabel={navigationAriaLabel ?? ""}
                 items={navigationItems ?? []}
               >
-                <div
-                  class="last-nav-item-container"
-                  slot="afternavigation"
-                  use:createSlot={`afternavigation`}
-                ></div>
+                <div class="last-nav-item-container" slot="afternavigation">
+                  <slot name="afternavigation"></slot>
+                </div>
               </DsfrNavigation>
             {:else}
               <DsfrNavigation
@@ -504,127 +469,121 @@
   @import "@gouvfr/dsfr/dist/component/modal/modal.main.min.css";
   @import "@gouvfr/dsfr/dist/component/button/button.main.css";
 
-  @include set-shadow-host();
-  @include set-dsfr-sizing("header") {
-    *,
-    *::after,
-    *::before {
-      box-sizing: border-box;
-    }
+  .fr-header__menu {
+    --dsfr-nav-position: static;
+  }
 
-    &__menu {
-      --dsfr-nav-position: static;
-    }
+  .fr-header__service-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-    &__service-title {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+  :global(.fr-header .fr-modal > * > .fr-btn--close) {
+    margin-bottom: 1.5rem;
+  }
 
-    :global(.fr-modal > * > .fr-btn--close) {
-      margin-bottom: 1.5rem;
-    }
-
-    :global(
+  :global(
+    .fr-header
       .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-          [class^="fr-btns-group--icon-"]
-        ):not([class*=" fr-btns-group--icon-"])
-        .fr-btn
-    ) {
-      justify-content: flex-start;
-      max-height: none;
-      max-width: 100%;
-      overflow: initial;
-    }
+        [class^="fr-btns-group--icon-"]
+      ):not([class*=" fr-btns-group--icon-"])
+      .fr-btn
+  ) {
+    justify-content: flex-start;
+    max-height: none;
+    max-width: 100%;
+    overflow: initial;
+  }
 
-    :global(
+  :global(
+    .fr-header
       .fr-header__menu-links
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-          [class^="fr-btns-group--icon-"]
-        ):not([class*=" fr-btns-group--icon-"])
-        .fr-btn
-    ) {
-      margin-bottom: 0;
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+        [class^="fr-btns-group--icon-"]
+      ):not([class*=" fr-btns-group--icon-"])
+      .fr-btn
+  ) {
+    margin-bottom: 0;
+  }
+
+  :global(
+    .fr-header
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+        [class^="fr-btns-group--icon-"]
+      ):not([class*=" fr-btns-group--icon-"])
+      .fr-btn::before
+  ) {
+    --icon-size: 1rem;
+    margin-left: -0.125rem;
+    margin-right: 0.5rem;
+  }
+
+  .fr-header__menu-links {
+    :global(.fr-btn) {
+      --hover: inherit;
+      --active: inherit;
+      background-color: transparent;
+      box-shadow: none;
+      color: var(--text-action-high-blue-france);
     }
 
     :global(
       .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
           [class^="fr-btns-group--icon-"]
         ):not([class*=" fr-btns-group--icon-"])
-        .fr-btn::before
+        .fr-btn:not([class^="fr-icon-"]):not([class*=" fr-icon-"]):not([class^="fr-fi-"]):not(
+          [class*=" fr-fi-"]
+        )
+    ),
+    :global(
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+          [class^="fr-btns-group--icon-"]
+        ):not([class*=" fr-btns-group--icon-"])
+        .fr-btn[class*=" fr-fi-"]
+    ),
+    :global(
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+          [class^="fr-btns-group--icon-"]
+        ):not([class*=" fr-btns-group--icon-"])
+        .fr-btn[class*=" fr-icon-"]
+    ),
+    :global(
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+          [class^="fr-btns-group--icon-"]
+        ):not([class*=" fr-btns-group--icon-"])
+        .fr-btn[class^="fr-fi-"]
+    ),
+    :global(
+      .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
+          [class^="fr-btns-group--icon-"]
+        ):not([class*=" fr-btns-group--icon-"])
+        .fr-btn[class^="fr-icon-"]
     ) {
-      --icon-size: 1rem;
-      margin-left: -0.125rem;
-      margin-right: 0.5rem;
+      min-height: 3rem;
+      padding-left: 0;
+      padding-right: 0;
     }
+  }
 
-    &__menu-links {
-      :global(.fr-btn) {
-        --hover: inherit;
-        --active: inherit;
-        background-color: transparent;
-        box-shadow: none;
-        color: var(--text-action-high-blue-france);
-      }
+  .fr-header__tools-links {
+    align-items: center;
+  }
 
-      :global(
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-            [class^="fr-btns-group--icon-"]
-          ):not([class*=" fr-btns-group--icon-"])
-          .fr-btn:not([class^="fr-icon-"]):not([class*=" fr-icon-"]):not([class^="fr-fi-"]):not(
-            [class*=" fr-fi-"]
-          )
-      ),
-      :global(
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-            [class^="fr-btns-group--icon-"]
-          ):not([class*=" fr-btns-group--icon-"])
-          .fr-btn[class*=" fr-fi-"]
-      ),
-      :global(
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-            [class^="fr-btns-group--icon-"]
-          ):not([class*=" fr-btns-group--icon-"])
-          .fr-btn[class*=" fr-icon-"]
-      ),
-      :global(
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-            [class^="fr-btns-group--icon-"]
-          ):not([class*=" fr-btns-group--icon-"])
-          .fr-btn[class^="fr-fi-"]
-      ),
-      :global(
-        .fr-btns-group:not(.fr-btns-group--sm):not(.fr-btns-group--lg):not(
-            [class^="fr-btns-group--icon-"]
-          ):not([class*=" fr-btns-group--icon-"])
-          .fr-btn[class^="fr-icon-"]
-      ) {
-        min-height: 3rem;
-        padding-left: 0;
-        padding-right: 0;
-      }
+  @media (min-width: 62em) {
+    :global(.fr-header .fr-modal > * > .fr-btn--close) {
+      display: none;
     }
+  }
 
-    &__tools-links {
-      align-items: center;
-    }
-
+  .fr-header__container--fluid {
     @media (min-width: 62em) {
-      :global(.fr-modal > * > .fr-btn--close) {
-        display: none;
-      }
+      max-width: none;
     }
+  }
 
-    &__container--fluid {
-      @media (min-width: 62em) {
-        max-width: none;
-      }
-    }
-
-    &__brand-top {
-      overflow: var(--brand-top-overflow, hidden);
-    }
+  .fr-header__brand-top {
+    overflow: var(--brand-top-overflow, hidden);
   }
 
   .fr-header :global(.fr-nav__list) {

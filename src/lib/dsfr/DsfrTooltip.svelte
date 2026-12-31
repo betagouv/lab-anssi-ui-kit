@@ -1,17 +1,4 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      content: { attribute: "content", type: "String" },
-      type: { attribute: "type", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-tooltip"),
-  }}
-/>
-
 <script lang="ts">
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
-
   type TooltipType = "hover" | "click";
 
   export interface DsfrTooltipProps {
@@ -21,11 +8,11 @@
     content: string;
     /** Type de déclenchement : 'hover' (information contextuelle) ou 'click' (infobulle) */
     type?: TooltipType;
+    /** Élément hôte du Web Component (pour l'accessibilité cross-shadow-DOM) */
+    hostElement?: HTMLElement;
   }
 
-  setThemeable($host());
-
-  let { id, content, type = "hover" }: DsfrTooltipProps = $props();
+  let { id, content, type = "hover", hostElement }: DsfrTooltipProps = $props();
 
   let placement = $state<"top" | "bottom">("top");
 
@@ -119,7 +106,7 @@
     if (!shown) return;
 
     function onClickOutside(event: MouseEvent) {
-      const conteneur = $host() ?? wrapperElement;
+      const conteneur = hostElement ?? wrapperElement;
       if (conteneur && !event.composedPath().includes(conteneur)) {
         focusActive = false;
         hoverActive = false;
@@ -152,7 +139,7 @@
   let elementDescription = $state<HTMLSpanElement>();
 
   $effect(() => {
-    const host = $host();
+    const host = hostElement;
     if (!host) return;
 
     const description = document.createElement("span");
@@ -268,9 +255,6 @@
   @include _core-scheme;
 
   @import "@gouvfr/dsfr/dist/component/tooltip/tooltip.main.css";
-
-  @include set-shadow-host("inline-flex");
-  @include set-dsfr-sizing("tooltip");
 
   .fr-tooltip-wrapper {
     position: relative;

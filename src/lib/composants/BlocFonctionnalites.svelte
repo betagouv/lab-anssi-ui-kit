@@ -1,39 +1,12 @@
-<svelte:options
-  customElement={{
-    props: {
-      titre: { attribute: "titre", type: "String" },
-      description: { attribute: "description", type: "String" },
-      baliseTitre: { attribute: "balise-titre", type: "String" },
-      avecControleSegmente: { attribute: "avec-controle-segmente", type: "Boolean" },
-      elementsDuControleSegmente: { attribute: "elements-du-controle-segmente", type: "Array" },
-      tailleControleSegmente: { attribute: "taille-controle-segmente", type: "String" },
-      fonctionnalites: { attribute: "fonctionnalites", type: "Array" },
-      baliseDesSousTitres: { attribute: "balise-des-sous-titres", type: "String" },
-      cliquable: { attribute: "cliquable", type: "Boolean" },
-      avecCTA: { attribute: "avec-cta", type: "Boolean" },
-      orientationMedia: { attribute: "orientation-media", type: "String" },
-      imagePlaceholder: { attribute: "image-placeholder", type: "String" },
-      activeDefilement: { attribute: "active-defilement", type: "Boolean" },
-      delaiDefilement: { attribute: "delai-defilement", type: "Number" },
-    },
-    extend: avecEnregistrementIdempotent("lab-anssi-fonctionnalites", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Accent, BadgeSize, BadgeType, ButtonSize, LinkIconPlace, Status } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
   import { createSlot } from "$lib/directives/actions.svelte";
 
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
   import DsfrLink from "$lib/dsfr/DsfrLink.svelte";
-  import "$lib/dsfr/DsfrSegmented.svelte";
+  import DsfrSegmented from "$lib/dsfr/DsfrSegmented.svelte";
   import type { DsfrSegmentedProps } from "$lib/dsfr/DsfrSegmented.svelte";
 
   interface Badge {
@@ -105,6 +78,12 @@
     avecCTA?: boolean;
     /** Snippet Svelte personnalisé pour le haut de l'en-tête */
     hautenteteSnippet?: Snippet;
+    /** Snippet Svelte personnalisé pour le titre */
+    titreSnippet?: Snippet;
+    /** Snippet Svelte personnalisé pour la description */
+    descriptionSnippet?: Snippet;
+    /** Snippet Svelte personnalisé pour le média */
+    mediaSnippet?: Snippet;
     /** Snippet Svelte personnalisé pour le pied de page */
     ctaSnippet?: Snippet;
     /** Orientation du visuel par rapport aux items de fonctionnalités (default: droite) */
@@ -115,6 +94,8 @@
     delaiDefilement?: number;
     /** Active ou désactive le défilement automatique (default: false) */
     activeDefilement?: boolean;
+    /** Élément hôte du Web Component (pour la détection de slots CE) */
+    hostElement?: HTMLElement;
   }
 
   let {
@@ -129,14 +110,16 @@
     cliquable = false,
     avecCTA = false,
     hautenteteSnippet,
+    titreSnippet,
+    descriptionSnippet,
+    mediaSnippet: blocMediaSnippet,
     ctaSnippet,
     orientationMedia = "droite",
     imagePlaceholder,
     delaiDefilement = 5000,
     activeDefilement = false,
+    hostElement,
   }: BlocFonctionnalitesProps = $props();
-
-  setThemeable($host());
 
   let indexActif = $state(0);
 
@@ -190,8 +173,8 @@
    *
    * @param {string | number} controleSelectionne - La valeur du contrôle sélectionné
    */
-  function selectionneUnControleSegmente(controleSelectionne: CustomEvent<string | number>) {
-    valeurListeActive = controleSelectionne.detail.toString();
+  function selectionneUnControleSegmente(controleSelectionne: string | number) {
+    valeurListeActive = controleSelectionne.toString();
   }
 
   let enPauseSurvol = $state(false);
@@ -200,9 +183,10 @@
   let mediaCloneContainer = $state<HTMLDivElement>();
 
   const hasMediaSlotContent = $derived(
-    !$host()?.querySelector('[slot="media"]') &&
+    !!hostElement &&
+      !hostElement.querySelector('[slot="media"]') &&
       !!fonctionnaliteActive?.id &&
-      !!$host()?.querySelector(`[slot="media-${fonctionnaliteActive.id}"]`),
+      !!hostElement.querySelector(`[slot="media-${fonctionnaliteActive.id}"]`),
   );
 
   $effect(() => {
@@ -235,7 +219,7 @@
   let rootElement: HTMLDivElement;
 
   $effect(() => {
-    const host = $host() ?? rootElement;
+    const host = hostElement ?? rootElement;
     const activeId = fonctionnaliteActive?.id;
 
     if (activeId) {
@@ -410,33 +394,51 @@
 >
   <section class="lab-anssi-fonctionnalites__conteneur">
     <header class="lab-anssi-fonctionnalites__entete">
-      <slot name="hautentete">
-        {@render hautenteteSnippet?.()}
-      </slot>
+      {#if hautenteteSnippet}
+        {@render hautenteteSnippet()}
+      {:else if hostElement}
+        <div use:createSlot={"hautentete"}></div>
+      {/if}
 
-      <slot name="titre">
+      {#if titreSnippet}
+        {@render titreSnippet()}
+      {:else if hostElement}
+        <div use:createSlot={"titre"}>
+          <svelte:element this={baliseTitre} class="lab-anssi-fonctionnalites__titre">
+            {titre}
+          </svelte:element>
+        </div>
+      {:else}
         <svelte:element this={baliseTitre} class="lab-anssi-fonctionnalites__titre">
           {titre}
         </svelte:element>
-      </slot>
+      {/if}
 
-      <slot name="description">
-        {#if description}
-          <p class="lab-anssi-fonctionnalites__chapeau">
-            {description}
-          </p>
-        {/if}
-      </slot>
+      {#if descriptionSnippet}
+        {@render descriptionSnippet()}
+      {:else if hostElement}
+        <div use:createSlot={"description"}>
+          {#if description}
+            <p class="lab-anssi-fonctionnalites__chapeau">
+              {description}
+            </p>
+          {/if}
+        </div>
+      {:else if description}
+        <p class="lab-anssi-fonctionnalites__chapeau">
+          {description}
+        </p>
+      {/if}
     </header>
 
     {#if avecControleSegmente && elementsModifiesDuControleSegmente.length > 0}
-      <dsfr-segmented
+      <DsfrSegmented
         elements={elementsModifiesDuControleSegmente}
-        no-legend
+        noLegend
         onvaluechanged={selectionneUnControleSegmente}
         size={tailleControleSegmente}
         value={valeurListeActive}
-      ></dsfr-segmented>
+      />
     {/if}
 
     <div
@@ -473,54 +475,59 @@
       {/if}
 
       <div class="lab-anssi-fonctionnalites__media">
-        <slot name="media">
-          {#if cliquable && fonctionnaliteActive?.mediaSnippet}
-            <div class="lab-anssi-fonctionnalites__media-wrapper">
-              {@render fonctionnaliteActive.mediaSnippet()}
-            </div>
-          {:else if hasMediaSlotContent}
-            <div
-              bind:this={mediaCloneContainer}
-              class="lab-anssi-fonctionnalites__media-wrapper"
-            ></div>
-          {:else}
-            <figure class="lab-anssi-fonctionnalites__visuel">
-              <img
-                src={srcImageFonctionnaliteActive}
-                class="lab-anssi-fonctionnalites__image"
-                id="activeImage"
-                alt=""
-              />
-              {#if cliquable && legendeImageFonctionnaliteActive}
-                <figcaption class="fr-sr-only">{legendeImageFonctionnaliteActive}</figcaption>
-              {/if}
-            </figure>
-          {/if}
-        </slot>
+        {#if blocMediaSnippet}
+          {@render blocMediaSnippet()}
+        {:else}
+          <div use:createSlot={hostElement ? "media" : null}>
+            {#if cliquable && fonctionnaliteActive?.mediaSnippet}
+              <div class="lab-anssi-fonctionnalites__media-wrapper">
+                {@render fonctionnaliteActive.mediaSnippet()}
+              </div>
+            {:else if hasMediaSlotContent}
+              <div
+                bind:this={mediaCloneContainer}
+                class="lab-anssi-fonctionnalites__media-wrapper"
+              ></div>
+            {:else}
+              <figure class="lab-anssi-fonctionnalites__visuel">
+                <img
+                  src={srcImageFonctionnaliteActive}
+                  class="lab-anssi-fonctionnalites__image"
+                  id="activeImage"
+                  alt=""
+                />
+                {#if cliquable && legendeImageFonctionnaliteActive}
+                  <figcaption class="fr-sr-only">{legendeImageFonctionnaliteActive}</figcaption>
+                {/if}
+              </figure>
+            {/if}
+          </div>
+        {/if}
 
         {#if activeDefilement && cliquable}
-          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (dsfr-button rend un bouton natif) -->
-          <dsfr-button
+          <DsfrButton
             label={enPauseManuelle
               ? "Lancer le défilement automatique"
               : "Mettre en pause le défilement automatique"}
             class="lab-anssi-fonctionnalites__bouton-defilement"
             kind="secondary"
             size="sm"
-            has-icon
-            icon-place="only"
+            hasIcon
+            iconPlace="only"
             icon={enPauseManuelle ? "play-circle-line" : "pause-circle-line"}
             onclick={() => (enPauseManuelle = !enPauseManuelle)}
-          ></dsfr-button>
+          />
         {/if}
       </div>
     </div>
 
     {#if avecCTA}
       <footer class="lab-anssi-fonctionnalites__pied">
-        <slot name="cta">
-          {@render ctaSnippet?.()}
-        </slot>
+        {#if ctaSnippet}
+          {@render ctaSnippet()}
+        {:else if hostElement}
+          <div use:createSlot={"cta"}></div>
+        {/if}
       </footer>
     {/if}
   </section>
@@ -529,11 +536,6 @@
 <style lang="scss">
   @import "@gouvfr/dsfr/src/dsfr/core/style/selector/setting/breakpoint";
   @import "@gouvfr/dsfr/src/dsfr/core/style/selector/tool/breakpoint";
-
-  :host(lab-anssi-fonctionnalites) {
-    display: block;
-    box-sizing: border-box;
-  }
 
   .lab-anssi-fonctionnalites {
     color: var(--text-default-grey);
@@ -563,8 +565,7 @@
       }
     }
 
-    &__titre,
-    :global(::slotted([slot="titre"])) {
+    &__titre {
       color: var(--text-title-grey);
       font-size: rem(40px);
       font-weight: bold;
@@ -573,8 +574,7 @@
     }
 
     &__description,
-    &__chapeau,
-    :global(::slotted([slot="description"])) {
+    &__chapeau {
       font-size: rem(18px);
       line-height: rem(28px);
       margin-block: 0;

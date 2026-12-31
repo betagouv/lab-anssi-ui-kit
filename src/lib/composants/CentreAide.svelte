@@ -1,18 +1,6 @@
-<svelte:options
-  customElement={{
-    extend: avecEnregistrementIdempotent("lab-anssi-centre-aide", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import { fly } from "svelte/transition";
   import { MediaQuery } from "svelte/reactivity";
-
-  import {
-    avecEnregistrementIdempotent,
-    setThemeable,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
 
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
 
@@ -28,11 +16,11 @@
     liens: string | Lien[];
     /** Callback appelé lorsqu'un lien est cliqué */
     onlienclique?: (detail: { target: EventTarget & HTMLAnchorElement }) => void;
+    /** Host element (passed by WC wrapper for toggleAttribute) */
+    hostElement?: HTMLElement;
   }
 
-  let { nomService, liens, onlienclique }: CentreAideProps = $props();
-
-  setThemeable($host());
+  let { nomService, liens, onlienclique, hostElement }: CentreAideProps = $props();
 
   let liensMisEnForme: Lien[] = $derived.by(() => {
     const liensFormates = typeof liens === "string" ? JSON.parse(liens) : liens;
@@ -49,7 +37,7 @@
   let ouvert: boolean = $state(false);
 
   $effect(() => {
-    $host()?.toggleAttribute("data-open", ouvert);
+    hostElement?.toggleAttribute("data-open", ouvert);
   });
 
   const pointDeRuptureMD = new MediaQuery("min-width: 768px");
@@ -94,7 +82,6 @@
                 if (lien.preventDefault) e.preventDefault();
                 const detail = { target: e.currentTarget as EventTarget & HTMLAnchorElement };
                 onlienclique?.(detail);
-                $host()?.dispatchEvent(new CustomEvent("lienclique", { detail, bubbles: true }));
               }}
             />
           {/each}

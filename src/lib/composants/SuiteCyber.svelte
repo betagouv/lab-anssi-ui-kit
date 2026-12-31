@@ -1,20 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      sourceUtm: { attribute: "source-utm", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent(
-      "lab-anssi-bouton-suite-cyber-navigation",
-      withIconsStyleSheet,
-    ),
-  }}
-/>
-
 <script lang="ts">
   import { slide } from "svelte/transition";
 
   import { srcAsset } from "$lib/assets/assets.js";
-  import { avecEnregistrementIdempotent, withIconsStyleSheet } from "$lib/utilitaires";
 
   import Icone from "$lib/composants/Icone.svelte";
   import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
@@ -32,9 +19,11 @@
   export interface SuiteCyberProps {
     sourceUtm?: string;
     services?: Service[];
+    /** Host element (passed by WC wrapper for toggleAttribute and click-outside) */
+    hostElement?: HTMLElement;
   }
 
-  let { sourceUtm, services }: SuiteCyberProps = $props();
+  let { sourceUtm, services, hostElement }: SuiteCyberProps = $props();
 
   const parametresUtm = $derived(
     sourceUtm ? `?utm_campaign=suite-cyber&utm_source=${encodeURIComponent(sourceUtm)}` : "",
@@ -88,6 +77,7 @@
   let estOuvert: boolean = $state(false);
   let boutonDeclencheurRef: HTMLButtonElement | undefined = $state();
   let panneauConteneurRef: HTMLDivElement | undefined = $state();
+  let rootElement: HTMLDivElement;
 
   /**
    * Ferme le panneau et restitue le focus au bouton déclencheur.
@@ -144,7 +134,7 @@
    */
   function fermerAuClicSurLaFenetre(event: MouseEvent) {
     if (!estOuvert) return;
-    const hote = $host();
+    const hote = hostElement ?? rootElement;
     if (hote && !event.composedPath().includes(hote)) {
       fermer();
     }
@@ -167,8 +157,8 @@
     const elementsFocusables = obtenirElementsFocusables();
     if (elementsFocusables.length === 0) return;
 
-    const racine = panneauConteneurRef.getRootNode() as ShadowRoot;
-    const elementActif = racine.activeElement;
+    const racine = panneauConteneurRef.getRootNode();
+    const elementActif = (racine as ShadowRoot).activeElement ?? document.activeElement;
     const premier = elementsFocusables[0];
     const dernier = elementsFocusables[elementsFocusables.length - 1];
 
@@ -182,7 +172,7 @@
   }
 
   $effect(() => {
-    $host()?.toggleAttribute("data-open", estOuvert);
+    hostElement?.toggleAttribute("data-open", estOuvert);
   });
 
   $effect(() => {
@@ -210,7 +200,7 @@
   });
 </script>
 
-<div class="suite-cyber">
+<div class="suite-cyber" bind:this={rootElement}>
   <div class="navigation">
     <button
       bind:this={boutonDeclencheurRef}

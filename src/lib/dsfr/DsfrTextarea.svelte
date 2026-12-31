@@ -1,51 +1,16 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      hint: { attribute: "hint", type: "String" },
-      value: { attribute: "value", type: "String", reflect: true },
-      placeholder: { attribute: "placeholder", type: "String" },
-      name: { attribute: "name", type: "String", reflect: true },
-      autocomplete: { attribute: "autocomplete", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      rows: { attribute: "rows", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      maxlength: { attribute: "maxlength", type: "Number" },
-      minlength: { attribute: "minlength", type: "Number" },
-      readonly: { attribute: "readonly", type: "Boolean" },
-      required: { attribute: "required", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-textarea", (customElementConstructor) => {
-      return class extends customElementConstructor {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-      };
-    }),
-  }}
-/>
+<script module lang="ts">
+  export type { DsfrTextareaProps };
+</script>
 
 <script lang="ts">
   import type { HTMLTextareaAttributes } from "svelte/elements";
   import type { TextSize, TextWeight } from "$lib/types";
-  import { avecEnregistrementIdempotent, setThemeable } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
-  export interface DsfrTextareaProps {
+  interface DsfrTextareaProps {
     /** Attribut id du champs de saisie */
     id?: string;
     /** Libellé du champs de saisie */
@@ -86,6 +51,8 @@
     required?: boolean;
     /** `ElementInternals` interface pour l'association du composant aux formulaires */
     internals?: ElementInternals;
+    /** Élément hôte du Custom Element (passé par le wrapper WC) */
+    hostElement?: HTMLElement;
     /** Callback appelé lors du changement de valeur du champ de saisie */
     onvaluechanged?: (value: string) => void;
     /** Applique une classe utilitaire de taille de texte DSFR (fr-text--xs à fr-text--xl, fr-text--lead) sur le label */
@@ -117,13 +84,11 @@
     readonly,
     required,
     internals,
+    hostElement,
     onvaluechanged,
     labelSize,
     labelWeight,
   }: DsfrTextareaProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
 
   let formControlElement: HTMLTextAreaElement;
 
@@ -150,9 +115,6 @@
     value = target.value;
 
     onvaluechanged?.(target.value);
-    hostElement?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.value, bubbles: true }),
-    );
   }
 
   /**
@@ -255,7 +217,4 @@
   // DSFR Component styles
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/input/input.main.css";
-
-  @include set-shadow-host();
-  @include set-dsfr-sizing("input-group");
 </style>
