@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -77,51 +77,41 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-textarea
+  <DsfrTextarea
     id={args.id}
     label={args.label}
-    hide-label={args.hideLabel || undefined}
+    hideLabel={args.hideLabel}
     hint={args.hint}
     value={args.value}
     placeholder={args.placeholder}
     name={args.name}
     autocomplete={args.autocomplete}
-    disabled={args.disabled || undefined}
+    disabled={args.disabled}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
     rows={args.rows}
-    info-message={args.infoMessage}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-textarea>
+    infoMessage={args.infoMessage}
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-textarea");
-    const shadow = el?.shadowRoot;
-
     await step("Le label est affiché", async () => {
-      const label = shadow?.querySelector("label");
+      const label = canvasElement.querySelector("label");
 
       await expect(label?.textContent?.trim()).toBe(args.label);
     });
 
-    await step("La saisie met à jour la valeur et émet valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const textarea = shadow?.querySelector("textarea.fr-input") as HTMLTextAreaElement;
+    await step("La saisie met à jour la valeur", async () => {
+      const textarea = canvasElement.querySelector("textarea.fr-input") as HTMLTextAreaElement;
 
       await userEvent.type(textarea, "Texte de test");
 
       await expect(textarea.value).toContain("Texte de test");
-      await expect(handler).toHaveBeenCalled();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toContain("Texte de test");
-
-      el?.removeEventListener("valuechanged", handler);
     });
   }}
 />

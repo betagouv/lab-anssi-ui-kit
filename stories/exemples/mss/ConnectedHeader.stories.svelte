@@ -10,22 +10,9 @@
   import "@gouvfr/dsfr/example/img/placeholder.9x16.png";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
-
-  import "$lib/dsfr/DsfrButton.svelte";
-
-  import "$lib/dsfr/DsfrBadge.svelte";
-
-  import "$lib/dsfr/DsfrButtonsGroup.svelte";
-
-  import "$lib/composants/SuiteCyber.svelte";
-
-  import "$lib/composants/mes-services-cyber/bandeau/Bandeau.svelte";
-
-  import "$lib/dsfr/DsfrNavigation.svelte";
-
-  import "$lib/dsfr/DsfrContainer.svelte";
-
-  import "$lib/dsfr/DsfrUser.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
+  import DsfrUser from "$lib/dsfr/DsfrUser.svelte";
+  import SuiteCyber from "$lib/composants/SuiteCyber.svelte";
 
   const { Story } = defineMeta({
     title: "Exemples/LAB - MSS",
@@ -72,83 +59,79 @@
 <Story name="Header MSS (connecté)">
   {#snippet template(args: Args)}
     <div class="mss-header-container">
-      <dsfr-header
+      <DsfrHeader
         id={args.id}
-        is-mourning={args.isMourning || undefined}
-        menu-id={args.menuId}
-        menu-modal-id={args.menuModalId}
-        has-tool-links={args.hasToolLinks || undefined}
-        tool-links={JSON.stringify(args.toolLinks)}
-        duplicate-tool-links={args.duplicateToolLinks || undefined}
-        has-translate={args.hasTranslate || undefined}
-        translate-id={args.translateId}
-        translate-collapse-id={args.translateCollapseId}
-        translate-button-title={args.translateButtonTitle}
-        translate-button-kind={args.translateButtonKind}
-        translate-languages={JSON.stringify(args.translateLanguages)}
-        has-search={args.hasSearch || undefined}
-        search-id={args.searchId}
-        search-modal-id={args.searchModalId}
-        search-btn-id={args.searchBtnId}
-        search-input-id={args.searchInputId}
-        search-label={args.searchLabel}
-        search-placeholder={args.searchPlaceholder}
-        search-title={args.searchTitle}
-        brand-logo-title={args.brandLogoTitle}
-        brand-service={args.brandService}
-        has-brand-tagline={args.hasBrandTagline || undefined}
-        brand-tagline={args.brandTagline}
-        brand-link-id={args.brandLinkId}
-        brand-link-title={args.brandLinkTitle}
-        brand-link-href={args.brandLinkHref}
-        has-brand-operator={args.hasBrandOperator || undefined}
-        brand-operator-alt={args.brandOperatorAlt}
-        brand-operator-src={args.brandOperatorSrc}
-        brand-operator-style={args.brandOperatorStyle}
-        has-navigation={args.hasNavigation || undefined}
-        navigation-id={args.navigationId}
-        navigation-aria-label={args.navigationAriaLabel}
-        navigation-items={JSON.stringify(args.navigationItems)}
-        has-header-tag={args.hasHeaderTag || undefined}
-        fluid={args.fluid || undefined}
+        isMourning={args.isMourning}
+        menuId={args.menuId}
+        menuModalId={args.menuModalId}
+        hasToolLinks={args.hasToolLinks}
+        toolLinks={args.toolLinks}
+        duplicateToolLinks={args.duplicateToolLinks}
+        hasTranslate={args.hasTranslate}
+        translateId={args.translateId}
+        translateCollapseId={args.translateCollapseId}
+        translateButtonTitle={args.translateButtonTitle}
+        translateButtonKind={args.translateButtonKind}
+        translateLanguages={args.translateLanguages}
+        hasSearch={args.hasSearch}
+        searchId={args.searchId}
+        searchModalId={args.searchModalId}
+        searchBtnId={args.searchBtnId}
+        searchInputId={args.searchInputId}
+        searchLabel={args.searchLabel}
+        searchPlaceholder={args.searchPlaceholder}
+        searchTitle={args.searchTitle}
+        brandLogoTitle={args.brandLogoTitle}
+        brandService={args.brandService}
+        hasBrandTagline={args.hasBrandTagline}
+        brandTagline={args.brandTagline}
+        brandLinkId={args.brandLinkId}
+        brandLinkTitle={args.brandLinkTitle}
+        brandLinkHref={args.brandLinkHref}
+        hasBrandOperator={args.hasBrandOperator}
+        brandOperatorAlt={args.brandOperatorAlt}
+        brandOperatorSrc={args.brandOperatorSrc}
+        brandOperatorStyle={args.brandOperatorStyle}
+        hasNavigation={args.hasNavigation}
+        navigationId={args.navigationId}
+        navigationAriaLabel={args.navigationAriaLabel}
+        navigationItems={args.navigationItems}
+        hasHeaderTag={args.hasHeaderTag}
+        fluid={args.fluid}
       >
         <!-- *************************************************************************
           [AFFICHAGE MOBILE]
         ************************************************************************** -->
 
         <!-- (Mobile) Le bouton "Suite Cyber" se place avant le burger menu -->
-        <lab-anssi-bouton-suite-cyber-navigation
-          source-utm="mon-service-lab-anssi"
-          slot="beforenavbarbuttons"
-          class="suite-cyber-mobile"
-        ></lab-anssi-bouton-suite-cyber-navigation>
+        <SuiteCyber sourceUtm="mon-service-lab-anssi" slot="beforenavbarbuttons" />
 
         <!-- (Mobile) Tools links -->
         <div class="header-mss-conected" slot="modalToolLinks">
           <!-- Bouton "Notifications" -->
-          <dsfr-button
+          <DsfrButton
             label="Notifications"
             kind="tertiary-no-outline"
             hasIcon
             icon="notification-3-line"
             size="sm"
             data-themeable="false"
-          ></dsfr-button>
+          />
 
           <!-- Entête connecté -->
-          <dsfr-user
-            user-name="Nom prénom"
-            user-email="adresse-électronique@utilisateur.fr"
+          <DsfrUser
+            userName="Nom prénom"
+            userEmail="adresse-électronique@utilisateur.fr"
             buttonLabel="Mon espace"
             buttonIcon="account-circle-fill"
-            collapse-id="user-menu-collapse"
-            button-id="user-menu-btn"
-            has-logout
+            collapseId="user-menu-collapse"
+            buttonId="user-menu-btn"
+            hasLogout
             links={[
               { label: "Mon tableau de bord", href: "#dashboard" },
               { label: "Mettre à jour mon profil", href: "#profil" },
             ]}
-          ></dsfr-user>
+          />
         </div>
 
         <!-- *************************************************************************
@@ -158,37 +141,34 @@
         <!-- (Desktop) Tools links -->
         <div class="header-mss-conected" slot="toolLinks">
           <!-- Bouton "Notifications" -->
-          <dsfr-button
+          <DsfrButton
             label="Notifications"
             kind="tertiary-no-outline"
             hasIcon
             icon="notification-3-line"
             size="sm"
             data-themeable="false"
-          ></dsfr-button>
+          />
 
           <!-- Bouton "Suite Cyber" -->
-          <lab-anssi-bouton-suite-cyber-navigation
-            source-utm="mon-service-lab-anssi"
-            class="suite-cyber-mobile"
-          ></lab-anssi-bouton-suite-cyber-navigation>
+          <SuiteCyber sourceUtm="mon-service-lab-anssi" />
 
           <!-- Entête connecté -->
-          <dsfr-user
-            user-name="Nom prénom"
-            user-email="adresse-électronique@utilisateur.fr"
+          <DsfrUser
+            userName="Nom prénom"
+            userEmail="adresse-électronique@utilisateur.fr"
             buttonLabel="Mon espace"
             buttonIcon="account-circle-fill"
-            collapse-id="user-menu-collapse"
-            button-id="user-menu-btn"
-            has-logout
+            collapseId="user-menu-collapse"
+            buttonId="user-menu-btn"
+            hasLogout
             links={[
               { label: "Mon tableau de bord", href: "#dashboard" },
               { label: "Mettre à jour mon profil", href: "#profil" },
             ]}
-          ></dsfr-user>
+          />
         </div>
-      </dsfr-header>
+      </DsfrHeader>
     </div>
 
     <style>

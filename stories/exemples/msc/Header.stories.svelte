@@ -34,51 +34,51 @@
 
 <Story name="Header MSC">
   {#snippet template(_args: Args)}
-    <dsfr-header
+    <DsfrHeader
       id="headerMSC"
-      menu-id="menuMSC"
-      menu-modal-id="menuModalMSC"
-      brand-logo-title="République <br>Française"
-      brand-service="MesServicesCyber"
-      has-brand-tagline
-      brand-tagline="Innovation ANSSI"
-      brand-link-id="brandLinkMSC"
-      brand-link-title="Lien vers la page d'accueil du site MesServicesCyber"
-      brand-link-href="https://messervicescyber.gouv.fr/"
-      has-brand-operator
-      brand-operator-alt="Logo de l'ANSSI"
-      brand-operator-src="/static/ANSSI.svg"
-      brand-operator-style="height: 4rem"
-      has-navigation
-      navigation-id="navigationMSC"
-      navigation-aria-label="Navigation principale"
-      navigation-items={JSON.stringify(navigationMSC)}
-    ></dsfr-header>
+      menuId="menuMSC"
+      menuModalId="menuModalMSC"
+      brandLogoTitle="République <br>Française"
+      brandService="MesServicesCyber"
+      hasBrandTagline
+      brandTagline="Innovation ANSSI"
+      brandLinkId="brandLinkMSC"
+      brandLinkTitle="Lien vers la page d'accueil du site MesServicesCyber"
+      brandLinkHref="https://messervicescyber.gouv.fr/"
+      hasBrandOperator
+      brandOperatorAlt="Logo de l'ANSSI"
+      brandOperatorSrc="/static/ANSSI.svg"
+      brandOperatorStyle="height: 4rem"
+      hasNavigation
+      navigationId="navigationMSC"
+      navigationAriaLabel="Navigation principale"
+      navigationItems={navigationMSC}
+    />
   {/snippet}
 </Story>
 
 <Story name="Header MSC - Slot après navigation">
   {#snippet template(_args: Args)}
-    <dsfr-header
+    <DsfrHeader
       id="headerMSCAfterNav"
-      menu-id="menuMSCAfterNav"
-      menu-modal-id="menuModalMSCAfterNav"
-      brand-logo-title="République <br>Française"
-      brand-service="MesServicesCyber"
-      has-brand-tagline
-      brand-tagline="Innovation ANSSI"
-      brand-link-id="brandLinkMSCAfterNav"
-      brand-link-title="Lien vers la page d'accueil du site MesServicesCyber"
-      brand-link-href="https://messervicescyber.gouv.fr/"
-      has-brand-operator
-      brand-operator-alt="Logo de l'ANSSI"
-      brand-operator-src="/static/ANSSI.svg"
-      brand-operator-style="height: 4rem"
-      has-navigation
-      has-slot-after-navigation
-      navigation-id="navigationMSCAfterNav"
-      navigation-aria-label="Navigation principale"
-      navigation-items={JSON.stringify(navigationMSC)}
+      menuId="menuMSCAfterNav"
+      menuModalId="menuModalMSCAfterNav"
+      brandLogoTitle="République <br>Française"
+      brandService="MesServicesCyber"
+      hasBrandTagline
+      brandTagline="Innovation ANSSI"
+      brandLinkId="brandLinkMSCAfterNav"
+      brandLinkTitle="Lien vers la page d'accueil du site MesServicesCyber"
+      brandLinkHref="https://messervicescyber.gouv.fr/"
+      hasBrandOperator
+      brandOperatorAlt="Logo de l'ANSSI"
+      brandOperatorSrc="/static/ANSSI.svg"
+      brandOperatorStyle="height: 4rem"
+      hasNavigation
+      hasSlotAfterNavigation
+      navigationId="navigationMSCAfterNav"
+      navigationAriaLabel="Navigation principale"
+      navigationItems={navigationMSC}
     >
       <button class="bouton-nis2" type="button" slot="afternavigation">
         <svg
@@ -108,7 +108,7 @@
         </svg>
         <span class="fr-sr-only">Se connecter</span>
       </button>
-    </dsfr-header>
+    </DsfrHeader>
 
     <style lang="scss">
       .bouton-nis2 {

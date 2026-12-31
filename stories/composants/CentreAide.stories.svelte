@@ -50,35 +50,34 @@
 
 {#snippet template(args: Args)}
   <ConteneurStory>
-    <lab-anssi-centre-aide nom-service={args.nomService} liens={args.liens}></lab-anssi-centre-aide>
+    <CentreAide nomService={args.nomService} liens={args.liens} />
   </ConteneurStory>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("lab-anssi-centre-aide");
-
     await step("Le composant est rendu", async () => {
-      await expect(el?.shadowRoot).toBeTruthy();
+      const container = canvasElement.querySelector(".declencheur-centre-aide");
+      await expect(container).toBeTruthy();
     });
 
     await step("Le centre d'aide s'ouvre au clic sur le déclencheur", async () => {
-      const button = el?.shadowRoot?.querySelector("button");
+      const button = canvasElement.querySelector("button");
       await userEvent.click(button!);
 
-      const titre = el?.shadowRoot?.querySelector(".titre");
+      const titre = canvasElement.querySelector(".titre");
       await expect(titre?.textContent?.trim()).toBe("Centre d'aide");
     });
 
     await step("Le centre d'aide se ferme au clic sur Fermer", async () => {
-      const buttons = el?.shadowRoot?.querySelectorAll("button");
+      const buttons = canvasElement.querySelectorAll("button");
       const boutonFermer = Array.from(buttons ?? []).find(
         (b) => b.textContent?.trim() === "Fermer",
       );
       await userEvent.click(boutonFermer!);
 
-      const allButtons = el?.shadowRoot?.querySelectorAll("button");
+      const allButtons = canvasElement.querySelectorAll("button");
       const declencheur = Array.from(allButtons ?? []).find(
         (b) => b.textContent?.trim() === "Centre d'aide",
       );

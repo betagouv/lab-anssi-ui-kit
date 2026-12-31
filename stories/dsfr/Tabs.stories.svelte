@@ -10,9 +10,9 @@
   } from "@gouvfr/dsfr/src/dsfr/component/tab/template/stories/tabs-arg-types.js";
 
   import DsfrTabs from "$lib/dsfr/DsfrTabs.svelte";
-  import "$lib/dsfr/DsfrBadge.svelte";
-  import "$lib/dsfr/DsfrButton.svelte";
-  import "$lib/dsfr/DsfrCard.svelte";
+  import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
+  import DsfrCard from "$lib/dsfr/DsfrCard.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
   const { Story } = defineMeta({
@@ -48,7 +48,7 @@
       docs: {
         description: {
           component:
-            "Le composant onglet permet aux utilisateurs de naviguer dans différentes sections de contenu au sein d’une même page.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/onglet)",
+            "Le composant onglet permet aux utilisateurs de naviguer dans différentes sections de contenu au sein d'une même page.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/onglet)",
         },
         source: {
           transform: webComponentSourceCode("dsfr-tabs"),
@@ -58,42 +58,42 @@
     render: template,
   });
 
-  let selectedTab = $state(0);
+  let _selectedTab = $state(0);
 
   type Args = ComponentProps<DsfrTabs>;
 </script>
 
 {#snippet template(args: Args)}
   {@const props = tabsProps($state.snapshot(args))}
-  <dsfr-tabs tabs={props.tabs} aria-label="Exemple d'onglets" has-icon={args.hasIcon || undefined}>
-  </dsfr-tabs>
+  <DsfrTabs
+    tabs={props.tabs}
+    ariaLabel="Exemple d'onglets"
+    hasIcon={args.hasIcon || undefined}
+    ontabchanged={args.ontabchanged}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
+  args={{ ontabchanged: fn() }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabs");
-    const shadow = el?.shadowRoot;
     const tabsData = (args as unknown as { tabs: { label: string }[] }).tabs ?? [];
 
     await step("Les onglets correspondent aux données", async () => {
-      const tabButtons = shadow?.querySelectorAll("[role='tab']");
+      const tabButtons = canvasElement.querySelectorAll("[role='tab']");
 
       await expect(tabButtons?.length).toBe(tabsData.length);
     });
 
     await step("Le premier onglet est sélectionné par défaut", async () => {
-      const firstTab = shadow?.querySelector("[role='tab']");
+      const firstTab = canvasElement.querySelector("[role='tab']");
 
       await expect(firstTab?.getAttribute("aria-selected")).toBe("true");
       await expect(firstTab?.textContent?.trim()).toBe(tabsData[0].label);
     });
 
     await step("Le clic sur le deuxième onglet le sélectionne et émet tabchanged", async () => {
-      const handler = fn();
-      el?.addEventListener("tabchanged", handler);
-
-      const tabButtons = shadow?.querySelectorAll("[role='tab']");
+      const tabButtons = canvasElement.querySelectorAll("[role='tab']");
       const secondTab = tabButtons?.[1] as HTMLButtonElement;
 
       await userEvent.click(secondTab);
@@ -104,14 +104,12 @@
 
       await expect(firstTab.getAttribute("aria-selected")).toBe("false");
 
-      await expect(handler).toHaveBeenCalledOnce();
+      await expect(args.ontabchanged).toHaveBeenCalledOnce();
 
-      const detail = handler.mock.calls.at(-1)?.[0].detail;
+      const detail = (args.ontabchanged as ReturnType<typeof fn>).mock.calls.at(-1)?.[0];
 
       await expect(detail.index).toBe(1);
       await expect(detail.tab.label).toBe(tabsData[1].label);
-
-      el?.removeEventListener("tabchanged", handler);
     });
   }}
 />
@@ -122,11 +120,8 @@
     hasIcon: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabs");
-    const shadow = el?.shadowRoot;
-
     await step("Les onglets ont une icône", async () => {
-      const tabButtons = shadow?.querySelectorAll("[role='tab']");
+      const tabButtons = canvasElement.querySelectorAll("[role='tab']");
 
       tabButtons?.forEach((tab) => {
         expect(tab.classList.contains("fr-tabs__tab--icon-left")).toBe(true);
@@ -142,18 +137,15 @@
     activeTabIndex: 2,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tabs");
-    const shadow = el?.shadowRoot;
-
     await step("Le troisième onglet devrait être sélectionné par défaut", async () => {
-      const tabButtons = shadow?.querySelectorAll("[role='tab']");
+      const tabButtons = canvasElement.querySelectorAll("[role='tab']");
       const thirdTab = tabButtons?.[2] as HTMLButtonElement;
 
       await expect(thirdTab?.getAttribute("aria-selected")).toBe("true");
     });
 
     await step("Les autres onglets ne devraient pas être sélectionnés", async () => {
-      const tabButtons = shadow?.querySelectorAll("[role='tab']");
+      const tabButtons = canvasElement.querySelectorAll("[role='tab']");
 
       tabButtons?.forEach((tab, i) => {
         if (i !== 2) {
@@ -163,7 +155,7 @@
     });
 
     await step("Le troisième panneau devrait être visible", async () => {
-      const panels = shadow?.querySelectorAll("[role='tabpanel']");
+      const panels = canvasElement.querySelectorAll("[role='tabpanel']");
       const thirdPanel = panels?.[2] as HTMLDivElement;
 
       await expect(thirdPanel?.classList.contains("fr-tabs__panel--selected")).toBe(true);
@@ -172,12 +164,11 @@
 >
   {#snippet template(args: Args)}
     {@const props = tabsProps($state.snapshot(args))}
-    <dsfr-tabs
+    <DsfrTabs
       tabs={props.tabs}
-      aria-label="Exemple d'onglets avec onglet actif initial"
-      active-tab-index={args.activeTabIndex}
-    >
-    </dsfr-tabs>
+      ariaLabel="Exemple d'onglets avec onglet actif initial"
+      activeTabIndex={args.activeTabIndex}
+    />
   {/snippet}
 </Story>
 
@@ -185,82 +176,62 @@
   name="Avec Slots"
   args={{ ...tabsArgs, hasIcon: false }}
   play={async ({ canvasElement, step }) => {
-    const shadow = canvasElement.querySelector("dsfr-tabs")?.shadowRoot;
+    await step("Le contenu personnalisé est rendu dans les panneaux", async () => {
+      const panel = canvasElement.querySelector("[role='tabpanel']");
 
-    await step("Les slots du Web Component sont conservés", async () => {
-      const tabSlot = shadow?.querySelector<HTMLSlotElement>('slot[name="tab-1"]');
-      const panelSlot = shadow?.querySelector<HTMLSlotElement>('slot[name="panel-1"]');
-
-      await expect(tabSlot?.assignedElements()).toHaveLength(1);
-      await expect(panelSlot?.assignedElements()).toHaveLength(1);
-      await expect(panelSlot?.assignedElements()[0]).toHaveTextContent("Contenu de l'onglet");
+      await expect(panel).toHaveTextContent("Contenu de l'onglet");
     });
   }}
 >
   {#snippet template(args: Args)}
-    {@const props = tabsProps($state.snapshot(args))}
-    <dsfr-tabs
-      tabs={props.tabs}
-      aria-label="Exemple d'onglets avec Slots"
-      has-icon={args.hasIcon || undefined}
-      ontabchanged={(e) => (selectedTab = e.detail.index)}
-    >
-      {#each args.tabs as tab, i (tab.id ?? i)}
-        <span slot={`tab-${i + 1}`} class="custom-tab">
-          {tab.label}
-          <span class={["custom-tag", selectedTab === i ? "selected" : ""]}>
-            {i + 1}
-          </span>
-        </span>
-        <div slot={`panel-${i + 1}`}>
-          <div class="container-avec-cadre">
-            <p>
-              <strong>
-                Contenu de l'onglet <dsfr-badge label={i + 1} type="accent" accent="green-archipel"
-                ></dsfr-badge>
-              </strong>
-            </p>
-            {#if i === 0}
-              <div class="card-container">
-                {#each Array.from({ length: 10 }, (_, index) => index + 1) as cardNumber (cardNumber)}
-                  <dsfr-card
-                    title={`Intitulé de la carte ${cardNumber}`}
-                    description="Lorem ipsum dolor sit amet, consectetur adipiscing, incididunt, ut labore et dolore magna aliqua. Vitae sapien pellentesque habitant morbi tristique senectus et"
-                    detail-start="détail (optionnel)"
-                    detail-start-icon="warning-fill"
-                    detail-end="détail (optionnel)"
-                    detail-end-icon="warning-fill"
-                    markup="h3"
-                    action-markup="a"
-                    href="[URL - à modifier]"
-                    size="md"
-                    src="https://betagouv.github.io/lab-anssi-ui-kit/assets/placeholder.16x9-BgJU1mfU.png"
-                    alt="[À MODIFIER - vide ou texte alternatif de l’image]"
-                    image-ratio="default"
-                    variations="none"
-                    has-description
-                    enlarge
-                    horizontal
-                  ></dsfr-card>
-                {/each}
-              </div>
-            {/if}
-
-            <dsfr-button class="fr-mt-2w" size="sm" variant="secondary">
-              Action de l'onglet {i + 1}
-            </dsfr-button>
-          </div>
+    {#snippet libelleOnglet1()}
+      {args.tabs[0].label}
+      <span class="custom-tag selected">1</span>
+    {/snippet}
+    {#snippet contenuOnglet1()}
+      <div class="container-avec-cadre">
+        <p>
+          <strong>
+            Contenu de l'onglet <DsfrBadge label={1} type="accent" accent="green-archipel" />
+          </strong>
+        </p>
+        <div class="card-container">
+          {#each Array.from({ length: 10 }, (_, index) => index + 1) as cardNumber (cardNumber)}
+            <DsfrCard
+              title={`Intitulé de la carte ${cardNumber}`}
+              description="Lorem ipsum dolor sit amet, consectetur adipiscing, incididunt, ut labore et dolore magna aliqua. Vitae sapien pellentesque habitant morbi tristique senectus et"
+              detailStart="détail (optionnel)"
+              detailStartIcon="warning-fill"
+              detailEnd="détail (optionnel)"
+              detailEndIcon="warning-fill"
+              markup="h3"
+              actionMarkup="a"
+              href="[URL - à modifier]"
+              size="md"
+              src="https://betagouv.github.io/lab-anssi-ui-kit/assets/placeholder.16x9-BgJU1mfU.png"
+              alt="[À MODIFIER - vide ou texte alternatif de l'image]"
+              imageRatio="default"
+              variations="none"
+              hasDescription
+              enlarge
+              horizontal
+            />
+          {/each}
         </div>
-      {/each}
-    </dsfr-tabs>
+
+        <DsfrButton class="fr-mt-2w" size="sm" variant="secondary" label="Action de l'onglet 1" />
+      </div>
+    {/snippet}
+    <DsfrTabs
+      tabs={args.tabs.map((tab, i) =>
+        i === 0 ? { ...tab, labelSnippet: libelleOnglet1, contentSnippet: contenuOnglet1 } : tab,
+      )}
+      ariaLabel="Exemple d'onglets avec Slots"
+      hasIcon={args.hasIcon || undefined}
+      ontabchanged={(e) => (_selectedTab = e.index)}
+    />
 
     <style>
-      .custom-tab {
-        display: inline-flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
       .custom-tag {
         border: 1px solid white;
         display: inline-flex;

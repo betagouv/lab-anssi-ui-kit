@@ -4,7 +4,7 @@
   import { type ComponentProps } from "svelte";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
 
   import webComponentSourceCode from "../../utilitaires/webComponentSource.js";
 
@@ -45,60 +45,48 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-header
-    brand-logo-title={args.brandLogoTitle}
-    brand-service={args.brandService}
-    has-brand-tagline={args.hasBrandTagline || undefined}
-    brand-tagline={args.brandTagline}
-    brand-link-href={args.brandLinkHref}
-    has-navigation={args.hasNavigation || undefined}
-    has-slot-after-navigation={args.hasSlotAfterNavigation || undefined}
-    navigation-id={args.navigationId}
-    navigation-aria-label={args.navigationAriaLabel}
-    navigation-items={JSON.stringify(args.navigationItems)}
-    menu-id={args.menuId}
-    menu-modal-id={args.menuModalId}
+  <DsfrHeader
+    brandLogoTitle={args.brandLogoTitle}
+    brandService={args.brandService}
+    hasBrandTagline={args.hasBrandTagline}
+    brandTagline={args.brandTagline}
+    brandLinkHref={args.brandLinkHref}
+    hasNavigation={args.hasNavigation}
+    hasSlotAfterNavigation={args.hasSlotAfterNavigation}
+    navigationId={args.navigationId}
+    navigationAriaLabel={args.navigationAriaLabel}
+    navigationItems={args.navigationItems}
+    menuId={args.menuId}
+    menuModalId={args.menuModalId}
   >
     {#if args.hasSlotAfterNavigation}
-      <dsfr-button slot="afternavigation" label="Se connecter" icon="account-circle-line">
+      <DsfrButton slot="afternavigation" label="Se connecter" icon="account-circle-line">
         Se connecter
-      </dsfr-button>
+      </DsfrButton>
     {/if}
-  </dsfr-header>
+  </DsfrHeader>
 {/snippet}
 
 <Story
   name="Header - Avec slot after navigation"
   args={{ hasSlotAfterNavigation: true }}
   play={async ({ canvasElement, step }) => {
-    const header = canvasElement.querySelector("dsfr-header");
-    const shadow = header?.shadowRoot;
-
     await step("La navigation est présente", async () => {
-      const nav = shadow?.querySelector("nav");
+      const nav = canvasElement.querySelector("nav");
       await expect(nav).toBeTruthy();
     });
 
     await step("Le conteneur afternavigation est présent dans la navigation", async () => {
-      const afterNavItem = shadow?.querySelector(".fr-nav__item--last");
+      const afterNavItem = canvasElement.querySelector(".fr-nav__item--last");
       await expect(afterNavItem).toBeTruthy();
 
       const container = afterNavItem?.querySelector(".last-nav-item-container");
       await expect(container).toBeTruthy();
     });
 
-    await step("Le bouton Se connecter est slotté dans le conteneur", async () => {
-      const container = shadow?.querySelector(".fr-nav__item--last .last-nav-item-container") as
-        HTMLElement | undefined;
-
-      const slot = container?.querySelector("slot[name='afternavigation']") as
-        HTMLSlotElement | undefined;
-      await expect(slot).toBeTruthy();
-
-      await new Promise((resolve) => requestAnimationFrame(resolve));
-      const assignedElements = slot!.assignedElements();
-      const button = assignedElements.find((el) => el.tagName.toLowerCase() === "dsfr-button") as
-        HTMLElement | undefined;
+    await step("Le bouton Se connecter est dans le conteneur", async () => {
+      const container = canvasElement.querySelector(".fr-nav__item--last .last-nav-item-container");
+      const button = container?.querySelector(".fr-btn");
       await expect(button).toBeTruthy();
       await expect(button!.textContent?.trim()).toContain("Se connecter");
     });

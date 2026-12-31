@@ -7,7 +7,7 @@
   } from "@gouvfr/dsfr/src/dsfr/component/header/template/stories/header-arg-types";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
-  import "$lib/dsfr/DsfrBadge.svelte";
+  import DsfrBadge from "$lib/dsfr/DsfrBadge.svelte";
 
   const { Story } = defineMeta({
     title: "Exemples/LAB - MQC",
@@ -20,17 +20,16 @@
 
 <Story name="Header MQC">
   {#snippet template()}
-    <dsfr-header
-      brand-service="MesQuestionsCyber"
-      has-brand-tagline
-      brand-tagline="Innovation ANSSI"
-      brand-link-href="https://cyber.gouv.fr/"
-      has-brand-operator
-      brand-operator-src="https://cyber.gouv.fr/themes/open_theme/logo.svg"
-      brand-operator-style="width: 66px"
+    <DsfrHeader
+      brandService="MesQuestionsCyber"
+      hasBrandTagline
+      brandTagline="Innovation ANSSI"
+      brandLinkHref="https://cyber.gouv.fr/"
+      hasBrandOperator
+      brandOperatorSrc="https://cyber.gouv.fr/themes/open_theme/logo.svg"
+      brandOperatorStyle="width: 66px"
     >
-      <dsfr-badge label="Bêta" accent="green-emeraude" type="accent" slot="headerbadge"
-      ></dsfr-badge>
-    </dsfr-header>
+      <DsfrBadge label="Bêta" accent="green-emeraude" type="accent" slot="headerbadge" />
+    </DsfrHeader>
   {/snippet}
 </Story>

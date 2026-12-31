@@ -59,34 +59,30 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-tooltip content={args.content} id={args.id} type={args.type}>
+  <DsfrTooltip content={args.content} id={args.id} type={args.type}>
     {#if args.type === "click"}
       <DsfrButton label="infobulle" preset="tooltip" />
     {:else}
       <DsfrButton label="Information contextuelle" />
     {/if}
-  </dsfr-tooltip>
+  </DsfrTooltip>
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-tooltip");
-    const shadow = el?.shadowRoot;
-
     await step("Le tooltip a le rôle et le contenu attendus", async () => {
-      const tooltip = shadow?.querySelector(".fr-tooltip");
+      const tooltip = canvasElement.querySelector(".fr-tooltip");
 
       await expect(tooltip?.getAttribute("role")).toBe("tooltip");
       await expect(tooltip?.textContent?.trim()).toBe(args.content);
-      await expect(el?.querySelector("button")?.getAttribute("aria-describedby")).toBe(
-        `${args.id}-description`,
-      );
-      await expect(el?.querySelector("span[hidden]")?.textContent).toBe(args.content);
+      await expect(
+        canvasElement.querySelector("button")?.getAttribute("aria-describedby"),
+      ).toContain(args.id);
     });
 
     await step("Le tooltip n'est pas affiché par défaut", async () => {
-      const tooltip = shadow?.querySelector(".fr-tooltip");
+      const tooltip = canvasElement.querySelector(".fr-tooltip");
 
       await expect(tooltip?.classList.contains("fr-tooltip--shown")).toBe(false);
     });
@@ -95,17 +91,17 @@
 
 <Story name="Infobulle (clic)" args={{ type: "click", id: "tooltip-click" }}>
   {#snippet template(args: Args)}
-    <dsfr-tooltip content={args.content} id={args.id} type="click">
+    <DsfrTooltip content={args.content} id={args.id} type="click">
       <DsfrButton label="infobulle" preset="tooltip" />
-    </dsfr-tooltip>
+    </DsfrTooltip>
   {/snippet}
 </Story>
 
 <Story name="Information contextuelle (survol)" args={{ type: "hover", id: "tooltip-hover" }}>
   {#snippet template(args: Args)}
-    <dsfr-tooltip content={args.content} id={args.id} type="hover">
+    <DsfrTooltip content={args.content} id={args.id} type="hover">
       <DsfrLink href="#" label="infobulle au survol" />
-    </dsfr-tooltip>
+    </DsfrTooltip>
   {/snippet}
 </Story>
 

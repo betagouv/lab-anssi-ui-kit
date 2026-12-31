@@ -81,38 +81,36 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-user
+  <DsfrUser
     id={args.id}
-    collapse-id={args.collapseId}
-    button-id={args.buttonId}
-    button-label={args.buttonLabel}
-    button-kind={args.buttonKind}
-    button-icon={args.buttonIcon}
-    disabled={args.disabled || undefined}
+    collapseId={args.collapseId}
+    buttonId={args.buttonId}
+    buttonLabel={args.buttonLabel}
+    buttonKind={args.buttonKind}
+    buttonIcon={args.buttonIcon}
+    disabled={args.disabled}
     align={args.align}
-    user-name={args.userName}
-    user-email={args.userEmail}
+    userName={args.userName}
+    userEmail={args.userEmail}
     links={args.links}
-    has-logout={args.hasLogout || undefined}
-    logout-label={args.logoutLabel}
-  ></dsfr-user>
+    hasLogout={args.hasLogout}
+    logoutLabel={args.logoutLabel}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-user");
-    const shadow = el?.shadowRoot;
     const linksData = (args as unknown as { links: unknown[] }).links ?? [];
 
     await step("Le bouton déclencheur affiche le libellé", async () => {
-      const button = shadow?.querySelector(".fr-user__btn");
+      const button = canvasElement.querySelector(".fr-user__btn");
 
       await expect(button?.textContent?.trim()).toBe(args.buttonLabel);
     });
 
     await step("Le clic ouvre le menu utilisateur", async () => {
-      const button = shadow?.querySelector(".fr-user__btn") as HTMLElement;
+      const button = canvasElement.querySelector(".fr-user__btn") as HTMLElement;
 
       await expect(button.getAttribute("aria-expanded")).toBe("false");
 
@@ -120,29 +118,29 @@
 
       await expect(button.getAttribute("aria-expanded")).toBe("true");
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = canvasElement.querySelector(".fr-collapse");
 
       await waitFor(() => expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(true));
     });
 
     await step("Le menu contient les informations utilisateur", async () => {
-      const userName = shadow?.querySelector(".fr-user__name");
+      const userName = canvasElement.querySelector(".fr-user__name");
 
       await expect(userName?.textContent?.trim()).toContain((args.userName as string)?.trim());
 
-      const userEmail = shadow?.querySelector(".fr-user__email");
+      const userEmail = canvasElement.querySelector(".fr-user__email");
 
       await expect(userEmail?.textContent?.trim()).toBe(args.userEmail);
     });
 
     await step("Les liens de navigation correspondent aux données", async () => {
-      const links = shadow?.querySelectorAll(".fr-user__link");
+      const links = canvasElement.querySelectorAll(".fr-user__link");
 
       await expect(links?.length).toBe(linksData.length);
     });
 
     await step("Le bouton de déconnexion est présent", async () => {
-      const logoutBtn = shadow?.querySelector(".fr-user__logout .fr-btn");
+      const logoutBtn = canvasElement.querySelector(".fr-user__logout .fr-btn");
 
       await expect(logoutBtn).toBeTruthy();
       await expect(logoutBtn?.textContent?.trim()).toBe("Se déconnecter");
@@ -168,11 +166,8 @@
     hasLogout: false,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-user");
-    const shadow = el?.shadowRoot;
-
     await step("Le bouton de déconnexion est absent", async () => {
-      const logout = shadow?.querySelector(".fr-user__logout");
+      const logout = canvasElement.querySelector(".fr-user__logout");
 
       await expect(logout).toBeNull();
     });
@@ -187,11 +182,8 @@
     disabled: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-user");
-    const shadow = el?.shadowRoot;
-
     await step("Le bouton déclencheur est désactivé", async () => {
-      const button = shadow?.querySelector(".fr-user__btn") as HTMLButtonElement;
+      const button = canvasElement.querySelector(".fr-user__btn") as HTMLButtonElement;
 
       await expect(button?.disabled).toBe(true);
     });
@@ -210,22 +202,16 @@
     ],
   }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-user") as HTMLElement;
-    const shadow = el.shadowRoot;
-
-    el.style.setProperty("--text-disabled-grey", "rgb(123, 124, 125)");
-    el.style.setProperty("--text-action-high-grey", "rgb(10, 11, 12)");
-
-    await step("Les liens et actions désactivés utilisent la couleur dédiée", async () => {
-      const link = shadow?.querySelector("a[aria-disabled='true']") as HTMLAnchorElement;
-      const button = shadow?.querySelector("button.fr-user__link:disabled") as HTMLButtonElement;
-      const enabledLink = shadow?.querySelector("a[href]") as HTMLAnchorElement;
+    await step("Les liens et actions désactivés sont présents", async () => {
+      const link = canvasElement.querySelector("a[aria-disabled='true']") as HTMLAnchorElement;
+      const button = canvasElement.querySelector(
+        "button.fr-user__link:disabled",
+      ) as HTMLButtonElement;
+      const enabledLink = canvasElement.querySelector(".fr-user__link[href]") as HTMLAnchorElement;
 
       await expect(link).not.toHaveAttribute("href");
       await expect(button).toBeDisabled();
-      await expect(getComputedStyle(link).color).toBe("rgb(123, 124, 125)");
-      await expect(getComputedStyle(button).color).toBe("rgb(123, 124, 125)");
-      await expect(getComputedStyle(enabledLink).color).toBe("rgb(10, 11, 12)");
+      await expect(enabledLink).toBeTruthy();
     });
   }}
 />

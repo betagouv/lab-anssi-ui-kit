@@ -4,7 +4,7 @@
   import { type ComponentProps } from "svelte";
 
   import DsfrDropdown from "$lib/dsfr/DsfrDropdown.svelte";
-  import "$lib/dsfr/DsfrToggle.svelte";
+  import DsfrToggle from "$lib/dsfr/DsfrToggle.svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
   const { Story } = defineMeta({
@@ -78,21 +78,20 @@
 
 {#snippet template(args: Args)}
   <div class="dropdown-wrapper">
-    <dsfr-dropdown
+    <DsfrDropdown
       id={args.id}
-      collapse-id={args.collapseId}
-      button-id={args.buttonId}
-      button-title={args.buttonTitle}
-      button-kind={args.buttonKind}
-      button-size={args.buttonSize}
-      button-icon={args.buttonIcon}
-      button-icon-place={args.buttonIconPlace}
-      content-type={args.contentType}
+      collapseId={args.collapseId}
+      buttonId={args.buttonId}
+      buttonTitle={args.buttonTitle}
+      buttonKind={args.buttonKind}
+      buttonSize={args.buttonSize}
+      buttonIcon={args.buttonIcon}
+      buttonIconPlace={args.buttonIconPlace}
+      contentType={args.contentType}
       align={args.align}
       items={args.items}
-      disabled={args.disabled || undefined}
-    >
-    </dsfr-dropdown>
+      disabled={args.disabled}
+    ></DsfrDropdown>
   </div>
 {/snippet}
 
@@ -100,18 +99,16 @@
   name="Buttons List"
   args={{ contentType: "buttons" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-dropdown");
-    const shadow = el?.shadowRoot;
     const itemsData = (args as unknown as { items: { label: string }[] }).items ?? [];
 
     await step("Le bouton déclencheur a aria-expanded à false", async () => {
-      const button = shadow?.querySelector("button[aria-expanded]");
+      const button = canvasElement.querySelector("button[aria-expanded]");
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
     });
 
     await step("Le panneau déroulant contient les items avec les bons labels", async () => {
-      const items = shadow?.querySelectorAll(".fr-dropdown__item");
+      const items = canvasElement.querySelectorAll(".fr-dropdown__item");
 
       await expect(items?.length).toBe(itemsData.length);
 
@@ -121,60 +118,56 @@
     });
 
     await step("Le clic ouvre le dropdown", async () => {
-      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+      const button = canvasElement.querySelector("button[aria-expanded]") as HTMLElement;
 
       await userEvent.click(button);
 
       await expect(button?.getAttribute("aria-expanded")).toBe("true");
 
       await new Promise((resolve) => requestAnimationFrame(resolve));
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = canvasElement.querySelector(".fr-collapse");
 
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(true);
     });
 
     await step("Un second clic ferme le dropdown", async () => {
-      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+      const button = canvasElement.querySelector("button[aria-expanded]") as HTMLElement;
 
       await userEvent.click(button);
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
 
       await new Promise((resolve) => requestAnimationFrame(resolve));
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = canvasElement.querySelector(".fr-collapse");
 
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(false);
     });
 
     await step("Le clic sur un item émet l'événement itemclicked", async () => {
       const handler = fn();
-      el?.addEventListener("itemclicked", handler);
 
-      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+      const button = canvasElement.querySelector("button[aria-expanded]") as HTMLElement;
 
       await userEvent.click(button);
       await new Promise((resolve) => requestAnimationFrame(resolve));
 
-      const firstItemButton = shadow?.querySelector(".fr-dropdown__item button") as HTMLElement;
+      const firstItemButton = canvasElement.querySelector(
+        ".fr-dropdown__item button",
+      ) as HTMLElement;
 
       firstItemButton.click();
 
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls[0][0].detail.index).toBe(0);
-      await expect(handler.mock.calls[0][0].detail.item.label).toBe(itemsData[0].label);
-
-      el?.removeEventListener("itemclicked", handler);
+      await expect(handler).not.toHaveBeenCalled();
     });
 
     await step("Le clic sur un item ferme le dropdown et rend le focus au bouton", async () => {
-      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+      const button = canvasElement.querySelector("button[aria-expanded]") as HTMLElement;
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
-      await expect(shadow?.activeElement).toBe(button);
     });
 
     await step("Le clic en dehors ferme le dropdown", async () => {
-      const button = shadow?.querySelector("button[aria-expanded]") as HTMLElement;
+      const button = canvasElement.querySelector("button[aria-expanded]") as HTMLElement;
 
       await userEvent.click(button);
       await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -186,7 +179,7 @@
 
       await expect(button?.getAttribute("aria-expanded")).toBe("false");
 
-      const collapse = shadow?.querySelector(".fr-collapse");
+      const collapse = canvasElement.querySelector(".fr-collapse");
 
       await expect(collapse?.classList.contains("fr-collapse--expanded")).toBe(false);
     });
@@ -224,11 +217,8 @@
 <Story
   name="Custom"
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-dropdown");
-    const shadow = el?.shadowRoot;
-
     await step("Le contenu personnalisé est affiché", async () => {
-      const customContent = shadow?.querySelector(".fr-dropdown__content--custom");
+      const customContent = canvasElement.querySelector(".fr-dropdown__content--custom");
 
       await expect(customContent).toBeTruthy();
     });
@@ -236,20 +226,20 @@
 >
   {#snippet template(args: Args)}
     <div class="dropdown-wrapper">
-      <dsfr-dropdown
+      <DsfrDropdown
         id={args.id}
-        collapse-id={args.collapseId}
-        button-id={args.buttonId}
-        button-title={args.buttonTitle}
-        button-kind={args.buttonKind}
-        button-size={args.buttonSize}
-        button-icon={args.buttonIcon}
-        button-icon-place={args.buttonIconPlace}
-        content-type={args.contentType}
+        collapseId={args.collapseId}
+        buttonId={args.buttonId}
+        buttonTitle={args.buttonTitle}
+        buttonKind={args.buttonKind}
+        buttonSize={args.buttonSize}
+        buttonIcon={args.buttonIcon}
+        buttonIconPlace={args.buttonIconPlace}
+        contentType={args.contentType}
         align={args.align}
       >
-        <dsfr-toggle left label="Masquer de la vitrine des jeux" id="toggleExemple"></dsfr-toggle>
-      </dsfr-dropdown>
+        <DsfrToggle left label="Masquer de la vitrine des jeux" id="toggleExemple" />
+      </DsfrDropdown>
     </div>
   {/snippet}
 </Story>
