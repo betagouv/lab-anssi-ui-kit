@@ -73,3 +73,24 @@ export { default as BriqueHero } from "./BriqueHero.webc.svelte";
 export { default as BriqueTitreMultimedia } from "./BriqueTitreMultimedia.webc.svelte";
 export { default as PresentationANSSI } from "./PresentationANSSI.webc.svelte";
 export { default as RejoindreLaCommunaute } from "./RejoindreLaCommunaute.webc.svelte";
+
+// Batch 4 — DOM-positioning components
+export { default as DsfrDropdown } from "./DsfrDropdown.webc.svelte";
+export { default as DsfrSegmented } from "./DsfrSegmented.webc.svelte";
+export { default as DsfrFooter } from "./DsfrFooter.webc.svelte";
+export { default as DsfrHeader } from "./DsfrHeader.webc.svelte";
+
+// Batch 4 — DOM-complex components
+export { default as DsfrTabs } from "./DsfrTabs.webc.svelte";
+export { default as DsfrTooltip } from "./DsfrTooltip.webc.svelte";
+export { default as BlocFonctionnalites } from "./BlocFonctionnalites.webc.svelte";
+
+// Batch 4 — DOM-complex components
+export { default as CentreAide } from "./CentreAide.webc.svelte";
+export { default as SuiteCyber } from "./SuiteCyber.webc.svelte";
+export { default as DsfrUser } from "./DsfrUser.webc.svelte";
+
+// Batch 4 — DOM-complex components
+export { default as DsfrInput } from "./DsfrInput.webc.svelte";
+export { default as DsfrSelect } from "./DsfrSelect.webc.svelte";
+export { default as DsfrTextarea } from "./DsfrTextarea.webc.svelte";
