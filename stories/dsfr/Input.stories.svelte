@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -9,7 +9,7 @@
     inputArgs,
   } from "@gouvfr/dsfr/src/dsfr/component/input/template/stories/input-arg-types.js";
 
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrInput from "$lib/dsfr/DsfrInput.svelte";
 
   const { Story } = defineMeta({
@@ -76,10 +76,10 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-input
+  <DsfrInput
     id={args.id}
     label={args.label}
-    hide-label={args.hideLabel || undefined}
+    hideLabel={args.hideLabel}
     hint={args.hint}
     type={args.type}
     icon={args.icon}
@@ -87,49 +87,40 @@
     placeholder={args.placeholder}
     name={args.name}
     autocomplete={args.autocomplete}
-    disabled={args.disabled || undefined}
+    disabled={args.disabled}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-    info-message={args.infoMessage}
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+    infoMessage={args.infoMessage}
     form={args.form}
     max={args.max}
     maxlength={args.maxlength}
     min={args.min}
     minlength={args.minlength}
     pattern={args.pattern}
-    readonly={args.readonly || undefined}
-    required={args.required || undefined}
+    readonly={args.readonly}
+    required={args.required}
     step={args.step}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-  ></dsfr-input>
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le champ de saisie a le bon type", async () => {
-      const input = shadow?.querySelector("input");
+      const input = canvasElement.querySelector("input");
 
       await expect(input?.type).toBe(args.type);
     });
 
-    await step("Émet l'événement valuechanged avec la valeur saisie", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const input = shadow?.querySelector("input") as HTMLInputElement;
+    await step("La saisie met à jour la valeur du champ", async () => {
+      const input = canvasElement.querySelector("input") as HTMLInputElement;
 
       await userEvent.type(input, "test@example.com");
 
-      await expect(handler).toHaveBeenCalled();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe("test@example.com");
-
-      el?.removeEventListener("valuechanged", handler);
+      await expect(input.value).toBe("test@example.com");
     });
   }}
 />
@@ -138,17 +129,14 @@
   name="Erreur"
   args={{ status: "error" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le groupe a la classe de statut correspondante", async () => {
-      const group = shadow?.querySelector(".fr-input-group");
+      const group = canvasElement.querySelector(".fr-input-group");
 
       await expect(group?.classList.contains(`fr-input-group--${args.status}`)).toBe(true);
     });
 
     await step("Le champ a un aria-describedby pour le message d'erreur", async () => {
-      const input = shadow?.querySelector("input");
+      const input = canvasElement.querySelector("input");
 
       await expect(input?.getAttribute("aria-describedby")).toBeTruthy();
     });
@@ -159,11 +147,8 @@
   name="Succès"
   args={{ status: "valid" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le groupe a la classe de statut correspondante", async () => {
-      const group = shadow?.querySelector(".fr-input-group");
+      const group = canvasElement.querySelector(".fr-input-group");
 
       await expect(group?.classList.contains(`fr-input-group--${args.status}`)).toBe(true);
     });
@@ -174,17 +159,14 @@
   name="Désactivé"
   args={{ disabled: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le champ est désactivé", async () => {
-      const input = shadow?.querySelector("input");
+      const input = canvasElement.querySelector("input");
 
       await expect(input?.disabled).toBe(true);
     });
 
     await step("Le groupe a la classe disabled", async () => {
-      const group = shadow?.querySelector(".fr-input-group");
+      const group = canvasElement.querySelector(".fr-input-group");
 
       await expect(group?.classList.contains("fr-input-group--disabled")).toBe(true);
     });
@@ -195,11 +177,8 @@
   name="Avec icône"
   args={{ label: "Champ avec une icône", icon: "warning-line" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le wrapper a la classe d'icône correspondante", async () => {
-      const wrap = shadow?.querySelector(".fr-input-wrap");
+      const wrap = canvasElement.querySelector(".fr-input-wrap");
 
       await expect(wrap?.classList.contains(`fr-icon-${args.icon}`)).toBe(true);
     });
@@ -231,11 +210,8 @@
     type: "password",
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-input");
-    const shadow = el?.shadowRoot;
-
     await step("Le champ a le type password", async () => {
-      const input = shadow?.querySelector("input");
+      const input = canvasElement.querySelector("input");
 
       await expect(input?.type).toBe(args.type);
     });
@@ -271,16 +247,18 @@
   args={{ label: "Champ avec bouton d'envoi associé", addon: true }}
 >
   {#snippet template(args: Args)}
-    <dsfr-input
+    {#snippet buttonSlot()}
+      <DsfrButton label="Envoyer" type="submit" />
+    {/snippet}
+    <DsfrInput
       id={args.id}
       label={args.label}
-      addon={args.addon || undefined}
+      addon={args.addon}
       status={args.status}
-      error-message={args.errorMessage}
-      valid-message={args.validMessage}
-    >
-      <dsfr-button slot="button" label="Envoyer" type="submit"></dsfr-button>
-    </dsfr-input>
+      errorMessage={args.errorMessage}
+      validMessage={args.validMessage}
+      button={buttonSlot}
+    />
   {/snippet}
 </Story>
 
@@ -289,24 +267,25 @@
   args={{ label: "Champ avec bouton d'action associé", action: true }}
 >
   {#snippet template(args: Args)}
-    <dsfr-input
-      id={args.id}
-      label={args.label}
-      action={args.action || undefined}
-      status={args.status}
-      error-message={args.errorMessage}
-      valid-message={args.validMessage}
-    >
-      <dsfr-button
-        slot="button"
+    {#snippet buttonSlot()}
+      <DsfrButton
         label="Supprimer le champ"
         kind="secondary"
-        has-icon
+        hasIcon
         icon="delete-line"
         type="button"
-        icon-place="only"
-      ></dsfr-button>
-    </dsfr-input>
+        iconPlace="only"
+      />
+    {/snippet}
+    <DsfrInput
+      id={args.id}
+      label={args.label}
+      action={args.action}
+      status={args.status}
+      errorMessage={args.errorMessage}
+      validMessage={args.validMessage}
+      button={buttonSlot}
+    />
   {/snippet}
 </Story>
 

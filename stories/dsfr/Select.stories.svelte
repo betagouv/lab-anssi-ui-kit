@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn, userEvent } from "storybook/test";
+  import { expect, userEvent } from "storybook/test";
   import { type ComponentProps } from "svelte";
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -82,64 +82,55 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-select
+  <DsfrSelect
     id={args.id}
     label={args.label}
     value={args.value}
-    grouped-options={args.groupedOptions || undefined}
+    groupedOptions={args.groupedOptions}
     options={args.options}
-    option-groups={args.optionGroups}
+    optionGroups={args.optionGroups}
     hint={args.hint}
     placeholder={args.placeholder}
-    placeholder-disabled={args.placeholderDisabled || undefined}
-    disabled={args.disabled || undefined}
+    placeholderDisabled={args.placeholderDisabled}
+    disabled={args.disabled}
     status={args.status}
-    error-message={args.errorMessage}
-    valid-message={args.validMessage}
-    info-message={args.infoMessage}
+    errorMessage={args.errorMessage}
+    validMessage={args.validMessage}
+    infoMessage={args.infoMessage}
     form={args.form}
-    required={args.required || undefined}
-    label-size={args.labelSize}
-    label-weight={args.labelWeight}
-    hide-label={args.hideLabel || undefined}
-  ></dsfr-select>
+    required={args.required}
+    labelSize={args.labelSize}
+    labelWeight={args.labelWeight}
+    hideLabel={args.hideLabel}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-select");
-    const shadow = el?.shadowRoot;
     const optionsData =
       (args as unknown as { options: { value: string; label: string }[] }).options ?? [];
 
     await step("Le label est affiché", async () => {
-      const label = shadow?.querySelector("label.fr-label");
+      const label = canvasElement.querySelector("label.fr-label");
 
       await expect(label?.textContent).toContain(args.label);
     });
 
     await step("Les options correspondent aux données", async () => {
-      const select = shadow?.querySelector("select.fr-select");
+      const select = canvasElement.querySelector("select.fr-select");
       const options = select?.querySelectorAll('option:not([value=""])');
 
       await expect(options?.length).toBe(optionsData.length);
     });
 
-    await step("La sélection d'une option émet l'événement valuechanged", async () => {
-      const handler = fn();
-      el?.addEventListener("valuechanged", handler);
-
-      const select = shadow?.querySelector("select.fr-select") as HTMLSelectElement;
+    await step("La sélection d'une option met à jour la valeur", async () => {
+      const select = canvasElement.querySelector("select.fr-select") as HTMLSelectElement;
       const targetValue = optionsData[1]?.value;
 
       await userEvent.selectOptions(select, targetValue);
 
       await expect(select.value).toBe(targetValue);
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls.at(-1)?.[0].detail).toBe(targetValue);
-
-      el?.removeEventListener("valuechanged", handler);
     });
   }}
 />
@@ -148,11 +139,8 @@
   name="Texte d'aide"
   args={{ hint: "Texte de description additionnel" }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-select");
-    const shadow = el?.shadowRoot;
-
     await step("Le texte d'aide est affiché", async () => {
-      const hint = shadow?.querySelector(".fr-hint-text");
+      const hint = canvasElement.querySelector(".fr-hint-text");
 
       await expect(hint?.textContent?.trim()).toBe((args as unknown as { hint: string }).hint);
     });

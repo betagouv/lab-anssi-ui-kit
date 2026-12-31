@@ -1,73 +1,17 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      label: { attribute: "label", type: "String" },
-      hideLabel: { attribute: "hide-label", type: "Boolean" },
-      hint: { attribute: "hint", type: "String" },
-      type: { attribute: "type", type: "String" },
-      value: { attribute: "value", type: "String", reflect: true },
-      placeholder: { attribute: "placeholder", type: "String" },
-      name: { attribute: "name", type: "String", reflect: true },
-      autocomplete: { attribute: "autocomplete", type: "String" },
-      disabled: { attribute: "disabled", type: "Boolean", reflect: true },
-      status: { attribute: "status", type: "String" },
-      errorMessage: { attribute: "error-message", type: "String" },
-      validMessage: { attribute: "valid-message", type: "String" },
-      infoMessage: { attribute: "info-message", type: "String" },
-      form: { attribute: "form", type: "String", reflect: true },
-      max: { attribute: "max", type: "String" },
-      maxlength: { attribute: "maxlength", type: "Number" },
-      min: { attribute: "min", type: "String" },
-      minlength: { attribute: "minlength", type: "Number" },
-      pattern: { attribute: "pattern", type: "String" },
-      readonly: { attribute: "readonly", type: "Boolean" },
-      required: { attribute: "required", type: "Boolean" },
-      step: { attribute: "step", type: "Number" },
-      icon: { attribute: "icon", type: "String" },
-      addon: { attribute: "addon", type: "Boolean" },
-      action: { attribute: "action", type: "Boolean" },
-      labelSize: { attribute: "label-size", type: "String" },
-      labelWeight: { attribute: "label-weight", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-input", (CustomElementClass) => {
-      return class extends CustomElementClass {
-        static formAssociated = true;
-
-        constructor() {
-          super();
-          this.internals = this.attachInternals();
-        }
-
-        connectedCallback() {
-          super.connectedCallback();
-
-          const iconsStyleSheet = getIconsStyleSheet();
-          const shadow = this.shadowRoot;
-
-          if (shadow && !shadow.adoptedStyleSheets.includes(iconsStyleSheet)) {
-            shadow.adoptedStyleSheets = [iconsStyleSheet, ...shadow.adoptedStyleSheets];
-          }
-        }
-      };
-    }),
-  }}
-/>
+<script module lang="ts">
+  export type { DsfrInputProps };
+</script>
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { TextSize, TextWeight } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    getIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
   import { createFormValidation } from "$lib/utilitaires/createFormValidation.svelte";
 
   import DsfrLabel from "$lib/dsfr/DsfrLabel.svelte";
   import DsfrMessagesGroup from "./DsfrMessagesGroup.svelte";
 
-  export interface DsfrInputProps {
+  interface DsfrInputProps {
     /** Attribut id du champs de saisie */
     id?: string;
     /** Libellé du champs de saisie */
@@ -122,12 +66,18 @@
     step?: number;
     /** `ElementInternals` interface pour l'association du composant aux formulaires */
     internals?: ElementInternals;
+    /** Élément hôte du Custom Element (passé par le wrapper WC) */
+    hostElement?: HTMLElement;
     /** Callback appelé lors du changement de valeur du champ de saisie */
     onvaluechanged?: (value: string) => void;
     /** Applique une classe utilitaire de taille de texte DSFR (fr-text--xs à fr-text--xl, fr-text--lead) sur le label */
     labelSize?: TextSize;
     /** Applique une classe utilitaire de graisse DSFR (fr-text--light à fr-text--heavy) sur le label */
     labelWeight?: TextWeight;
+    /** Contenu du slot "button" (bouton d'envoi/action associé au champ) */
+    button?: Snippet;
+    /** Contenu personnalisé pour le groupe de messages (remplace DsfrMessagesGroup par défaut) */
+    messagesGroup?: Snippet;
   }
 
   const uid = $props.id();
@@ -160,13 +110,13 @@
     required,
     step,
     internals,
+    hostElement,
     onvaluechanged,
     labelSize,
     labelWeight,
+    button,
+    messagesGroup,
   }: DsfrInputProps = $props();
-
-  let hostElement: HTMLElement = $host();
-  setThemeable(hostElement);
 
   let formControlElement: HTMLInputElement;
 
@@ -210,9 +160,6 @@
     const target = event.target as HTMLInputElement;
 
     onvaluechanged?.(target.value);
-    hostElement?.dispatchEvent(
-      new CustomEvent("valuechanged", { detail: target.value, bubbles: true }),
-    );
   }
 
   /**
@@ -294,24 +241,24 @@
     <div class={wrapClasses}>
       {@render inputField()}
       {#if addon || action}
-        <slot name="button"></slot>
+        {#if button}{@render button()}{/if}
       {/if}
     </div>
   {:else}
     {@render inputField()}
   {/if}
 
-  <slot name="messages-group">
-    {#if computedStatus !== "default"}
-      <DsfrMessagesGroup
-        {id}
-        status={computedStatus}
-        errorMessage={computedErrorMessage}
-        {validMessage}
-        {infoMessage}
-      />
-    {/if}
-  </slot>
+  {#if messagesGroup}
+    {@render messagesGroup()}
+  {:else if computedStatus !== "default"}
+    <DsfrMessagesGroup
+      {id}
+      status={computedStatus}
+      errorMessage={computedErrorMessage}
+      {validMessage}
+      {infoMessage}
+    />
+  {/if}
 </div>
 
 <style lang="scss">
@@ -330,23 +277,7 @@
   @import "@gouvfr/dsfr/dist/component/form/form.main.css";
   @import "@gouvfr/dsfr/dist/component/input/input.main.css";
 
-  @include set-shadow-host();
-  @include set-dsfr-sizing("input-group");
-
   .fr-input-group:not(:last-child) {
     margin-bottom: 0;
-  }
-
-  .fr-input-wrap--addon {
-    :global(::slotted([slot="button"])) {
-      border-radius: 0 0.25rem 0 0;
-      overflow: hidden;
-    }
-  }
-
-  .fr-input-wrap--action {
-    :global(::slotted([slot="button"])) {
-      margin-left: 1rem;
-    }
   }
 </style>

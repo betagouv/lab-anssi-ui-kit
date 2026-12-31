@@ -1,32 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      id: { attribute: "id", type: "String" },
-      collapseId: { attribute: "collapse-id", type: "String" },
-      buttonId: { attribute: "button-id", type: "String" },
-      buttonLabel: { attribute: "button-label", type: "String" },
-      buttonKind: { attribute: "button-kind", type: "String" },
-      buttonIcon: { attribute: "button-icon", type: "String" },
-      align: { attribute: "align", type: "String" },
-      userName: { attribute: "user-name", type: "String" },
-      userEmail: { attribute: "user-email", type: "String" },
-      links: { attribute: "links", type: "Object" },
-      disabled: { attribute: "disabled", type: "Boolean" },
-      hasLogout: { attribute: "has-logout", type: "Boolean" },
-      logoutLabel: { attribute: "logout-label", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-user", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { ButtonKind } from "$lib/types";
   import { clickOutside } from "$lib/directives/actions.svelte";
-  import {
-    avecEnregistrementIdempotent,
-    setIconClass,
-    withIconsStyleSheet,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
 
   import DsfrButton from "./DsfrButton.svelte";
   type UserLink = {
@@ -106,7 +81,7 @@
    * @returns {"left" | "right"} L'alignement optimal : "left" ou "right"
    */
   function defineAlignment(collapseElement: HTMLElement): "left" | "right" {
-    const host = $host() ?? container;
+    const host = container;
     const hostRect = host.getBoundingClientRect();
     const containerWidth = collapseElement.offsetWidth || collapseElement.scrollWidth;
     const viewportWidth = window.innerWidth;
@@ -227,9 +202,6 @@
     event.stopPropagation();
 
     onlogout?.();
-    ($host() ?? container)?.dispatchEvent(
-      new CustomEvent("logout", { bubbles: true, composed: true }),
-    );
   }
 
   /**
@@ -246,9 +218,6 @@
     event.stopPropagation();
 
     onlinkclicked?.({ link, index });
-    ($host() ?? container)?.dispatchEvent(
-      new CustomEvent("linkclicked", { detail: { link, index }, bubbles: true, composed: true }),
-    );
   }
 
   /**

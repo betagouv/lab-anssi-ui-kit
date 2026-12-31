@@ -1,39 +1,7 @@
-<svelte:options
-  customElement={{
-    props: {
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      tabs: { attribute: "tabs", type: "Array" },
-      ariaLabel: { attribute: "aria-label", type: "String" },
-      activeTabIndex: { attribute: "active-tab-index", type: "Number", reflect: true },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-tabs", (CustomElementClass) => {
-      return class extends CustomElementClass {
-        connectedCallback() {
-          super.connectedCallback();
-
-          const iconsStyleSheet = getIconsStyleSheet();
-          const shadow = this.shadowRoot;
-
-          if (shadow && !shadow.adoptedStyleSheets.includes(iconsStyleSheet)) {
-            shadow.adoptedStyleSheets = [iconsStyleSheet, ...shadow.adoptedStyleSheets];
-          }
-        }
-      };
-    }),
-  }}
-/>
-
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import {
-    avecEnregistrementIdempotent,
-    getIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
+  import { setIconClass } from "$lib/utilitaires";
   import { createSlot } from "$lib/directives/actions.svelte";
-
-  setThemeable($host());
 
   interface Tab {
     /** Identifiant unique de l'onglet, utilisé pour les attributs ARIA */
@@ -61,9 +29,18 @@
     activeTabIndex?: number;
     /** Callback appelé lors du changement d'onglet */
     ontabchanged?: (detail: { index: number; tab: Tab }) => void;
+    /** Indique si le composant est utilisé en mode Web Component (active les slots CE) */
+    isWebComponent?: boolean;
   }
 
-  let { hasIcon, tabs = [], ariaLabel, activeTabIndex = 0, ontabchanged }: DsfrTabsProps = $props();
+  let {
+    hasIcon,
+    tabs = [],
+    ariaLabel,
+    activeTabIndex = 0,
+    ontabchanged,
+    isWebComponent = false,
+  }: DsfrTabsProps = $props();
 
   let activeIndex = $derived(activeTabIndex);
 
@@ -114,9 +91,6 @@
     activeIndex = index;
 
     ontabchanged?.({ index, tab: tabs[index] });
-    ($host() ?? tabsElement)?.dispatchEvent(
-      new CustomEvent("tabchanged", { detail: { index, tab: tabs[index] }, bubbles: true }),
-    );
   }
 
   /**
@@ -176,7 +150,7 @@
           aria-controls={`${tab.id}-panel`}
           bind:this={tabButtons[i]}
           onclick={() => selectTab(i)}
-          use:createSlot={$host() ? `tab-${i + 1}` : null}
+          use:createSlot={isWebComponent ? `tab-${i + 1}` : null}
         >
           {#if tab.labelSnippet}
             {@render tab.labelSnippet()}
@@ -195,7 +169,7 @@
       aria-labelledby={tab.id}
       tabindex="0"
       bind:this={panelEls[i]}
-      use:createSlot={$host() ? `panel-${i + 1}` : null}
+      use:createSlot={isWebComponent ? `panel-${i + 1}` : null}
     >
       {#if tab.contentSnippet}
         {@render tab.contentSnippet()}
@@ -224,7 +198,4 @@
   @include _core-scheme;
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/tab/main";
-
-  @include set-shadow-host();
-  @include set-dsfr-sizing("tabs");
 </style>

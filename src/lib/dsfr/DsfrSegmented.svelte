@@ -1,28 +1,6 @@
-<svelte:options
-  customElement={{
-    props: {
-      size: { attribute: "size", type: "String" },
-      legend: { attribute: "legend", type: "String" },
-      legendInline: { attribute: "legend-inline", type: "Boolean" },
-      noLegend: { attribute: "no-legend", type: "Boolean" },
-      hint: { attribute: "hint", type: "String" },
-      hasIcon: { attribute: "has-icon", type: "Boolean" },
-      elements: { attribute: "elements", type: "Array" },
-      value: { attribute: "value", type: "String" },
-    },
-    extend: avecEnregistrementIdempotent("dsfr-segmented", withIconsStyleSheet),
-  }}
-/>
-
 <script lang="ts">
   import type { Size } from "$lib/types";
-  import {
-    avecEnregistrementIdempotent,
-    withIconsStyleSheet,
-    setIconClass,
-    setThemeable,
-  } from "$lib/utilitaires";
-  setThemeable($host());
+  import { setIconClass } from "$lib/utilitaires";
 
   type SegmentedSize = Extract<Size, "sm" | "md">;
   type Segmented = {
@@ -54,6 +32,8 @@
     value?: string | number;
     /** Callback appelé lors du changement de segment actif */
     onvaluechanged?: (value: string | number) => void;
+    /** Élément hôte pour le calcul du resize (injecté par le wrapper WC) */
+    hostElement?: HTMLElement;
   }
 
   let {
@@ -66,6 +46,7 @@
     elements = [],
     value,
     onvaluechanged,
+    hostElement,
   }: DsfrSegmentedProps = $props();
 
   // `checked` sert de fallback si `value` n'est pas fourni
@@ -86,8 +67,8 @@
   function resize() {
     if (!elementsEl || !fieldsetEl) return;
 
-    const host = ($host() ?? fieldsetEl) as HTMLElement;
-    const parentWidth = host.parentElement?.offsetWidth ?? 0;
+    const root = (hostElement ?? fieldsetEl) as HTMLElement;
+    const parentWidth = root.parentElement?.offsetWidth ?? 0;
 
     fieldsetEl.classList.remove("fr-segmented--vertical");
 
@@ -107,8 +88,8 @@
    *
    */
   $effect(() => {
-    const host = ($host() ?? fieldsetEl) as HTMLElement;
-    const parent = host.parentElement;
+    const root = (hostElement ?? fieldsetEl) as HTMLElement;
+    const parent = root.parentElement;
 
     if (!parent) return;
 
@@ -143,9 +124,6 @@
   function handleChange() {
     if (currentValue !== undefined) {
       onvaluechanged?.(currentValue);
-      $host()?.dispatchEvent(
-        new CustomEvent("valuechanged", { detail: currentValue, bubbles: true }),
-      );
     }
   }
 </script>
@@ -203,8 +181,4 @@
   @import "@gouvfr/dsfr/src/dsfr/component/form/style/module/label";
   // DSFR Component styles
   @import "@gouvfr/dsfr/src/dsfr/component/segmented/main.scss";
-
-  @include set-shadow-host("inline-flex");
-  @include set-dsfr-sizing("segmented") {
-  }
 </style>

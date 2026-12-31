@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import "$lib/dsfr/DsfrDropdown.svelte";
+import "../../src/webcomponents/DsfrDropdown.webc.svelte";
 
 const attendsLeRendu = () => new Promise((resolve) => requestAnimationFrame(resolve));
 

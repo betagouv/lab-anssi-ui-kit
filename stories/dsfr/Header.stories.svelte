@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, fn } from "storybook/test";
+  import { expect } from "storybook/test";
   import { type ComponentProps } from "svelte";
 
   import {
@@ -12,7 +12,7 @@
   import PlaceholderPaysage from "@gouvfr/dsfr/example/img/placeholder.16x9.png";
 
   import DsfrHeader from "$lib/dsfr/DsfrHeader.svelte";
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
 
   import webComponentSourceCode from "../utilitaires/webComponentSource.js";
 
@@ -198,7 +198,7 @@
       docs: {
         description: {
           component:
-            "L’en-tête permet aux utilisateurs d’identifier sur quel site ils se trouvent. Il peut donner accès à la recherche et à certaines pages ou fonctionnalités clés.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/en-tete)",
+            "L'en-tête permet aux utilisateurs d'identifier sur quel site ils se trouvent. Il peut donner accès à la recherche et à certaines pages ou fonctionnalités clés.<br/>[Voir la documentation du composant sur le site du DSFR.](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/en-tete)",
         },
         source: {
           transform: webComponentSourceCode("dsfr-header"),
@@ -212,74 +212,71 @@
 </script>
 
 {#snippet template(args: Args)}
-  <dsfr-header
+  <DsfrHeader
     id={args.id}
-    is-mourning={args.isMourning || undefined}
-    menu-id={args.menuId}
-    menu-modal-id={args.menuModalId}
-    has-tool-links={args.hasToolLinks || undefined}
-    tool-links={JSON.stringify(args.toolLinks)}
-    duplicate-tool-links={args.duplicateToolLinks || undefined}
-    has-translate={args.hasTranslate || undefined}
-    translate-id={args.translateId}
-    translate-collapse-id={args.translateCollapseId}
-    translate-button-title={args.translateButtonTitle}
-    translate-button-kind={args.translateButtonKind}
-    translate-languages={args.translateLanguages}
-    has-search={args.hasSearch || undefined}
-    search-id={args.searchId}
-    search-modal-id={args.searchModalId}
-    search-btn-id={args.searchBtnId}
-    search-input-id={args.searchInputId}
-    search-label={args.searchLabel}
-    search-placeholder={args.searchPlaceholder}
-    search-title={args.searchTitle}
-    brand-logo-title={args.brandLogoTitle}
-    brand-service={args.brandService}
-    has-brand-tagline={args.hasBrandTagline || undefined}
-    brand-tagline={args.brandTagline}
-    brand-link-id={args.brandLinkId}
-    brand-link-title={args.brandLinkTitle}
-    brand-link-href={args.brandLinkHref}
-    has-brand-operator={args.hasBrandOperator || undefined}
-    brand-operator-alt={args.brandOperatorAlt}
-    brand-operator-src={args.brandOperatorSrc}
-    brand-operator-style={args.brandOperatorStyle}
-    has-navigation={args.hasNavigation || undefined}
-    navigation-id={args.navigationId}
-    navigation-aria-label={args.navigationAriaLabel}
-    navigation-items={JSON.stringify(args.navigationItems)}
-    has-header-tag={args.hasHeaderTag || undefined}
-    fluid={args.fluid || undefined}
-  ></dsfr-header>
+    isMourning={args.isMourning}
+    menuId={args.menuId}
+    menuModalId={args.menuModalId}
+    hasToolLinks={args.hasToolLinks}
+    toolLinks={args.toolLinks}
+    duplicateToolLinks={args.duplicateToolLinks}
+    hasTranslate={args.hasTranslate}
+    translateId={args.translateId}
+    translateCollapseId={args.translateCollapseId}
+    translateButtonTitle={args.translateButtonTitle}
+    translateButtonKind={args.translateButtonKind}
+    translateLanguages={args.translateLanguages}
+    hasSearch={args.hasSearch}
+    searchId={args.searchId}
+    searchModalId={args.searchModalId}
+    searchBtnId={args.searchBtnId}
+    searchInputId={args.searchInputId}
+    searchLabel={args.searchLabel}
+    searchPlaceholder={args.searchPlaceholder}
+    searchTitle={args.searchTitle}
+    brandLogoTitle={args.brandLogoTitle}
+    brandService={args.brandService}
+    hasBrandTagline={args.hasBrandTagline}
+    brandTagline={args.brandTagline}
+    brandLinkId={args.brandLinkId}
+    brandLinkTitle={args.brandLinkTitle}
+    brandLinkHref={args.brandLinkHref}
+    hasBrandOperator={args.hasBrandOperator}
+    brandOperatorAlt={args.brandOperatorAlt}
+    brandOperatorSrc={args.brandOperatorSrc}
+    brandOperatorStyle={args.brandOperatorStyle}
+    hasNavigation={args.hasNavigation}
+    navigationId={args.navigationId}
+    navigationAriaLabel={args.navigationAriaLabel}
+    navigationItems={args.navigationItems}
+    hasHeaderTag={args.hasHeaderTag}
+    fluid={args.fluid}
+  />
 {/snippet}
 
 <Story
   name="Par défaut"
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-header");
-    const shadow = el?.shadowRoot;
-
     await step("Le header a le rôle banner", async () => {
-      const header = shadow?.querySelector("header.fr-header");
+      const header = canvasElement.querySelector("header.fr-header");
 
       await expect(header?.getAttribute("role")).toBe("banner");
     });
 
     await step("Le logo est présent", async () => {
-      const logo = shadow?.querySelector(".fr-logo");
+      const logo = canvasElement.querySelector(".fr-logo");
 
       await expect(logo).toBeTruthy();
     });
 
     await step("Le titre du service est affiché", async () => {
-      const serviceTitle = shadow?.querySelector(".fr-header__service-title");
+      const serviceTitle = canvasElement.querySelector(".fr-header__service-title");
 
       await expect(serviceTitle?.textContent?.trim()).toContain(args.brandService);
     });
 
     await step("La navigation est présente", async () => {
-      const nav = shadow?.querySelector("nav");
+      const nav = canvasElement.querySelector("nav");
 
       await expect(nav).toBeTruthy();
     });
@@ -301,11 +298,8 @@
   name="Service"
   args={{ hasNavigation: false }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-header");
-    const shadow = el?.shadowRoot;
-
     await step("Le header est rendu sans navigation", async () => {
-      const nav = shadow?.querySelector("nav");
+      const nav = canvasElement.querySelector("nav");
 
       await expect(nav).toBeNull();
     });
@@ -323,34 +317,16 @@
     ],
   }}
   play={async ({ args, canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-header");
-    const shadow = el?.shadowRoot;
     const toolLinksData = (args as unknown as { toolLinks: { label: string }[] }).toolLinks ?? [];
 
     await step("Les liens d'accès rapide sont affichés avec les bons labels", async () => {
-      const links = shadow?.querySelectorAll(".fr-header__tools-links .fr-btn");
+      const links = canvasElement.querySelectorAll(".fr-header__tools-links .fr-btn");
 
       await expect(links?.length).toBe(toolLinksData.length);
 
       for (let i = 0; i < toolLinksData.length; i++) {
         await expect(links?.[i]?.textContent?.trim()).toBe(toolLinksData[i].label);
       }
-    });
-
-    await step("Le clic sur un lien bouton émet toolLinkClick", async () => {
-      const handler = fn();
-      el?.addEventListener("toolLinkClick", handler);
-
-      const toolButton = shadow?.querySelector(
-        ".fr-header__tools-links button.fr-btn--display",
-      ) as HTMLElement;
-
-      toolButton.click();
-
-      await expect(handler).toHaveBeenCalledOnce();
-      await expect(handler.mock.calls[0][0].detail.label).toBe("Paramètres d'affichage");
-
-      el?.removeEventListener("toolLinkClick", handler);
     });
   }}
 />
@@ -359,11 +335,8 @@
   name="Avec recherche"
   args={{ hasNavigation: false, hasSearch: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-header");
-    const shadow = el?.shadowRoot;
-
     await step("Le bouton de recherche est présent", async () => {
-      const searchBtn = shadow?.querySelector("button.fr-btn--search");
+      const searchBtn = canvasElement.querySelector("button.fr-btn--search");
 
       await expect(searchBtn).toBeTruthy();
     });
@@ -384,11 +357,10 @@
   name="Avec opérateur (vertical)"
   args={{ hasNavigation: false, hasBrandOperator: true }}
   play={async ({ canvasElement, step }) => {
-    const el = canvasElement.querySelector("dsfr-header");
-    const shadow = el?.shadowRoot;
-
     await step("Le logo opérateur est présent", async () => {
-      const operatorImg = shadow?.querySelector(".fr-header__operator img") as HTMLImageElement;
+      const operatorImg = canvasElement.querySelector(
+        ".fr-header__operator img",
+      ) as HTMLImageElement;
 
       await expect(operatorImg).toBeTruthy();
       await expect(operatorImg?.src).toBeTruthy();
@@ -413,68 +385,55 @@
     navigationItems: navigationItemsMinimaux,
   }}
   play={async ({ canvasElement, step }) => {
-    const header = canvasElement.querySelector("dsfr-header");
-    const shadow = header?.shadowRoot;
-
     await step("Le conteneur afternavigation est présent dans la navigation", async () => {
-      const afterNavItem = shadow?.querySelector(".fr-nav__item--last");
+      const afterNavItem = canvasElement.querySelector(".fr-nav__item--last");
       await expect(afterNavItem).toBeTruthy();
 
       const container = afterNavItem?.querySelector(".last-nav-item-container");
       await expect(container).toBeTruthy();
     });
 
-    await step("Le bouton Se connecter est slotté dans le conteneur", async () => {
-      const container = shadow?.querySelector(".fr-nav__item--last .last-nav-item-container") as
-        HTMLElement | undefined;
+    await step("Le bouton Se connecter est rendu dans le conteneur", async () => {
+      const container = canvasElement.querySelector(".fr-nav__item--last .last-nav-item-container");
+      const button = container?.querySelector(".fr-btn");
 
-      const slot = container?.querySelector("slot[name='afternavigation']") as
-        HTMLSlotElement | undefined;
-      await expect(slot).toBeTruthy();
-
-      await new Promise((resolve) => requestAnimationFrame(resolve));
-      const assignedElements = slot!.assignedElements();
-      const button = assignedElements.find((el) => el.tagName.toLowerCase() === "dsfr-button") as
-        HTMLElement | undefined;
       await expect(button).toBeTruthy();
       await expect(button!.textContent?.trim()).toContain("Se connecter");
     });
   }}
 >
   {#snippet template(args: Args)}
-    <dsfr-header
+    <DsfrHeader
       id={args.id}
-      is-mourning={args.isMourning || undefined}
-      menu-id={args.menuId}
-      menu-modal-id={args.menuModalId}
-      has-tool-links={args.hasToolLinks || undefined}
-      tool-links={JSON.stringify(args.toolLinks)}
-      has-search={args.hasSearch || undefined}
-      search-id={args.searchId}
-      search-modal-id={args.searchModalId}
-      search-btn-id={args.searchBtnId}
-      search-input-id={args.searchInputId}
-      search-label={args.searchLabel}
-      search-placeholder={args.searchPlaceholder}
-      search-title={args.searchTitle}
-      brand-logo-title={args.brandLogoTitle}
-      brand-service={args.brandService}
-      has-brand-tagline={args.hasBrandTagline || undefined}
-      brand-tagline={args.brandTagline}
-      brand-link-id={args.brandLinkId}
-      brand-link-title={args.brandLinkTitle}
-      brand-link-href={args.brandLinkHref}
-      has-navigation={args.hasNavigation || undefined}
-      has-slot-after-navigation={args.hasSlotAfterNavigation || undefined}
-      navigation-id={args.navigationId}
-      navigation-aria-label={args.navigationAriaLabel}
-      navigation-items={JSON.stringify(args.navigationItems)}
-      has-header-tag={args.hasHeaderTag || undefined}
-      fluid={args.fluid || undefined}
+      isMourning={args.isMourning}
+      menuId={args.menuId}
+      menuModalId={args.menuModalId}
+      hasToolLinks={args.hasToolLinks}
+      toolLinks={args.toolLinks}
+      hasSearch={args.hasSearch}
+      searchId={args.searchId}
+      searchModalId={args.searchModalId}
+      searchBtnId={args.searchBtnId}
+      searchInputId={args.searchInputId}
+      searchLabel={args.searchLabel}
+      searchPlaceholder={args.searchPlaceholder}
+      searchTitle={args.searchTitle}
+      brandLogoTitle={args.brandLogoTitle}
+      brandService={args.brandService}
+      hasBrandTagline={args.hasBrandTagline}
+      brandTagline={args.brandTagline}
+      brandLinkId={args.brandLinkId}
+      brandLinkTitle={args.brandLinkTitle}
+      brandLinkHref={args.brandLinkHref}
+      hasNavigation={args.hasNavigation}
+      hasSlotAfterNavigation={args.hasSlotAfterNavigation}
+      navigationId={args.navigationId}
+      navigationAriaLabel={args.navigationAriaLabel}
+      navigationItems={args.navigationItems}
+      hasHeaderTag={args.hasHeaderTag}
+      fluid={args.fluid}
     >
-      <dsfr-button slot="afternavigation" label="Se connecter" icon="account-circle-line">
-        Se connecter
-      </dsfr-button>
-    </dsfr-header>
+      <DsfrButton slot="afternavigation" label="Se connecter" icon="account-circle-line" />
+    </DsfrHeader>
   {/snippet}
 </Story>

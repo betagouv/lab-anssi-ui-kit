@@ -2,20 +2,12 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { type ComponentProps } from "svelte";
 
-  // @ts-expect-error: Required Import to use this component as webcomponent
   import DsfrInput from "$lib/dsfr/DsfrInput.svelte";
-
-  import "$lib/dsfr/DsfrTextarea.svelte";
-
-  import "$lib/dsfr/DsfrButton.svelte";
-
-  import "$lib/dsfr/DsfrSelect.svelte";
-
-  import "$lib/dsfr/DsfrCheckbox.svelte";
-
-  import "$lib/dsfr/DsfrRadiosGroup.svelte";
-
-  import "$lib/dsfr/DsfrCheckboxesGroup.svelte";
+  import DsfrTextarea from "$lib/dsfr/DsfrTextarea.svelte";
+  import DsfrSelect from "$lib/dsfr/DsfrSelect.svelte";
+  import DsfrCheckbox from "$lib/dsfr/DsfrCheckbox.svelte";
+  import DsfrRadiosGroup from "$lib/dsfr/DsfrRadiosGroup.svelte";
+  import DsfrCheckboxesGroup from "$lib/dsfr/DsfrCheckboxesGroup.svelte";
 
   const { Story } = defineMeta({
     title: "Exemples/DSFR",
@@ -69,79 +61,79 @@
       <form action="https://postman-echo.com/post" method="post">
         <fieldset class="fr-fieldset" aria-labelledby="text-legend text-messages">
           <legend class="fr-fieldset__legend" id="text-legend">
-            Légende pour l’ensemble des éléments
+            Légende pour l'ensemble des éléments
             <span class="fr-hint-text">Texte de description additionnel</span>
           </legend>
           <!-- Civilité -->
           <div class="fr-fieldset__element">
-            <dsfr-select
+            <DsfrSelect
               label="Civilité"
               id="webc-civilite"
               name="webc-civilite"
               placeholder="Sélectionnez une option"
               options={args.civilite}
               required
-            ></dsfr-select>
+            />
           </div>
           <!-- Prénom -->
           <div class="fr-fieldset__element">
-            <dsfr-input label="Prénom" id="webc-prenom" name="webc-prenom" required></dsfr-input>
+            <DsfrInput label="Prénom" id="webc-prenom" name="webc-prenom" required />
           </div>
           <!-- Nom -->
           <div class="fr-fieldset__element">
-            <dsfr-input label="Nom" id="webc-nom" name="webc-nom" required></dsfr-input>
+            <DsfrInput label="Nom" id="webc-nom" name="webc-nom" required />
           </div>
           <!-- Statut -->
           <div class="fr-fieldset__element">
-            <dsfr-radios-group
+            <DsfrRadiosGroup
               radios={args.statut}
               legend="Statut professionnel"
               size="md"
               id="webc-statut"
               name="webc-statut"
               required
-            ></dsfr-radios-group>
+            />
           </div>
           <!-- Compétences -->
           <div class="fr-fieldset__element">
-            <dsfr-checkboxes-group
+            <DsfrCheckboxesGroup
               legend="Compétences"
               id="webc-competences"
               checkboxes={args.competences}
               inline
               required
-            ></dsfr-checkboxes-group>
+            />
           </div>
           <!-- Ville -->
           <div class="fr-fieldset__element">
-            <dsfr-input label="Ville" id="webc-ville" name="webc-ville" required></dsfr-input>
+            <DsfrInput label="Ville" id="webc-ville" name="webc-ville" required />
           </div>
           <!-- Commentaire -->
           <div class="fr-fieldset__element">
             <div class="fr-input-group">
-              <dsfr-textarea
+              <DsfrTextarea
                 label="Libellé champ de saisie (Web Component)"
                 name="webc-textarea"
                 id="webc-textarea"
-                rows="10"
+                rows={10}
                 required
-                minlength="10"
-                maxlength="200"
+                minlength={10}
+                maxlength={200}
                 status="error"
-                error-message="[Custom] Le commentaire doit comporter entre 10 et 200 caractères."
-              ></dsfr-textarea>
+                errorMessage="[Custom] Le commentaire doit comporter entre 10 et 200 caractères."
+              />
             </div>
           </div>
           <!-- CGU -->
           <div class="fr-fieldset__element">
             <div class="fr-input-group">
-              <dsfr-checkbox
+              <DsfrCheckbox
                 size="md"
                 label="Accepter les conditions générales"
                 id="webc-cgu"
                 name="webc-cgu"
                 required
-              ></dsfr-checkbox>
+              />
             </div>
           </div>
 

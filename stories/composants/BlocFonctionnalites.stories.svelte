@@ -5,9 +5,9 @@
 
   import BlocFonctionnalites from "$lib/composants/BlocFonctionnalites.svelte";
 
-  import "$lib/dsfr/DsfrButton.svelte";
+  import DsfrButton from "$lib/dsfr/DsfrButton.svelte";
   import DsfrContainer from "$lib/dsfr/DsfrContainer.svelte";
-  import "$lib/dsfr/DsfrTagsGroup.svelte";
+  import DsfrTagsGroup from "$lib/dsfr/DsfrTagsGroup.svelte";
 
   const fonctionnalites = [
     {
@@ -51,7 +51,7 @@
   const fonctionnalitesMultiples = [
     [
       {
-        titre: "Plan d’action cyber collaboratif",
+        titre: "Plan d'action cyber collaboratif",
         description:
           "Collaborez avec vos équipes, assignez les mesures de sécurité et suivez leur avancement.",
         illustration: "./images/plan_collaboratif.png",
@@ -59,18 +59,18 @@
       {
         titre: "Indice cyber",
         description:
-          "Obtenez une évaluation indicative du niveau de sécurisation du service et sa durée d’homologation recommandée",
+          "Obtenez une évaluation indicative du niveau de sécurisation du service et sa durée d'homologation recommandée",
         illustration: "./images/indice_cyber.png",
       },
       {
         titre: "Tableau de bord",
-        description: "Visualisez vos services, priorités et échéances en un coup d’œil.",
+        description: "Visualisez vos services, priorités et échéances en un coup d'œil.",
         illustration: "./images/tableau_de_bord.png",
       },
       {
         titre: "Matrice de risques",
         description:
-          "Identifiez et suivez vos risques en temps réel, au fil de la complétion de votre plan d’action cyber.",
+          "Identifiez et suivez vos risques en temps réel, au fil de la complétion de votre plan d'action cyber.",
         illustration: "./images/risques.png",
       },
     ],
@@ -78,19 +78,19 @@
       {
         titre: "Supervision",
         description:
-          "Vision globale de vos systèmes d’information avec des indicateurs clés pour piloter la sécurisation de votre entité.",
+          "Vision globale de vos systèmes d'information avec des indicateurs clés pour piloter la sécurisation de votre entité.",
         illustration: "./images/supervision.png",
       },
       {
-        titre: "Téléversement des systèmes d’information",
+        titre: "Téléversement des systèmes d'information",
         description:
-          "Importez tous vos systèmes d’information en une seule fois pour les centraliser.",
+          "Importez tous vos systèmes d'information en une seule fois pour les centraliser.",
         illustration: "./images/televersement.png",
       },
       {
         titre: "Import des mesures",
         description:
-          "Intégrez des mesures de sécurité spécifiques et réutilisez-les sur vos systèmes d’information.",
+          "Intégrez des mesures de sécurité spécifiques et réutilisez-les sur vos systèmes d'information.",
         illustration: "./images/import_des_mesures.png",
       },
       {
@@ -200,30 +200,32 @@
 </script>
 
 {#snippet template(args: Args)}
+  {#snippet hautenteteAvecTags()}
+    <DsfrTagsGroup groupMarkup="ul" {tags} />
+  {/snippet}
+  {#snippet ctaParDefaut()}
+    <DsfrButton label="Libellé" />
+  {/snippet}
   <div class="conteneur-story">
     <DsfrContainer>
-      <lab-anssi-fonctionnalites
+      <BlocFonctionnalites
         titre={args.titre}
         description={args.description}
-        balise-titre={args.baliseTitre}
-        avec-controle-segmente={args.avecControleSegmente || undefined}
-        taille-controle-segmente={args.tailleControleSegmente || undefined}
-        elements-du-controle-segmente={JSON.stringify(args.elementsDuControleSegmente)}
+        baliseTitre={args.baliseTitre}
+        avecControleSegmente={args.avecControleSegmente}
+        tailleControleSegmente={args.tailleControleSegmente}
+        elementsDuControleSegmente={args.elementsDuControleSegmente}
         fonctionnalites={args.fonctionnalites}
-        balise-des-sous-titres={args.baliseDesSousTitres}
-        cliquable={args.cliquable || undefined}
-        avec-cta={args.avecCTA || undefined}
-        orientation-media={args.orientationMedia}
-        image-placeholder={args.imagePlaceholder}
-        active-defilement={args.activeDefilement}
-        delai-defilement={args.delaiDefilement}
-      >
-        {#if args.afficheSlotHautEntete}
-          <dsfr-tags-group slot="hautentete" group-markup="ul" {tags}></dsfr-tags-group>
-        {/if}
-
-        <dsfr-button label="Libellé" slot="cta"></dsfr-button>
-      </lab-anssi-fonctionnalites>
+        baliseDesSousTitres={args.baliseDesSousTitres}
+        cliquable={args.cliquable}
+        avecCTA={args.avecCTA}
+        orientationMedia={args.orientationMedia}
+        imagePlaceholder={args.imagePlaceholder}
+        activeDefilement={args.activeDefilement}
+        delaiDefilement={args.delaiDefilement}
+        hautenteteSnippet={args.afficheSlotHautEntete ? hautenteteAvecTags : undefined}
+        ctaSnippet={ctaParDefaut}
+      />
     </DsfrContainer>
   </div>
 
@@ -285,338 +287,308 @@
   name={"Avec slot media-{id}"}
   args={{
     cliquable: true,
-    fonctionnalites: fonctionnalitesAvecId,
+    fonctionnalites: fonctionnalitesAvecId.map((f) => ({ ...f, mediaSnippet: undefined })),
     activeDefilement: true,
   }}
   play={async ({ canvasElement, step }) => {
-    const composant = canvasElement.querySelector("lab-anssi-fonctionnalites")!;
-    const shadow = composant.shadowRoot!;
+    const bloc = canvasElement.querySelector(".lab-anssi-fonctionnalites")!;
 
-    await step("Les slots média du Web Component sont conservés", async () => {
-      const slot = shadow.querySelector<HTMLSlotElement>('slot[name="media-analyse"]');
-      await expect(slot?.assignedElements()).toHaveLength(1);
-      await expect(
-        shadow.querySelector(".lab-anssi-fonctionnalites__media-wrapper svg")?.outerHTML,
-      ).toBe(composant.querySelector('[slot="media-analyse"] svg')?.outerHTML);
+    await step("Le contenu personnalisé du média est rendu", async () => {
+      const mediaWrapper = bloc.querySelector(".lab-anssi-fonctionnalites__media-wrapper");
+      await expect(mediaWrapper).toBeTruthy();
+      await expect(mediaWrapper?.querySelector("svg")).toBeTruthy();
     });
   }}
 >
   {#snippet template(args: Args)}
+    {#snippet mediaAnalyse()}
+      <div class="slot-media-id-demo" style="background:linear-gradient(135deg,#e8edff,#cacafb)">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            @keyframes radar-pulse {
+              0% {
+                r: 10;
+                opacity: 0.8;
+              }
+              100% {
+                r: 80;
+                opacity: 0;
+              }
+            }
+            @keyframes radar-sweep {
+              from {
+                transform: rotate(0deg);
+              }
+              to {
+                transform: rotate(360deg);
+              }
+            }
+            .rp {
+              fill: none;
+              stroke: #0063cb;
+              stroke-width: 1.5;
+              animation: radar-pulse 3s ease-out infinite;
+            }
+            .rp2 {
+              animation-delay: 1s;
+            }
+            .rp3 {
+              animation-delay: 2s;
+            }
+            .rs {
+              transform-origin: 100px 100px;
+              animation: radar-sweep 4s linear infinite;
+            }
+          </style>
+          <circle
+            cx="100"
+            cy="100"
+            r="60"
+            fill="none"
+            stroke="#0063cb"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="40"
+            fill="none"
+            stroke="#0063cb"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="20"
+            fill="none"
+            stroke="#0063cb"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <circle cx="100" cy="100" r="10" class="rp" />
+          <circle cx="100" cy="100" r="10" class="rp rp2" />
+          <circle cx="100" cy="100" r="10" class="rp rp3" />
+          <line x1="100" y1="100" x2="100" y2="30" stroke="#0063cb" stroke-width="2" class="rs" />
+          <circle cx="100" cy="100" r="5" fill="#0063cb" />
+        </svg>
+      </div>
+    {/snippet}
+
+    {#snippet mediaPlan()}
+      <div class="slot-media-id-demo" style="background:linear-gradient(135deg,#ffe9e6,#ffd0c7)">
+        <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            @keyframes bar-grow {
+              0%,
+              100% {
+                transform: scaleY(0.1);
+              }
+              40%,
+              60% {
+                transform: scaleY(1);
+              }
+            }
+            .bg {
+              transform-box: fill-box;
+              transform-origin: bottom;
+              animation: bar-grow 3s ease-in-out infinite;
+            }
+            .bg2 {
+              animation-delay: 0.2s;
+            }
+            .bg3 {
+              animation-delay: 0.4s;
+            }
+            .bg4 {
+              animation-delay: 0.6s;
+            }
+            .bg5 {
+              animation-delay: 0.8s;
+            }
+          </style>
+          <line x1="30" y1="40" x2="175" y2="40" stroke="#b34000" stroke-width=".3" opacity=".2" />
+          <line x1="30" y1="80" x2="175" y2="80" stroke="#b34000" stroke-width=".3" opacity=".2" />
+          <line
+            x1="30"
+            y1="120"
+            x2="175"
+            y2="120"
+            stroke="#b34000"
+            stroke-width=".3"
+            opacity=".2"
+          />
+          <line
+            x1="30"
+            y1="160"
+            x2="175"
+            y2="160"
+            stroke="#b34000"
+            stroke-width=".3"
+            opacity=".2"
+          />
+          <rect x="38" y="60" width="22" height="100" rx="4" fill="#b34000" class="bg" />
+          <rect
+            x="68"
+            y="80"
+            width="22"
+            height="80"
+            rx="4"
+            fill="#b34000"
+            opacity=".8"
+            class="bg bg2"
+          />
+          <rect
+            x="98"
+            y="40"
+            width="22"
+            height="120"
+            rx="4"
+            fill="#b34000"
+            opacity=".9"
+            class="bg bg3"
+          />
+          <rect
+            x="128"
+            y="100"
+            width="22"
+            height="60"
+            rx="4"
+            fill="#b34000"
+            opacity=".7"
+            class="bg bg4"
+          />
+          <rect
+            x="158"
+            y="50"
+            width="22"
+            height="110"
+            rx="4"
+            fill="#b34000"
+            opacity=".85"
+            class="bg bg5"
+          />
+        </svg>
+      </div>
+    {/snippet}
+
+    {#snippet mediaTableau()}
+      <div class="slot-media-id-demo" style="background:linear-gradient(135deg,#bafaee,#a0e8d8)">
+        <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            @keyframes orbit {
+              from {
+                transform: rotate(0deg);
+              }
+              to {
+                transform: rotate(360deg);
+              }
+            }
+            .orb {
+              transform-origin: 100px 100px;
+              animation: orbit 3s linear infinite;
+            }
+            .orb2 {
+              animation-duration: 5s;
+              animation-direction: reverse;
+            }
+            .orb3 {
+              animation-duration: 7s;
+            }
+          </style>
+          <circle
+            cx="100"
+            cy="100"
+            r="70"
+            fill="none"
+            stroke="#37635f"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="50"
+            fill="none"
+            stroke="#37635f"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="30"
+            fill="none"
+            stroke="#37635f"
+            stroke-width=".5"
+            opacity=".3"
+          />
+          <g class="orb"><circle cx="170" cy="100" r="6" fill="#37635f" /></g>
+          <g class="orb2"><circle cx="150" cy="100" r="4" fill="#37635f" opacity=".7" /></g>
+          <g class="orb3"><circle cx="130" cy="100" r="3" fill="#37635f" opacity=".5" /></g>
+          <circle cx="100" cy="100" r="8" fill="#37635f" />
+        </svg>
+      </div>
+    {/snippet}
+
+    {#snippet mediaAlertes()}
+      <div class="slot-media-id-demo" style="background:linear-gradient(135deg,#feebd0,#f5d5a8)">
+        <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            @keyframes beacon {
+              0% {
+                r: 15;
+                opacity: 0.6;
+              }
+              100% {
+                r: 70;
+                opacity: 0;
+              }
+            }
+            .bcn {
+              fill: none;
+              stroke: #695240;
+              stroke-width: 2;
+              animation: beacon 2s ease-out infinite;
+            }
+            .bcn2 {
+              animation-delay: 0.7s;
+            }
+            .bcn3 {
+              animation-delay: 1.4s;
+            }
+          </style>
+          <circle cx="100" cy="100" r="15" class="bcn" />
+          <circle cx="100" cy="100" r="15" class="bcn bcn2" />
+          <circle cx="100" cy="100" r="15" class="bcn bcn3" />
+          <path d="M100 70 L120 85 L120 115 L100 125 L80 115 L80 85 Z" fill="#695240" />
+          <path
+            d="M92 95 L98 105 L112 85"
+            fill="none"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    {/snippet}
+
     <div class="conteneur-story">
       <DsfrContainer>
-        <lab-anssi-fonctionnalites
+        <BlocFonctionnalites
           titre={args.titre}
           description={args.description}
-          fonctionnalites={args.fonctionnalites}
-          cliquable={args.cliquable || undefined}
-          active-defilement={args.activeDefilement || undefined}
-        >
-          <div
-            slot="media-analyse"
-            class="slot-media-id-demo"
-            style="background:linear-gradient(135deg,#e8edff,#cacafb)"
-          >
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-              <style>
-                @keyframes radar-pulse {
-                  0% {
-                    r: 10;
-                    opacity: 0.8;
-                  }
-                  100% {
-                    r: 80;
-                    opacity: 0;
-                  }
-                }
-                @keyframes radar-sweep {
-                  from {
-                    transform: rotate(0deg);
-                  }
-                  to {
-                    transform: rotate(360deg);
-                  }
-                }
-                .rp {
-                  fill: none;
-                  stroke: #0063cb;
-                  stroke-width: 1.5;
-                  animation: radar-pulse 3s ease-out infinite;
-                }
-                .rp2 {
-                  animation-delay: 1s;
-                }
-                .rp3 {
-                  animation-delay: 2s;
-                }
-                .rs {
-                  transform-origin: 100px 100px;
-                  animation: radar-sweep 4s linear infinite;
-                }
-              </style>
-              <circle
-                cx="100"
-                cy="100"
-                r="60"
-                fill="none"
-                stroke="#0063cb"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="40"
-                fill="none"
-                stroke="#0063cb"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="20"
-                fill="none"
-                stroke="#0063cb"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <circle cx="100" cy="100" r="10" class="rp" />
-              <circle cx="100" cy="100" r="10" class="rp rp2" />
-              <circle cx="100" cy="100" r="10" class="rp rp3" />
-              <line
-                x1="100"
-                y1="100"
-                x2="100"
-                y2="30"
-                stroke="#0063cb"
-                stroke-width="2"
-                class="rs"
-              />
-              <circle cx="100" cy="100" r="5" fill="#0063cb" />
-            </svg>
-          </div>
-
-          <div
-            slot="media-plan"
-            class="slot-media-id-demo"
-            style="background:linear-gradient(135deg,#ffe9e6,#ffd0c7)"
-          >
-            <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
-              <style>
-                @keyframes bar-grow {
-                  0%,
-                  100% {
-                    transform: scaleY(0.1);
-                  }
-                  40%,
-                  60% {
-                    transform: scaleY(1);
-                  }
-                }
-                .bg {
-                  transform-box: fill-box;
-                  transform-origin: bottom;
-                  animation: bar-grow 3s ease-in-out infinite;
-                }
-                .bg2 {
-                  animation-delay: 0.2s;
-                }
-                .bg3 {
-                  animation-delay: 0.4s;
-                }
-                .bg4 {
-                  animation-delay: 0.6s;
-                }
-                .bg5 {
-                  animation-delay: 0.8s;
-                }
-              </style>
-              <line
-                x1="30"
-                y1="40"
-                x2="175"
-                y2="40"
-                stroke="#b34000"
-                stroke-width=".3"
-                opacity=".2"
-              />
-              <line
-                x1="30"
-                y1="80"
-                x2="175"
-                y2="80"
-                stroke="#b34000"
-                stroke-width=".3"
-                opacity=".2"
-              />
-              <line
-                x1="30"
-                y1="120"
-                x2="175"
-                y2="120"
-                stroke="#b34000"
-                stroke-width=".3"
-                opacity=".2"
-              />
-              <line
-                x1="30"
-                y1="160"
-                x2="175"
-                y2="160"
-                stroke="#b34000"
-                stroke-width=".3"
-                opacity=".2"
-              />
-              <rect x="38" y="60" width="22" height="100" rx="4" fill="#b34000" class="bg" />
-              <rect
-                x="68"
-                y="80"
-                width="22"
-                height="80"
-                rx="4"
-                fill="#b34000"
-                opacity=".8"
-                class="bg bg2"
-              />
-              <rect
-                x="98"
-                y="40"
-                width="22"
-                height="120"
-                rx="4"
-                fill="#b34000"
-                opacity=".9"
-                class="bg bg3"
-              />
-              <rect
-                x="128"
-                y="100"
-                width="22"
-                height="60"
-                rx="4"
-                fill="#b34000"
-                opacity=".7"
-                class="bg bg4"
-              />
-              <rect
-                x="158"
-                y="50"
-                width="22"
-                height="110"
-                rx="4"
-                fill="#b34000"
-                opacity=".85"
-                class="bg bg5"
-              />
-            </svg>
-          </div>
-
-          <div
-            slot="media-tableau"
-            class="slot-media-id-demo"
-            style="background:linear-gradient(135deg,#bafaee,#a0e8d8)"
-          >
-            <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
-              <style>
-                @keyframes orbit {
-                  from {
-                    transform: rotate(0deg);
-                  }
-                  to {
-                    transform: rotate(360deg);
-                  }
-                }
-                .orb {
-                  transform-origin: 100px 100px;
-                  animation: orbit 3s linear infinite;
-                }
-                .orb2 {
-                  animation-duration: 5s;
-                  animation-direction: reverse;
-                }
-                .orb3 {
-                  animation-duration: 7s;
-                }
-              </style>
-              <circle
-                cx="100"
-                cy="100"
-                r="70"
-                fill="none"
-                stroke="#37635f"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="50"
-                fill="none"
-                stroke="#37635f"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="30"
-                fill="none"
-                stroke="#37635f"
-                stroke-width=".5"
-                opacity=".3"
-              />
-              <g class="orb"><circle cx="170" cy="100" r="6" fill="#37635f" /></g>
-              <g class="orb2"><circle cx="150" cy="100" r="4" fill="#37635f" opacity=".7" /></g>
-              <g class="orb3"><circle cx="130" cy="100" r="3" fill="#37635f" opacity=".5" /></g>
-              <circle cx="100" cy="100" r="8" fill="#37635f" />
-            </svg>
-          </div>
-
-          <div
-            slot="media-alertes"
-            class="slot-media-id-demo"
-            style="background:linear-gradient(135deg,#feebd0,#f5d5a8)"
-          >
-            <svg viewBox="0 0 200 200" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
-              <style>
-                @keyframes beacon {
-                  0% {
-                    r: 15;
-                    opacity: 0.6;
-                  }
-                  100% {
-                    r: 70;
-                    opacity: 0;
-                  }
-                }
-                .bcn {
-                  fill: none;
-                  stroke: #695240;
-                  stroke-width: 2;
-                  animation: beacon 2s ease-out infinite;
-                }
-                .bcn2 {
-                  animation-delay: 0.7s;
-                }
-                .bcn3 {
-                  animation-delay: 1.4s;
-                }
-              </style>
-              <circle cx="100" cy="100" r="15" class="bcn" />
-              <circle cx="100" cy="100" r="15" class="bcn bcn2" />
-              <circle cx="100" cy="100" r="15" class="bcn bcn3" />
-              <path d="M100 70 L120 85 L120 115 L100 125 L80 115 L80 85 Z" fill="#695240" />
-              <path
-                d="M92 95 L98 105 L112 85"
-                fill="none"
-                stroke="white"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-        </lab-anssi-fonctionnalites>
+          fonctionnalites={[
+            { ...fonctionnalitesAvecId[0], mediaSnippet: mediaAnalyse },
+            { ...fonctionnalitesAvecId[1], mediaSnippet: mediaPlan },
+            { ...fonctionnalitesAvecId[2], mediaSnippet: mediaTableau },
+            { ...fonctionnalitesAvecId[3], mediaSnippet: mediaAlertes },
+          ]}
+          cliquable={args.cliquable}
+          activeDefilement={args.activeDefilement}
+        />
       </DsfrContainer>
     </div>
 
@@ -639,22 +611,27 @@
 
 <Story name="Avec usage du slot titre">
   {#snippet template(args: Args)}
+    {#snippet titrePersonnalise()}
+      <h2>Titre lorem ipsum <strong>(snippet)</strong></h2>
+    {/snippet}
+    {#snippet descriptionPersonnalisee()}
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi congue interdum erat, non
+        porta nibh. Suspendisse facilisis, nibh ac dignissim malesuada, tellus ante rhoncus nulla, a
+        efficitur nisi quam vel orci. <strong>(snippet)</strong>
+      </p>
+    {/snippet}
     <div class="conteneur-story">
       <DsfrContainer>
-        <lab-anssi-fonctionnalites
+        <BlocFonctionnalites
           description={args.description}
-          balise-titre={args.baliseTitre}
+          baliseTitre={args.baliseTitre}
           fonctionnalites={args.fonctionnalites}
-          balise-des-sous-titres={args.baliseDesSousTitres}
-          image-placeholder={args.imagePlaceholder}
-        >
-          <h2 slot="titre">Titre lorem ipsum <strong>(slot)</strong></h2>
-          <p slot="description">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi congue interdum erat, non
-            porta nibh. Suspendisse facilisis, nibh ac dignissim malesuada, tellus ante rhoncus
-            nulla, a efficitur nisi quam vel orci. <strong>(slot)</strong>
-          </p>
-        </lab-anssi-fonctionnalites>
+          baliseDesSousTitres={args.baliseDesSousTitres}
+          imagePlaceholder={args.imagePlaceholder}
+          titreSnippet={titrePersonnalise}
+          descriptionSnippet={descriptionPersonnalisee}
+        />
       </DsfrContainer>
     </div>
 
@@ -682,8 +659,8 @@
       await expect(bloc.querySelector(".lab-anssi-fonctionnalites__pied")).toHaveTextContent(
         "Se lancer",
       );
-      await expect(media()).toHaveTextContent("Illustration de l’analyse");
-      await expect(illustration("analyse")).toHaveTextContent("Illustration de l’analyse");
+      await expect(media()).toHaveTextContent("Illustration de l'analyse");
+      await expect(illustration("analyse")).toHaveTextContent("Illustration de l'analyse");
       await expect(ecranLarge ? media() : illustration("analyse")).toBeVisible();
       await expect(ecranLarge ? illustration("analyse") : media()).not.toBeVisible();
     });
@@ -703,7 +680,7 @@
       <span>Programme gratuit</span>
     {/snippet}
     {#snippet mediaAnalyse()}
-      <p>Illustration de l’analyse</p>
+      <p>Illustration de l'analyse</p>
     {/snippet}
     {#snippet mediaPlan()}
       <p>Illustration du plan</p>

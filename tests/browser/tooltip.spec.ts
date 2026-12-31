@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import "$lib/dsfr/DsfrTooltip.svelte";
+import "../../src/webcomponents/DsfrTooltip.webc.svelte";
 
 test("préserve les descriptions existantes et retire sa référence au retrait du déclencheur", async () => {
   const tooltip = document.createElement("dsfr-tooltip");

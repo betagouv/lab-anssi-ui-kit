@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import "$lib/composants/BlocFonctionnalites.svelte";
+import "../../src/webcomponents/BlocFonctionnalites.webc.svelte";
 import "src/webcomponents/DsfrButton.webc.svelte";
 
 const attendsLeRendu = () => new Promise((resolve) => requestAnimationFrame(resolve));
@@ -52,11 +52,9 @@ describe("Le bloc de fonctionnalités cliquable", () => {
   });
 
   test("met le défilement en pause quand on active le bouton de défilement", async () => {
-    const boutonInterne = () => boutonDefilement().shadowRoot!.querySelector("button")!;
-
-    boutonInterne().click();
+    boutonDefilement().click();
     await attendsLeRendu();
 
-    expect(boutonInterne().textContent?.trim()).toBe("Lancer le défilement automatique");
+    expect(boutonDefilement().textContent?.trim()).toBe("Lancer le défilement automatique");
   });
 });
